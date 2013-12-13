@@ -37,6 +37,7 @@ This project utilizes LESS, which is a dynamic stylesheet language that extends 
 The Bootstrap classes `.row`, `.pull-right`, and `.pull-left` should be placed directly in the markup, while other classes such as `.col-sm-2` should be used only in page specific files, hidden behind a semantic class. The goal of this is to make the markup easily readable by everyone
 
 ##Other Notes
-Remove deprecated styles as you discover it or as you remove old HTML.
+* Remove deprecated styles as you discover it or as you remove old HTML. 
+* Do not put styles in the HTML using the style attribute.
 
 If you are unclear on something, talk to Liam (@carpeliam) about it.
