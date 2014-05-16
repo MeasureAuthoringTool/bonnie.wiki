@@ -1,4 +1,3 @@
-
 The installation will require the installation of the following components
   1. Ubuntu (these instructions are for Ubuntu version 12.04 LTS)
   2. Configure Proxy Settings
@@ -188,7 +187,6 @@ libraries that were installed in step 6.
 
     git clone https://github.com/projecttacoma/bonnie.git
     cd bonnie
-    git checkout v2.4.0 -b 2.4.0
     bundle install
     bundle exec rake assets:precompile 
     exit
