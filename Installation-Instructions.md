@@ -246,7 +246,7 @@ This should open the Bonnie web application.  Click on the "Register" link to a
 
 Once you have added a user you will need to change that user to an admin so that you can approve other users.
 
-    bundle exec rake bonnie:users:grant_admin EMAIL=<EMAIL>
+    bundle exec rake bonnie:users:grant_admin EMAIL=<EMAIL> RAILS_ENV=production
 
 Where <EMAIL> is the email of the account you registered with your admin user.
 
