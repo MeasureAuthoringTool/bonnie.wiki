@@ -237,10 +237,12 @@ Update the apache configuration with the following commands:
     ln -s ../mods-available/bonnie.conf /etc/apache2/mods-enabled/bonnie.conf
 
 Add a file (as root, using sudo -i):
+
    /etc/apache2/conf.d/mod_passenger.conf 
    
 With the following content (use output from passenger-install-apache2-module): 
-     LoadModule passenger_module /usr/local/rvm/gems/[ruby directory/gems/[passenger directory]/buildout/apache2/mod_passenger.so 
+     
+      LoadModule passenger_module /usr/local/rvm/gems/[ruby directory/gems/[passenger directory]/buildout/apache2/mod_passenger.so 
      <IfModule mod_passenger.c>
           PassengerRoot /usr/local/rvm/gems/[ruby directory]/gems/[passenger directory]
           PassengerDefaultRuby /usr/local/rvm/gems/[ruby directory]/wrappers/ruby
