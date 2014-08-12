@@ -2,7 +2,7 @@ The installation will require the installation of the following components
   1. Ubuntu (these instructions are for Ubuntu version 12.04 LTS)
   2. Configure Proxy Settings
   3. Git
-  4. RVM and Ruby 1.9.3
+  4. RVM and Ruby 2
   5. MongoDB
   6. Libxml2
   7. Nokogiri
@@ -76,7 +76,7 @@ Git is a source control system.  It will be used later to download the Bonnie s
 
     sudo apt-get install git-core
 
-4. Installing RVM and Ruby 1.9.3
+4. Installing RVM and Ruby 2.0
 -------------------------------------------
 
 RVM is a system that allows managing different versions of Ruby.  It will allow the correct version of ruby to be easily installed on the system.  Ruby is the development language used for the Bonnie application.
@@ -99,23 +99,19 @@ Next we want to set the autolibs flag in rvm
    
     rvm autolibs enable
 
-Next we want to install Ruby 1.9.3 using RVM
+Next we want to install Ruby 2.0.0 using RVM
 
-    rvm install 1.9.3-p448
+    rvm install 2.0.0
 
 If you get a message about installing dependencies, press 'q'.  We have already installed everything we will need.
 
 Set ruby version 1.9.3 to be the default version:
 
-    rvm --default 1.9.3-p448
+    rvm --default 2.0.0
 
 Install bundler.  Bundler is a Ruby Gem that allows downloading additional dependencies once we have the Bonnie source code:
 
-    gem install bundler -v '1.2.3'
-
-Install the ruby debugger gem
-
-    gem install debugger -v '1.6.3'
+    gem install bundler
 
 Close the admin console by running:
 
@@ -124,8 +120,8 @@ Close the admin console by running:
 setup rvm for the admin user:
 
     source /etc/profile.d/rvm.sh
-    rvm use 1.9.3-p448
-    rvm --default 1.9.3-p448
+    rvm use 2.0.0
+    rvm --default 2.0.0
 
 5. Installing MongoDB
 -------------------------------------------
@@ -193,14 +189,14 @@ libraries that were installed in step 6.
 
 
 
-11. Configure Passenger / Apache
+9. Configure Passenger / Apache
 -------------------------------------------
 
 Install apache and passenger with the following commands:
 
     sudo -i
     apt-get install apache2
-    gem install passenger -v '3.0.18'
+    gem install passenger
 
 These should be the dependencies required for passenger:
 
@@ -222,12 +218,35 @@ Make the default apache site be the bonnie provided content:
     rm /etc/apache2/sites-enabled/000-default
     ln -s ../sites-available/bonnie /etc/apache2/sites-enabled/000-default
 
-Update the apache configuration with the following commands:
+Locate Ruby and Passenger directory
+    ls /usr/local/rvm/gem/
+    * Ruby directory should be similiar to "ruby-2.0.0-p481" 
+    
+    ls /usr/local/rvm/gem/[your ruby directory]/gem
+    * Passenger directory should be similir to "passenger-4.0.48"
+ 
 
-    echo 'LoadModule passenger_module /usr/local/rvm/gems/ruby-1.9.3-p448/gems/passenger-3.0.18/ext/apache2/mod_passenger.so' > /etc/apache2/mods-available/bonnie.conf
-    echo 'PassengerRoot /usr/local/rvm/gems/ruby-1.9.3-p448/gems/passenger-3.0.18' >> /etc/apache2/mods-available/bonnie.conf
-    echo 'PassengerRuby /usr/local/rvm/wrappers/ruby-1.9.3-p448/ruby' >> /etc/apache2/mods-available/bonnie.conf
+Update the apache configuration with the following commands:
+    
+    echo 'LoadModule passenger_module /usr/local/rvm/gems/[ruby directory]/gems/[passenger directory]/buildout/apache2/mod_passenger.so  > /etc/apache2/mods-available/bonnie.conf
+
+    echo 'PassengerRoot /usr/local/rvm/gems/[ruby directory]/gems/[passenger directory]' >> /etc/apache2/mods-available/bonnie.conf
+
+    echo 'PassengerRuby /usr/local/rvm/wrappers/[ruby directory]' >> /etc/apache2/mods-available/bonnie.conf
     ln -s ../mods-available/bonnie.conf /etc/apache2/mods-enabled/bonnie.conf
+
+Add a file (as root, using sudo -i): 
+   /etc/apache2/conf.d/mod_passenger.conf 
+   With the following content (use output from passenger-install-apache2-module): 
+     LoadModule passenger_module /usr/local/rvm/gems/[ruby directory/gems/[passenger directory]/buildout/apache2/mod_passenger.so 
+     <IfModule mod_passenger.c>
+          PassengerRoot /usr/local/rvm/gems/[ruby directory]/gems/[passenger directory]
+          PassengerDefaultRuby /usr/local/rvm/gems/[ruby directory]/wrappers/ruby
+          PassengerMinInstances 4
+          PassengerMaxPoolSize 4
+          PassengerMaxRequests 1000
+          PassengerPreStart http://localhost/
+     </IfModule> 
 
 Restart apache:
 
