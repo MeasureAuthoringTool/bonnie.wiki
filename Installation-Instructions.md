@@ -212,24 +212,23 @@ Add a file (as root, using sudo -i):
 
 With the following content (changing the path appropriately): 
 
-    
-   <VirtualHost *:80> 
-      DocumentRoot <path>/bonnie/current/public 
-      <Location /assets/>
-        # Use of ETag is discouraged when Last-Modified is present
-        Header unset ETag
-        FileETag None 
-        # RFC says only cache for 1 year
-        ExpiresActive On 
-        ExpiresDefault "access plus 1 year"
-      </Location>
-      <Directory <path>/bonnie/current/public>
-        AllowOverride all
-        Options -MultiViews
-        # Compress css and js
-        AddOutputFilterByType DEFLATE text/css application/x-javascript application/javascript text/javascript
-      </Directory>
-   </VirtualHost> 
+`<VirtualHost *:80> `
+      `DocumentRoot <path>/bonnie/current/public `
+      `<Location /assets/>`
+        `# Use of ETag is discouraged when Last-Modified is present`
+        `Header unset ETag`
+        `FileETag None `
+        `# RFC says only cache for 1 year`
+        `ExpiresActive On `
+        `ExpiresDefault "access plus 1 year"`
+      `</Location>`
+      `<Directory <path>/bonnie/current/public>`
+        `AllowOverride all`
+        `Options -MultiViews`
+        `# Compress css and js`
+        `AddOutputFilterByType DEFLATE text/css application/x-javascript application/javascript text/javascript`
+      `</Directory>`
+   `</VirtualHost> `
 
 Make the default apache site be the bonnie provided content:
 
