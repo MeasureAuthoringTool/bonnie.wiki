@@ -206,12 +206,29 @@ Install the apache passenger module.  If you need other dependencies, the insta
 
     passenger-install-apache2-module
 
-The end of the passenger apache module install will tell you to edit two files.
+Add a file (as root, using sudo -i):
 
-The following set of commands will do those edits for you.  Update the site configuration with:
+    /etc/apache2/sites-available/bonnie
 
-    echo -e '<VirtualHost *:80>\n   DocumentRoot /home/bonnie/bonnie/public\n   <Directory /home/bonnie/bonnie/public>\n      AllowOverride all\n      Options -MultiViews\n   </Directory>\n</VirtualHost>\n' > /tmp/default
-    mv /tmp/default /etc/apache2/sites-available/bonnie
+With the following content (changing the path appropriately): 
+
+   <VirtualHost *:80> 
+      DocumentRoot <path>/bonnie/current/public 
+      <Location /assets/> 
+	# Use of ETag is discouraged when Last-Modified is present
+	Header unset ETag
+	FileETag None 
+	# RFC says only cache for 1 year
+	ExpiresActive On 
+	ExpiresDefault "access plus 1 year"
+      </Location>
+      <Directory <path>/bonnie/current/public> 
+	AllowOverride all
+	Options -MultiViews
+	# Compress css and js
+	AddOutputFilterByType DEFLATE text/css application/x-javascript application/javascript text/javascript 
+      </Directory>
+  </VirtualHost> 
 
 Make the default apache site be the bonnie provided content:
 
@@ -226,7 +243,6 @@ Locate Ruby and Passenger directory
     ls /usr/local/rvm/gem/[your ruby directory]/gem
     * Passenger directory should be similar to "passenger-4.0.48"
  
-
 Update the apache configuration with the following commands:
     
     echo 'LoadModule passenger_module /usr/local/rvm/gems/[ruby directory]/gems/[passenger directory]/buildout/apache2/mod_passenger.so  > /etc/apache2/mods-available/bonnie.conf
