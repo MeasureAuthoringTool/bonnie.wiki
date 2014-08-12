@@ -212,7 +212,8 @@ Add a file (as root, using sudo -i):
 
 With the following content (changing the path appropriately): 
 
-   <VirtualHost *:80> 
+    
+     <VirtualHost *:80> 
       DocumentRoot <path>/bonnie/current/public 
       <Location /assets/> 
 	# Use of ETag is discouraged when Last-Modified is present
@@ -254,7 +255,7 @@ Update the apache configuration with the following commands:
 
 Add a file (as root, using sudo -i):
 
-   /etc/apache2/conf.d/mod_passenger.conf 
+    /etc/apache2/conf.d/mod_passenger.conf 
    
 With the following content (use output from passenger-install-apache2-module): 
      
