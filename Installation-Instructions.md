@@ -219,6 +219,7 @@ Make the default apache site be the bonnie provided content:
     ln -s ../sites-available/bonnie /etc/apache2/sites-enabled/000-default
 
 Locate Ruby and Passenger directory
+
     ls /usr/local/rvm/gem/
     * Ruby directory should be similar to "ruby-2.0.0-p481" 
     
