@@ -220,10 +220,10 @@ Make the default apache site be the bonnie provided content:
 
 Locate Ruby and Passenger directory
     ls /usr/local/rvm/gem/
-    * Ruby directory should be similiar to "ruby-2.0.0-p481" 
+    * Ruby directory should be similar to "ruby-2.0.0-p481" 
     
     ls /usr/local/rvm/gem/[your ruby directory]/gem
-    * Passenger directory should be similir to "passenger-4.0.48"
+    * Passenger directory should be similar to "passenger-4.0.48"
  
 
 Update the apache configuration with the following commands:
@@ -235,9 +235,10 @@ Update the apache configuration with the following commands:
     echo 'PassengerRuby /usr/local/rvm/wrappers/[ruby directory]' >> /etc/apache2/mods-available/bonnie.conf
     ln -s ../mods-available/bonnie.conf /etc/apache2/mods-enabled/bonnie.conf
 
-Add a file (as root, using sudo -i): 
+Add a file (as root, using sudo -i):
    /etc/apache2/conf.d/mod_passenger.conf 
-   With the following content (use output from passenger-install-apache2-module): 
+   
+With the following content (use output from passenger-install-apache2-module): 
      LoadModule passenger_module /usr/local/rvm/gems/[ruby directory/gems/[passenger directory]/buildout/apache2/mod_passenger.so 
      <IfModule mod_passenger.c>
           PassengerRoot /usr/local/rvm/gems/[ruby directory]/gems/[passenger directory]
