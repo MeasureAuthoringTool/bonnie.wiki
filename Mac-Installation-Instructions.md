@@ -1,0 +1,136 @@
+## Absolute Beginner’s Guide to BONNIE Development on a Mac
+
+### Setting up Your BONNIE Environment
+
+1. Download and install xcode developer tools – without them, nothing works
+  * xcode-select --install
+
+2. If needed, setup http_proxies in your bash profile (~/.profile)
+  * export http_proxy="[proxy]"
+  * export https_proxy="[proxy]"
+  * export HTTP_PROXY="[proxy]"
+  * export HTTPS_PROXY="[proxy]"
+  * export no_proxy="localhost,127.0.0.1"
+  * export NO_PROXY="localhost,127.0.0.1"
+
+3. Install homebrew: http://brew.sh/
+
+4. Install mongodb using homebrew
+  * brew install https://raw.githubusercontent.com/Homebrew/homebrew/e766380092dfd523f05b8e79e7ffb0bb85a43161/Library/Formula/mongodb.rb
+  * NOTE: brew install mongodb would normally work, but there is an issue with mongo version 3.0.7
+
+5. Follow instructions for starting mongo db on launch and immediately. Should look something like:
+  * For starting on reboot: ln -sfv /usr/local/opt/mongodb/*.plist ~/Library/LaunchAgents/
+  * For starting immediately: launchctl load ~/Library/LaunchAgents/homebrew.mxcl.mongodb.plist
+
+6. Install gpg: https://gpgtools.org
+
+7. Install RVM: https://rvm.io/
+  * Make sure you install so ruby is included: \curl -sSL https://get.rvm.io | bash -s stable --ruby
+
+8. Restart terminal
+
+9. (Optional) install git bash-completion tools
+  * brew install git bash-completion
+  * Add the following to ~/.bash_profile
+  ```
+    if [ -f `brew --prefix`/etc/bash_completion ]; then
+        . `brew --prefix`/etc/bash_completion
+    fi
+  ```
+
+10. Install bonnie  
+  * mkdir git
+  * cd git
+  * git clone https://github.com/projecttacoma/bonnie.git
+  * cd bonnie
+  * bundle install 
+  * (If this doesn’t work, do ‘gem install bundler’)
+
+11. Set up the database
+  * bundle exec rake db:setup
+
+12. Make a temp directory in ~/git/bonnie
+  * mkdir tmp
+
+13. Turn on the BONNIE demo database
+  * bundle exec rake bonnie:db:reset DEMO=true
+
+14. Open the mongo shell and switch to the bonnie_development database: 
+  * mongo
+  * show dbs 
+  * Should get back: 
+    bonnie_development  0.078GB
+    local               0.078GB
+  * If you don’t see this result, try in various orders starting the mongo db and calling the bundle exec rake commands
+  * use bonnie_development
+
+15. Open the rails shell:
+  * bundle exec rails console
+  * User.last 
+  * Should not be nil.
+  * If you get nil, try in various orders starting the mongo db and calling the bundle exec rake commands
+
+16. Start the web server:
+  * bundle exec rails server
+  * BONNIE should be available at http://localhost:3000
+
+17. Log in
+  * The package comes with one user account:
+    * User: bonnie@example.com
+    * Pass: b0nn13
+  * To make any user an admin, open the rails console (bundle exec rails console) and use the following:
+    * User.first.update_attributes approved: true, admin: true
+    * Replace User.first with any user you would like to make admin, e.g. User.where(email:/\w/).first
+
+### Set up the rest of your Coding Environment
+1. Pull down a few more items from project Tacoma and project Cypress
+  * cd ~/git
+  * git clone https://github.com/projecttacoma/hqmf2js.git 
+  * git clone https://github.com/projectcypress/ health-data-standards.git
+
+2. (optional) download and install Atom
+  *  In Atom, add your BONNIE directory as a project
+    * File > Add Project Folder
+    * Turn off the auto whitespace trimmer (it creates unnecessary diff lines)
+    * File > Preferences > Packages
+    * Search for ‘whitespace’ and disable it
+
+### Troubleshooting and debugging in BONNIE
+
+1. If working with local copies of libraries like hqmf2js or health-data-standards
+  * In /Gemfile, set up BONNIE to pull hqmf2js and health-data-standards from your local environment rather than git
+    * Comment out:
+    ```
+    gem 'health-data-standards', :git => 'https://github.com/projectcypress/health-data-standards.git', :branch => 'master'
+    gem 'hqmf2js', :git => 'https://github.com/projecttacoma/hqmf2js.git', :branch => 'master'
+    ```
+
+    * Uncomment:
+
+    ```
+    # gem 'health-data-standards', :path => '../health-data-standards'
+    # gem 'hqmf2js', path: '../hqmf2js'
+    ```
+
+2. Helpful web browser console commands
+  * bonnie.mainView.getView().model.attributes – this gets the attributes of the model of the current view, which should be super helpful for discovering data inconsistencies
+  * In the chrome developer console (option + command + I)
+  * Sources tab > assets has all of the rendered items for this page (helpful to figure out how everything fits together)
+  * Using the Development db is great, because stuff is not minified like it is for the production db
+
+### git/GitHub Basics
+* Get the original repository
+  * git clone %%github address%%
+* Check out a new branch (mostly for creating bugfixes or new features)
+  * git checkout -b %%some new branch name%% 
+* Check out an existing branch
+  * git checkout %%some existing branch name%% 
+* Figure out the status of your local repository
+  * git status
+* Commit a change to your local repo
+  * git commit -a –m “%%some commit message%%” 
+* Push the change to github
+  * git push origin %%some existing branch name%% 
+* Go back to master
+  * git checkout master
