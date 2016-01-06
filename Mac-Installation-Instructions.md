@@ -3,35 +3,35 @@
 ### Setting up Your BONNIE Environment
 
 1. Download and install xcode developer tools – without them, nothing works
-  * xcode-select --install
+  * `xcode-select --install`
 
 2. If needed, setup http_proxies in your bash profile (~/.profile)
-  * export http_proxy="[proxy]"
-  * export https_proxy="[proxy]"
-  * export HTTP_PROXY="[proxy]"
-  * export HTTPS_PROXY="[proxy]"
-  * export no_proxy="localhost,127.0.0.1"
-  * export NO_PROXY="localhost,127.0.0.1"
+  * `export http_proxy="[proxy]"`
+  * `export https_proxy="[proxy]"`
+  * `export HTTP_PROXY="[proxy]"`
+  * `export HTTPS_PROXY="[proxy]"`
+  * `export no_proxy="localhost,127.0.0.1"`
+  * `export NO_PROXY="localhost,127.0.0.1"`
 
 3. Install homebrew: http://brew.sh/
 
 4. Install mongodb using homebrew
-  * brew install https://raw.githubusercontent.com/Homebrew/homebrew/e766380092dfd523f05b8e79e7ffb0bb85a43161/Library/Formula/mongodb.rb
+  * `brew install https://raw.githubusercontent.com/Homebrew/homebrew/e766380092dfd523f05b8e79e7ffb0bb85a43161/Library/Formula/mongodb.rb`
   * NOTE: brew install mongodb would normally work, but there is an issue with mongo version 3.0.7
 
 5. Follow instructions for starting mongo db on launch and immediately. Should look something like:
-  * For starting on reboot: ln -sfv /usr/local/opt/mongodb/*.plist ~/Library/LaunchAgents/
-  * For starting immediately: launchctl load ~/Library/LaunchAgents/homebrew.mxcl.mongodb.plist
+  * For starting on reboot: `ln -sfv /usr/local/opt/mongodb/*.plist ~/Library/LaunchAgents/`
+  * For starting immediately: `launchctl load ~/Library/LaunchAgents/homebrew.mxcl.mongodb.plist`
 
 6. Install gpg: https://gpgtools.org
 
 7. Install RVM: https://rvm.io/
-  * Make sure you install so ruby is included: \curl -sSL https://get.rvm.io | bash -s stable --ruby
+  * Make sure you install so ruby is included: `\curl -sSL https://get.rvm.io | bash -s stable --ruby`
 
 8. Restart terminal
 
 9. (Optional) install git bash-completion tools
-  * brew install git bash-completion
+  * `brew install git bash-completion`
   * Add the following to ~/.bash_profile
   ```
     if [ -f `brew --prefix`/etc/bash_completion ]; then
@@ -40,54 +40,54 @@
   ```
 
 10. Install bonnie  
-  * mkdir git
-  * cd git
-  * git clone https://github.com/projecttacoma/bonnie.git
-  * cd bonnie
-  * bundle install 
-  * (If this doesn’t work, do ‘gem install bundler’)
+  * `mkdir git`
+  * `cd git`
+  * `git clone https://github.com/projecttacoma/bonnie.git`
+  * `cd bonnie`
+  * `bundle install`
+  * (If this doesn’t work, do `gem install bundler`)
 
 11. Set up the database
-  * bundle exec rake db:setup
+  * `bundle exec rake db:setup`
 
 12. Make a temp directory in ~/git/bonnie
-  * mkdir tmp
+  * `mkdir tmp`
 
 13. Turn on the BONNIE demo database
-  * bundle exec rake bonnie:db:reset DEMO=true
+  * `bundle exec rake bonnie:db:reset DEMO=true`
 
 14. Open the mongo shell and switch to the bonnie_development database: 
-  * mongo
-  * show dbs 
+  * `mongo`
+  * `show dbs` 
   * Should get back: 
-    bonnie_development  0.078GB
-    local               0.078GB
-  * If you don’t see this result, try in various orders starting the mongo db and calling the bundle exec rake commands
-  * use bonnie_development
+    `bonnie_development  0.078GB`
+    `local               0.078GB`
+  * If you don’t see this result, try in various orders starting the mongo db and calling the `bundle exec rake` commands
+  * `use bonnie_development`
 
 15. Open the rails shell:
-  * bundle exec rails console
-  * User.last 
-  * Should not be nil.
+  * `bundle exec rails console`
+  * `User.last` 
+  * Should not be `nil`.
   * If you get nil, try in various orders starting the mongo db and calling the bundle exec rake commands
 
 16. Start the web server:
-  * bundle exec rails server
-  * BONNIE should be available at http://localhost:3000
+  * `bundle exec rails server`
+  * BONNIE should be available at `http://localhost:3000`
 
 17. Log in
   * The package comes with one user account:
     * User: bonnie@example.com
     * Pass: b0nn13
   * To make any user an admin, open the rails console (bundle exec rails console) and use the following:
-    * User.first.update_attributes approved: true, admin: true
+    * `User.first.update_attributes approved: true, admin: true`
     * Replace User.first with any user you would like to make admin, e.g. User.where(email:/\w/).first
 
 ### Set up the rest of your Coding Environment
 1. Pull down a few more items from project Tacoma and project Cypress
-  * cd ~/git
-  * git clone https://github.com/projecttacoma/hqmf2js.git 
-  * git clone https://github.com/projectcypress/ health-data-standards.git
+  * `cd ~/git`
+  * `git clone https://github.com/projecttacoma/hqmf2js.git` 
+  * `git clone https://github.com/projectcypress/ health-data-standards.git`
 
 2. (optional) download and install Atom
   *  In Atom, add your BONNIE directory as a project
@@ -121,16 +121,16 @@
 
 ### git/GitHub Basics
 * Get the original repository
-  * git clone %%github address%%
+  * `git clone %%github address%%`
 * Check out a new branch (mostly for creating bugfixes or new features)
-  * git checkout -b %%some new branch name%% 
+  * `git checkout -b %%some new branch name%%` 
 * Check out an existing branch
-  * git checkout %%some existing branch name%% 
+  * `git checkout %%some existing branch name%%` 
 * Figure out the status of your local repository
-  * git status
+  * `git status`
 * Commit a change to your local repo
-  * git commit -a –m “%%some commit message%%” 
+  * `git commit -a –m “%%some commit message%%”` 
 * Push the change to github
-  * git push origin %%some existing branch name%% 
+  * `git push origin %%some existing branch name%%` 
 * Go back to master
-  * git checkout master
+  * `git checkout master`
