@@ -89,7 +89,7 @@
 1. Pull down a few more items from project Tacoma and project Cypress
   * `cd ~/git`
   * `git clone https://github.com/projecttacoma/hqmf2js.git` 
-  * `git clone https://github.com/projectcypress/ health-data-standards.git`
+  * `git clone https://github.com/projectcypress/health-data-standards.git`
 
 2. (optional) download and install Atom
   *  In Atom, add your BONNIE directory as a project
