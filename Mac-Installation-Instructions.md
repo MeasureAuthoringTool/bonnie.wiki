@@ -60,8 +60,10 @@
   * `mongo`
   * `show dbs` 
   * Should get back: 
-    `bonnie_development  0.078GB`
-    `local               0.078GB`
+  ```
+       bonnie_development  0.078GB
+       local               0.078GB
+  ```
   * If you don’t see this result, try in various orders starting the mongo db and calling the `bundle exec rake` commands
   * `use bonnie_development`
 
@@ -92,11 +94,11 @@
 2. (optional) download and install Atom
   *  In Atom, add your BONNIE directory as a project
     * File > Add Project Folder
-    * Turn off the auto whitespace trimmer (it creates unnecessary diff lines)
+  * Turn off the auto whitespace trimmer (it creates unnecessary diff lines)
     * File > Preferences > Packages
     * Search for ‘whitespace’ and disable it
 
-### Troubleshooting and debugging in BONNIE
+### Troubleshooting and Debugging in BONNIE
 
 1. If working with local copies of libraries like hqmf2js or health-data-standards
   * In /Gemfile, set up BONNIE to pull hqmf2js and health-data-standards from your local environment rather than git
@@ -114,7 +116,7 @@
     ```
 
 2. Helpful web browser console commands
-  * bonnie.mainView.getView().model.attributes – this gets the attributes of the model of the current view, which should be super helpful for discovering data inconsistencies
+  * `bonnie.mainView.getView().model.attributes` – this gets the attributes of the model of the current view, which should be super helpful for discovering data inconsistencies
   * In the chrome developer console (option + command + I)
   * Sources tab > assets has all of the rendered items for this page (helpful to figure out how everything fits together)
   * Using the Development db is great, because stuff is not minified like it is for the production db
