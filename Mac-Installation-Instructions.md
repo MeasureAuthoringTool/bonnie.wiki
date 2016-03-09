@@ -5,6 +5,7 @@
 1. Download and install xcode and xcode developer tools – without them, nothing works
   * Install xcode from the Mac App Store: https://itunes.apple.com/us/app/xcode/id497799835?mt=12
   * `xcode-select --install`
+  * `[sudo] xcodebuild -license accept`
 
 2. If needed, setup http_proxies in your bash profile (~/.profile)
   * `export http_proxy="[proxy]"`
