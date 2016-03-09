@@ -16,6 +16,7 @@
   * `export NO_PROXY="localhost,127.0.0.1"`
 
 3. Install homebrew: http://brew.sh/
+  * `brew link openssl --force`
 
 4. Install mongodb using homebrew
   * `brew install https://raw.githubusercontent.com/Homebrew/homebrew/e766380092dfd523f05b8e79e7ffb0bb85a43161/Library/Formula/mongodb.rb`
@@ -46,6 +47,7 @@
   * `cd git`
   * `git clone https://github.com/projecttacoma/bonnie.git`
   * `cd bonnie`
+  * `gem install eventmachine -v '1.0.7'`
   * `bundle install`
   * (If this doesn’t work, do `gem install bundler`)
 
