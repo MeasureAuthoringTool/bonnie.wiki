@@ -10,7 +10,7 @@ This is a quick rundown of the key directories in Bonnie.
 | /app/assets/javascripts/templates| [Handlebars](http://handlebarsjs.com/) templates. |
 | /app/assets/javascripts/views    | Thorax view classes defined here. |
 | /app/assets/stylesheets          | Stylesheets in .less format. |
-| **/app/contollers**              | **Rails controllers.** |
+| **/app/controllers**              | **Rails controllers.** |
 | /app/models                      | Mongoid model for the Bonnie User resides here. |
 | /app/views                       | Rails views. |
 | /config                          | Rails application configuration. |
