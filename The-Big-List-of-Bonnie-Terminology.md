@@ -1,10 +1,12 @@
-# eCQM-specific
 | Term            | Description |
 |-----------------|--------------------------------|
+| Complexity | |
 | Data Criteria | |
+| Expected Value | |
+| Logic | |
 | Population | |
 | Stratification | |
-
+| Value Set | |
 
 # Healthcare
 
