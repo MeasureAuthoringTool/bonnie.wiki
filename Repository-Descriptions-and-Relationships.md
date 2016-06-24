@@ -5,6 +5,8 @@
 ## Bonnie Bundler
 [git repository](https://github.com/projecttacoma/bonnie_bundler)
 
+Manages loading XML or MAT packages. Uses the Health Data Standards library to manage the HQMF XML loading. Uses the SimpleXML Parser to manage the SimpleXML loading. Bonnie Bundler is given a configuration file from Bonnie (`bonnie/config/bonnie.yml`).
+
 Bonnie Bundler depends on:
 * Health Data Standards
 * Quality Measure Engine
@@ -36,3 +38,8 @@ HQMF2js depends on
 
 ## SimpleXML Parser
 [git repository](https://github.com/projecttacoma/simplexml_parser)
+
+Parses the MAT SimpleXML format into the HQMF Document model, the representation of a measure in Health Data Standards.
+
+SimpleXML Parser depends on
+* Health Data Standards
