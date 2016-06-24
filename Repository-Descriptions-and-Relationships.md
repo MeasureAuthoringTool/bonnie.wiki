@@ -5,10 +5,17 @@
 ## Bonnie Bundler
 [git repository](https://github.com/projecttacoma/bonnie_bundler)
 
+Bonnie Bundler depends on:
+* Health Data Standards
+* Quality Measure Engine
+* HQMF2js
+* HQuery Patient API
+* SimpleXML Parser
+
 ## Health Data Standards
 [git repository](https://github.com/projectcypress/health-data-standards)
 
-Health Data Standards is a library that parses and generates various health data standards. Of interest to Bonnie, Health Data Standards manages parsing HQMF-QDM measures and puts them into an HQMF document model. Additionally, Health Data Standards generates the QRDA documents associated with the synthetic patient test sets included in Bonnie.
+Health Data Standards is a library that parses and generates various health data standards. Relevant to Bonnie, Health Data Standards manages parsing HQMF-QDM measures and puts them into an HQMF document model. Additionally, Health Data Standards generates the QRDA documents associated with the synthetic patient test sets included in Bonnie.
 
 Health Data Standards does not have any internal dependencies.
 
@@ -17,7 +24,9 @@ Health Data Standards does not have any internal dependencies.
 
 HQMF2js takes a measure represented as an HQMF document model (as defined in Health Data Standards) and converts the measure logic to javascript code to be used in client-side measure calculations.
 
-HQMF2js depends on HQuery Patient API and Health Data Standards.
+HQMF2js depends on
+* HQuery Patient API
+* Health Data Standards.
 
 ## HQuery Patient API
 [git repository](https://github.com/projecttacoma/patientapi)
