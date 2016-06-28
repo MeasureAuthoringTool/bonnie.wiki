@@ -30,15 +30,17 @@ HQMF2js depends on
 * HQuery Patient API
 * Health Data Standards.
 
-## HQuery Patient API
+## hQuery Patient API
 [git repository](https://github.com/projecttacoma/patientapi)
+
+The hQuery Patient API creates an interface to allow patient calculations to be done across patient models. In Bonnie, the Patient API is only used in the auto-generated JavaScript logic. It takes a patient model as an argument. The resulting patient object is used in all of the calculation methods.
+
+hQuery Patient API does not have any internal dependencies.
 
 ## Quality Measure Engine
 [git repository](https://github.com/pophealth/quality-measure-engine)
 
-Quality Measure Engine is a library designed to calculate clinical quality measures over a given population. Quality measures are described via JSON and provide the details on what information is needed from a patient record to calculate a quality measure. The logic of the measure is described in JavaScript using the MapReduce algorithmic framework.
-
-Quality Measure Engine is used exclusively by the Bonnie Bundler project for generating bundle exports.
+The Quality Measure Engine calculates clinical quality measures over a given population. The results are output in JSON and the measure logic is output in JavaScript. The Quality Measure Engine is exclusively used in Bonnie to create bundles for Cypress. It is used by the Bonnie Bundler project.
 
 Quality Measure Engine has no internal dependencies.
 
