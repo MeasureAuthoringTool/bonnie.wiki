@@ -5,7 +5,7 @@
 ## Bonnie Bundler
 [git repository](https://github.com/projecttacoma/bonnie_bundler)
 
-Manages loading XML or MAT packages. Uses the Health Data Standards library to manage the HQMF XML loading. Uses the SimpleXML Parser to manage the SimpleXML loading. Bonnie Bundler is given a configuration file from Bonnie (`bonnie/config/bonnie.yml`).
+Bonnie Bundler manages loading XML or MAT packages and outputting reports. It uses the Health Data Standards library to manage the HQMF XML loading and the SimpleXML Parser to manage the SimpleXML loading. It uses the Quality Measure Engine for creating bundle export. The bundle exports are used by the Cypress team. Bonnie Bundler is given a configuration file from Bonnie (`bonnie/config/bonnie.yml`).
 
 Bonnie Bundler depends on:
 * Health Data Standards
@@ -36,10 +36,16 @@ HQMF2js depends on
 ## Quality Measure Engine
 [git repository](https://github.com/pophealth/quality-measure-engine)
 
+Quality Measure Engine is a library designed to calculate clinical quality measures over a given population. Quality measures are described via JSON and provide the details on what information is needed from a patient record to calculate a quality measure. The logic of the measure is described in JavaScript using the MapReduce algorithmic framework.
+
+Quality Measure Engine is used exclusively by the Bonnie Bundler project for generating bundle exports.
+
+Quality Measure Engine has no internal dependencies.
+
 ## SimpleXML Parser
 [git repository](https://github.com/projecttacoma/simplexml_parser)
 
-Parses the MAT SimpleXML format into the HQMF Document model, the representation of a measure in Health Data Standards.
+SimpleXML Parser parses the MAT SimpleXML format into the HQMF Document model, the representation of a measure in Health Data Standards.
 
 SimpleXML Parser depends on
 * Health Data Standards
