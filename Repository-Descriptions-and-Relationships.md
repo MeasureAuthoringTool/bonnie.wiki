@@ -2,6 +2,16 @@
 ## Bonnie
 [git repository](https://github.com/projecttacoma/bonnie)
 
+Bonnie is an application that enables measure developers to test their electronic clinical quality measures (eCQMs) by creating a test deck of synthetic patient records. These synthetic patient records are calculated against the measure logic and help ensure that the clinical intent of the measure is being met.
+
+Bonnie depends on:
+* Bonnie Bundler
+* Health Data Standards
+* Quality Measure Engine
+* HQMF2js
+* HQuery Patient API
+* SimpleXML Parser
+
 ## Bonnie Bundler
 [git repository](https://github.com/projecttacoma/bonnie_bundler)
 
