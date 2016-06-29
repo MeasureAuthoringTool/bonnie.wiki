@@ -1,4 +1,4 @@
-# Repository Descriptions
+# Descriptions and Relationships
 ## Bonnie
 [git repository](https://github.com/projecttacoma/bonnie)
 
@@ -61,3 +61,6 @@ SimpleXML Parser parses the MAT SimpleXML format into the HQMF Document model, t
 
 SimpleXML Parser depends on
 * Health Data Standards
+
+# Diagrams
+
