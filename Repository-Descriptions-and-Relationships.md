@@ -64,3 +64,14 @@ SimpleXML Parser depends on
 
 # Diagrams
 
+<img src="https://raw.githubusercontent.com/wiki/projecttacoma/bonnie/images/export_qrda.png" alt="Export QRDA repository flow" width="300">
+
+<img src="https://raw.githubusercontent.com/wiki/projecttacoma/bonnie/images/upload_measure.png" alt="Upload measure repository flow" width="300">
+
+<img src="https://raw.githubusercontent.com/wiki/projecttacoma/bonnie/images/calculate_patient.png" alt="Calculate patient repository flow" width="300">
+
+<img src="https://raw.githubusercontent.com/wiki/projecttacoma/bonnie/images/HQMF_upload.png" alt="HQMF upload repository flow" width="300">
+
+<img src="https://raw.githubusercontent.com/wiki/projecttacoma/bonnie/images/MAT_package_upload.png" alt="MAT package upload repository flow" width="600">
+
+<img src="https://raw.githubusercontent.com/wiki/projecttacoma/bonnie/images/SimpleXML_upload.png" alt="SimpleXML upload repository flow" width="600">
