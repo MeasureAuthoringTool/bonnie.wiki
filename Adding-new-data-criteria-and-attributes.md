@@ -48,11 +48,11 @@ To add "Immunization, Allergy", add the following:
 For each field:
 * key: The QDM datatype and status or the QDM datatype and subcategory.
 * `title`:
-* `category`: The QDM datatype. This is used as `data_criteria.rb` as a way to collect multiple data criteria with the same data type together (e.g. "Immunization, Administered" and "Immunization, Ordered").
-* `definition`:
-* `status`:
-* `sub_category`:
-* `hard_status`:
+* `category`: The QDM datatype (plural). This is used as `data_criteria.rb` as a way to collect multiple data criteria with the same data type together (e.g. "Immunization, Administered" and "Immunization, Ordered").
+* `definition`: The datatype (singular) combined with the subcategory. [Lizzie note: I do not know why this is combined with subcategory or why this is a separate field from category. They seem materially the same if subcategory isn't included. Subcategory is always removed from this field when it is used in the code.]
+* `status`: An action on the datatype. Examples are `Recommended`, `Ordered`, `Performed`, and `Administered`.
+* `sub_category`: A modifier on the datatype that is not an action. Examples are `Allergy`, `Adverse Event`, `From Patient to Provider`. [Lizzie note: This seems functionally the same as `status` and is used in place of `status` in the code when `status` isn't present. `status` and `sub_category` never seem to both be present in a data criteria, so these are basically the same thing.]
+* `hard_status`: A flag that defines how logic around this criteria should be processed. `false` means that events without a `status` field (in addition to data criteria with a matching status field) can be included in calculations around this data criteria. `true` means that only data criteria with a matching status field can be included in calculations around this data criteria.
 * `patient_api_function`:
 * `not_supported`:
 
