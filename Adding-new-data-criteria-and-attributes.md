@@ -16,7 +16,7 @@ Documentation for "Immunization, Allergy" can be found in:
 
 `data_criteria.json` is used in `lib/hqmf-model/data_criteria.rb`. In `data_criteria.rb`, `data_criteria.json` is parsed to create a settings mapping
 
-To add "Immunization, Administered", add the following:
+To add "Immunization, Administered", add the following (note that `status` is used):
 
 ```json
   "immunization_administered":{
@@ -31,7 +31,7 @@ To add "Immunization, Administered", add the following:
 ```
 
 
-To add "Immunization, Allergy", add the following:
+To add "Immunization, Allergy", add the following (note that `sub_category` is used and `definition` is different):
 
 ```json
   "immunization_allergy":{
@@ -47,13 +47,41 @@ To add "Immunization, Allergy", add the following:
 
 For each field:
 * key: The QDM datatype and status or the QDM datatype and subcategory.
-* `title`:
+* `title`: The QDM datatype (singular) concatenated with the status or subcategory.
 * `category`: The QDM datatype (plural). This is used as `data_criteria.rb` as a way to collect multiple data criteria with the same data type together (e.g. "Immunization, Administered" and "Immunization, Ordered").
-* `definition`: The datatype (singular) combined with the subcategory. _[Lizzie note: I do not know why this is combined with subcategory or why this is a separate field from category. They seem materially the same if subcategory isn't included. Subcategory is always removed from this field when it is used in the code.]_
-* `status`: An action on the datatype. Examples are `Recommended`, `Ordered`, `Performed`, and `Administered`.
+* `definition`: The datatype (singular) combined with the subcategory. This is used within `lib/health-data-standards/util/hqmfr2_template_oid_map.json`. _[Lizzie note: I do not know why this is combined with subcategory or why this is a separate field from category. They seem materially the same if subcategory isn't included. Subcategory is always removed from this field when it is used in the code.]_
+* `status`: An action on the datatype. Examples are `Recommended`, `Ordered`, `Performed`, and `Administered`. This is used within `lib/health-data-standards/util/hqmfr2_template_oid_map.json`.
 * `sub_category`: A modifier on the datatype that is not an action. Examples are `Allergy`, `Adverse Event`, `From Patient to Provider`. _[Lizzie note: This seems functionally the same as `status` and is used in place of `status` in the code when `status` isn't present. `status` and `sub_category` never seem to both be present in a data criteria, so these are basically the same thing.]_
 * `hard_status`: A flag that defines how logic around this criteria should be processed. `false` means that events without a `status` field (in addition to data criteria with a matching status field) can be included in calculations around this data criteria. `true` means that only data criteria with a matching status field can be included in calculations around this data criteria.
-* `patient_api_function`:
-* `not_supported`:
+* `patient_api_function`: How this type of data criteria on the patient model is accessed through the Patient API. This will either be in the [Patient API repository](https://github.com/projecttacoma/patientapi) (`app/assets/patient.js`) or in the [HQMF2JS repository](https://github.com/projecttacoma/hqmf2js) (`app/assets/javascripts/patient_api_extension.js.coffee`).
+* `not_supported`: Whether or not this data criteria is supported within Bonnie (i.e. whether or not there's a Patient API function).
+
+### lib/health-data-standards/util/hqmfr2_template_oid_map.json
+
+`hqmfr2_template_oid_map.json` is used in `lib/health-data-standards/util/hqmf_template_helper.rb` to get the template OID based on the `definition` and `status` of a data criteria, or vice-versa. This is used to help parse HQMF and also to help generate QRDA.
+
+To add "Immunization, Administered", add the following (note that `status` is used):
+
+```json
+  "2.16.840.1.113883.10.20.28.3.112":{
+      "definition":"immunization",
+      "status":"administered",
+      "negation":false},
+```
+
+To add "Immunization, Allergy", add the following (note that `status` is not used and `definition` is different):
+
+```json
+  "2.16.840.1.113883.10.20.28.3.114":{
+      "definition":"immunization_allergy",
+      "status":"",
+      "negation":false},
+```
+
+For each field:
+* `key`: The HQMF template OID for the data criteria.
+* `definition`: The data criteria definition as defined in `lib/hqmf-model/data_criteria.json`.
+* `status`: The data criteria status as defined in `lib/hqmf-model/data_criteria.json`.
+* `negation`: Whether or not the data criteria can be negated. This is determined by the presence of `negationRationale` in the QDM model.
 
 ## SimpleXML
