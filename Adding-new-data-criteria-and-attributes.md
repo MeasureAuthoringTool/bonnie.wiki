@@ -151,6 +151,8 @@ codeSystemName="SNOMED-CT">
 
 The `<code valueSet="{$QDMElementValueSetOID}"/>` is the line that's accessed by `./*/cda:participation[@typeCode='CSM']/cda:role/cda:playingEntity[@classCode='MMAT']/cda:code`.
 
+### [Patient API](https://github.com/projecttacoma/patientapi):app/assets/javascripts/
 
+This directory needs to be checked to see if a new model needs to be created for the Patient API. It's likely that the new data criteria will be a variation on an existing data type, and you won't need to add a new model. However, you may need to change the existing model to make sure that it contains any new attributes.
 
 ## SimpleXML
