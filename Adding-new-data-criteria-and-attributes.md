@@ -12,7 +12,7 @@ Documentation for "Immunization, Allergy" can be found in:
 
 ## HQMF
 
-### lib/hqmf-model/data_criteria.json
+### [health-data-standards](https://github.com/projectcypress/health-data-standards):lib/hqmf-model/data_criteria.json
 
 `data_criteria.json` is used in `lib/hqmf-model/data_criteria.rb`. In `data_criteria.rb`, `data_criteria.json` is parsed to create a settings mapping
 
@@ -56,7 +56,7 @@ For each field:
 * `patient_api_function`: How this type of data criteria on the patient model is accessed through the Patient API. This will either be in the [Patient API repository](https://github.com/projecttacoma/patientapi) (`app/assets/patient.js`) or in the [HQMF2JS repository](https://github.com/projecttacoma/hqmf2js) (`app/assets/javascripts/patient_api_extension.js.coffee`).
 * `not_supported`: Whether or not this data criteria is supported within Bonnie (i.e. whether or not there's a Patient API function).
 
-### lib/health-data-standards/util/hqmfr2_template_oid_map.json
+### [health-data-standards](https://github.com/projectcypress/health-data-standards):lib/health-data-standards/util/hqmfr2_template_oid_map.json
 
 `hqmfr2_template_oid_map.json` is used in `lib/health-data-standards/util/hqmf_template_helper.rb` to get the template OID based on the `definition` and `status` of a data criteria, or vice-versa. This is used to help parse HQMF and also to help generate QRDA.
 
@@ -83,5 +83,74 @@ For each field:
 * `definition`: The data criteria definition as defined in `lib/hqmf-model/data_criteria.json`.
 * `status`: The data criteria status as defined in `lib/hqmf-model/data_criteria.json`.
 * `negation`: Whether or not the data criteria can be negated. This is determined by the presence of `negationRationale` in the QDM model.
+
+### [health-data-standards](https://github.com/projectcypress/health-data-standards):lib/hqmf-parser/2.0/value_set_helper.rb
+
+`value_set_helper.rb` is used in `lib/hqmf-parser/2.0/data_criteria_helpers/dc_post_processing.rb` to get the appropriate value set for the data criteria. `value_set_helper.rb` contains a mapping between HQMF template OIDs and the xpath to the value set reference within the template.
+
+To add "Immunization, Administered", you'd add:
+
+```ruby
+'2.16.840.1.113883.10.20.28.3.112' => { valueset_path: "./*/cda:participation[@typeCode='CSM']/cda:role/cda:playingManufacturedMaterial[@classCode='MMAT']/cda:code", result_path: nil }
+```
+
+You can see this by looking at the [HQMF QDM IG](http://www.hl7.org/implement/standards/product_brief.cfm?product_id=346). In volume 2 on page 179 it describes the structure of the "Immunization, Administered" data criteria. On page 183, it gives an example of this data type.
+
+```xml
+<substanceAdministrationCriteria classCode="SBADM" moodCode="EVN">
+  <templateId>
+    <item root="2.16.840.1.113883.10.20.28.3.112"/>
+  </templateId>
+  <id root="de28ff02-d2cf-436e-898a-58eb49e15b47"/>
+  <code code="416118004" codeSystem="2.16.840.1.113883.6.96">
+    <displayName value="Administration"/>
+  </code>
+  <title value="Immunization, Administered"/>
+  <statusCode code="completed"/>
+  <participation typeCode="CSM">
+    <role classCode="MANU">
+      <playingManufacturedMaterial classCode="MMAT" determinerCode="KIND">
+        <code valueSet="{$QDMElementValueSetOID}"/>
+      </playingManufacturedMaterial>
+    </role>
+  </participation>
+</substanceAdministrationCriteria>
+```
+
+The `<code valueSet="{$QDMElementValueSetOID}"/>` is the line that's accessed by `./*/cda:participation[@typeCode='CSM']/cda:role/cda:playingManufacturedMaterial[@classCode='MMAT']/cda:code`.
+
+To add "Immunization, Allergy", you'd add:
+
+```ruby
+'2.16.840.1.113883.10.20.28.3.114' => { valueset_path: "./*/cda:participation[@typeCode='CSM']/cda:role/cda:playingEntity[@classCode='MMAT']/cda:code", result_path: nil }
+```
+
+You can see this by looking at the [HQMF QDM IG](http://www.hl7.org/implement/standards/product_brief.cfm?product_id=346). In volume 2 on page 183 it describes the structure of the "Immunization, Allergy" data criteria. On page 187, it gives an example of this data type.
+
+```xml
+<observationCriteria classCode="OBS" moodCode="EVN">
+  <templateId>
+    <item root="2.16.840.1.113883.10.20.28.3.114"/>
+  </templateId>
+  <id root="DA60953A-89EB-4255-8CCF-058996928FBB"/>
+  <code code="ASSERTION" codeSystem="2.16.840.1.113883.5.4"/>
+  <title value="Immunization, Allergy"/>
+  <value xsi:type="CD" code="416098002" codeSystem="2.16.840.1.113883.6.96"
+codeSystemName="SNOMED-CT">
+    <displayName value="Drug Allergy"/>
+  </value>
+  <participation typeCode="CSM">
+    <role classCode="MANU">
+      <playingEntity classCode="MMAT" determinerCode="KIND">
+        <code valueSet="{$QDMElementValueSetOID}"/>
+      </playingEntity>
+    </role>
+  </participation>
+</observationCriteria>
+```
+
+The `<code valueSet="{$QDMElementValueSetOID}"/>` is the line that's accessed by `./*/cda:participation[@typeCode='CSM']/cda:role/cda:playingEntity[@classCode='MMAT']/cda:code`.
+
+
 
 ## SimpleXML
