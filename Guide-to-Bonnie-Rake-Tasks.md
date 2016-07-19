@@ -20,10 +20,25 @@ It's possible to move a measure from one user account to another, moving all tes
 
     bundle exec rake bonnie:users:move_measure SOURCE_EMAIL="<source-user-email>" DEST_EMAIL="<destination-user-email>" CMS_ID="<measure-cms-id>"
 
-## Exporting user patient spreadsheets
+## Exporting a User's Test Patient Record Spreadsheets
 
 Users can export their test patient data with corresponding calculation results in excel format using the web interface; there's a rake task that allows the same spreadsheets to be generated for a user account, one spreadsheet per measure:
 
     bundle exec rake bonnie:users:export_spreadsheets USER_EMAIL="<user-email>"
 
 The measures are exported into files with the name &lt;measure-cms-id&gt;.xlsx
+
+## Resetting a Database and Loading Basic Data
+
+For development or demonstration purposes it can be useful to reset a Bonnie database and populate it with some basic data:
+
+    bundle exec rake bonnie:db:reset
+
+This can be limited to a smaller set of data by using the DEMO flag
+
+    bundle exec rake bonnie:db:reset DEMO=true
+
+This task clears all existing data and populates the database with a single user account with some measures loaded:
+
+    Username: bonnie@example.com
+    Password: b0nn13
