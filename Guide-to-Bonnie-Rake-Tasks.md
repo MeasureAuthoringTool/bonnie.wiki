@@ -1,5 +1,3 @@
-# Guide to Bonnie Rake Tasks
-
 ## Granting and Revoking Access
 
 Rake tasks can be used to grant and revoke access to the admin role (used for administering the site), the portfolio role (used for creating sets of test patients across measures, such as for Cypress test decks), the dashboard role (which makes the complexity and change dashboard available to a user) and the dashboard_set role (which makes all measures loaded in a user account available on the complexity and change dashboard). The various tasks include
@@ -15,3 +13,17 @@ Rake tasks can be used to grant and revoke access to the admin role (used for ad
 
     bundle exec rake bonnie:users:grant_dashboard_set EMAIL="<user-email>"
     bundle exec rake bonnie:users:revoke_dashboard_set EMAIL="<user-email>"
+
+## Moving Measures Between Accounts
+
+It's possible to move a measure from one user account to another, moving all test patient records and copying all value sets:
+
+    bundle exec rake bonnie:users:move_measure SOURCE_EMAIL="<source-user-email>" DEST_EMAIL="<destination-user-email>" CMS_ID="<measure-cms-id>"
+
+## Exporting user patient spreadsheets
+
+Users can export their test patient data with corresponding calculation results in excel format using the web interface; there's a rake task that allows the same spreadsheets to be generated for a user account, one spreadsheet per measure:
+
+    bundle exec rake bonnie:users:export_spreadsheets USER_EMAIL="<user-email>"
+
+The measures are exported into files with the name &lt;measure-cms-id&gt;.xlsx
