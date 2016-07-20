@@ -56,3 +56,26 @@ When measures are saved, some actions are completed triggered by the save just p
     bundle exec rake bonnie:db:resave_measures
 
 Note that this does not regenerate the measure calculation JavaScript, to do that see the reset_js task.
+
+## Backup the Bonnie Database
+
+The contents of a Bonnie MongoDB database can be dumped to a backup file using
+
+    bundle exec rake bonnie:db:dump
+
+This can be used for creating snapshots for, say, debugging or as part of a regular backup process. If used as part of a regular backup process there's a companion rake task that prunes the database dumps, keeping daily snapshots for the most recent month but deleting older files so as to only keep weekly snapshots for older backups:
+
+    bundle exec rake bonnie:db:prune_dumps
+
+## Regenerating Measure JavaScript
+
+QDM logic based measures are calculated in Bonnie by generating executable JavaScript based on the measure logic, which then gets run against patient data. This JavaScript is automatically created when a Measure is loaded into Bonnie, and is cached on the Measure object, since once generated it does not normally need to change. There are some circumstances where the measure logic JavaScript needs to be regenerated, such as when a bug is fixed in the actual generation code. To regenerate the JavaScript for all measures in the database, run
+
+    bundle exec rake bonnie:measures:reset_js
+
+The reset_js rake task combines two other tasks for clearing the JS and generating the JS, which can be invoked individually if desired:
+
+    bundle exec rake bonnie:measures:clear_js
+    bundle exec rake bonnie:measures:pregenerate_js
+
+Note that if a measure does not have JS, it will be created and cached the next time that measure is used within Bonnie.
