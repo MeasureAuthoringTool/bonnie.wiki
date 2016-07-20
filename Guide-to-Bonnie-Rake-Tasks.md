@@ -148,6 +148,20 @@ This calculates every patient record in the Bonnie DB against the measure its as
 
     bundle exec rake bonnie:calculation_tests:test_regression
 
-This will compare the calculation results to the stored calculation results and display and discrepancies.
+This will compare the calculation results to the stored calculation results and display any discrepancies.
 
 If the goal is to just run all the calculations and see if there are execution errors, without actually considering results, run the following task:
+
+    bundle exec rake bonnie:calculation_tests:calculate_all
+
+### Colorization Tests
+
+To run the colorization tests, first set up the development environment to a state before any code changes are present, then run
+
+    bundle exec rake bonnie:colorization_tests:prime_regression
+
+This calculates every patient record in the Bonnie DB against the measure its associated with and stores the rationale and specificsRationale in the database. After the prime step completes, update the development environment to a state that includes the code changes to be tested and run
+
+    bundle exec rake bonnie:colorization_tests:test_regression
+
+This will compare the calculation results to the stored calculation results and display any discrepancies.
