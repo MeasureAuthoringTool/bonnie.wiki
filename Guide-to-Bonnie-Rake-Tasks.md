@@ -79,3 +79,31 @@ The reset_js rake task combines two other tasks for clearing the JS and generati
     bundle exec rake bonnie:measures:pregenerate_js
 
 Note that if a measure does not have JS, it will be created and cached the next time that measure is used within Bonnie.
+
+## Re-materialize Patients
+
+For calculation, Bonnie makes use of a patient model where the important parts look something like
+
+    {
+        birthdate: ...
+        first: ...
+        last: ...
+        conditions: [...]
+        encounters: [...]
+        procedures: [...]
+    }
+
+For patient creation and editing, the important parts of the patient model look more like
+
+    {
+        birthdate: ...
+        first: ...
+        last: ...
+        source_data_criteria: [...]
+    }
+
+Where the `source_data_criteria` contains information on all the conditions, encounters, procedures, etc that are part of the patient history. Before calculation can happen, the data in `source_data_criteria` needs to be translated into data for populating the conditions, encounters, etc fields, including the selection of appropriate codes (ie ICD-10, SNOMED, etc). That step is called "materialization". All test patient records in Bonnie can be "re-materialized" via a rake task:
+
+**NOTE: This rake task has a significant issue, and should not be run until it's addressed; notably, when codes are selected during materialization, previously selected codes are preserved on the `source_data_criteria` and are re-used; this happens correctly for primary codes for data criteria (ie Encounter, Performed: Office Visit), but not for embedded field values (ie a Diagnosis embedded within an Encounter, Performed). This may cause some codes to change unexpectedly, changing calculation results. **
+
+    bundle exec rake bonnie:patients:materialize_all
