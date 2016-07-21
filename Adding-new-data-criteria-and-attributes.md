@@ -151,6 +151,24 @@ codeSystemName="SNOMED-CT">
 
 The `<code valueSet="{$QDMElementValueSetOID}"/>` is the line that's accessed by `./*/cda:participation[@typeCode='CSM']/cda:role/cda:playingEntity[@classCode='MMAT']/cda:code`.
 
+### [health-data-standards](https://github.com/projectcypress/health-data-standards):lib/health-data-standards/models/record.rb
+
+A reference to the new data type needs to be added to the `Record` class (this represents a patient).
+
+You will need to add the following for immunizations:
+
+```ruby
+  embeds_many :immunizations
+```
+
+And then add `immunizations` to the `Sections` array:
+
+```ruby
+  Sections = [:allergies, :care_goals, :conditions, :encounters, :immunizations, :medical_equipment,
+   :medications, :procedures, :results, :communications, :family_history, :social_history, :vital_signs, :support, :advance_directives,
+   :insurance_providers, :functional_statuses]
+```
+
 ### [Patient API](https://github.com/projecttacoma/patientapi):app/assets/javascripts/
 
 This directory needs to be checked to see if a new model needs to be created for the Patient API. It's likely that the new data type will be a variation on an existing data type, and you won't need to add a new model. However, you may need to change the existing model to make sure that it contains any new attributes.
