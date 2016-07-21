@@ -144,7 +144,7 @@ To run the calculation tests, first set up the development environment to a stat
 
     bundle exec rake bonnie:calculation_tests:prime_regression
 
-This calculates every patient record in the Bonnie DB against the measure its associated with and stores the calculation result in the database. After the prime step completes, update the development environment to a state that includes the code changes to be tested and run
+This calculates every patient record in the Bonnie DB against the measure it's associated with and stores the calculation result in the database. After the prime step completes, update the development environment to a state that includes the code changes to be tested and run
 
     bundle exec rake bonnie:calculation_tests:test_regression
 
@@ -160,7 +160,7 @@ To run the colorization tests, first set up the development environment to a sta
 
     bundle exec rake bonnie:colorization_tests:prime_regression
 
-This calculates every patient record in the Bonnie DB against the measure its associated with and stores the rationale and specificsRationale in the database. After the prime step completes, update the development environment to a state that includes the code changes to be tested and run
+This calculates every patient record in the Bonnie DB against the measure it's associated with and stores the rationale and specificsRationale in the database. After the prime step completes, update the development environment to a state that includes the code changes to be tested and run
 
     bundle exec rake bonnie:colorization_tests:test_regression
 
