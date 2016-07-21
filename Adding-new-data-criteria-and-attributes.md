@@ -153,6 +153,34 @@ The `<code valueSet="{$QDMElementValueSetOID}"/>` is the line that's accessed by
 
 ### [Patient API](https://github.com/projecttacoma/patientapi):app/assets/javascripts/
 
-This directory needs to be checked to see if a new model needs to be created for the Patient API. It's likely that the new data criteria will be a variation on an existing data type, and you won't need to add a new model. However, you may need to change the existing model to make sure that it contains any new attributes.
+This directory needs to be checked to see if a new model needs to be created for the Patient API. It's likely that the new data type will be a variation on an existing data type, and you won't need to add a new model. However, you may need to change the existing model to make sure that it contains any new attributes.
+
+Apparently, several of these model files were developed _before_ QDM was developed. This means there are some misalignments with QDM.
+
+Most models inherit from the `CodedEntry` class (in `app/assets/javascripts/core.js.coffee`). The `CodedEntry` class provides things like `startDate`, `endDate`, `reason`, and `negationReason` (like `negationRationale`).
+
+### [Patient API](https://github.com/projecttacoma/patientapi):app/assets/javascripts/patient.js.coffee
+
+This file needs to be modified to reference any new models that needed to be created.
+
+You add a dependency at the top of the file:
+
+```
+# =require immunization.js.coffee
+```
+
+And then add a reference to a set of objects for the new model:
+
+```
+  ###*
+  @returns {hQuery.CodedEntryList} A list of {@link Immunization} objects
+  ###
+  immunizations: ->
+    list = new hQuery.CodedEntryList
+    if @json['immunizations']
+      for immunization in @json['immunizations']
+        list.pushIfUsable(new hQuery.Immunization(immunization))
+    list
+```
 
 ## SimpleXML
