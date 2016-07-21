@@ -165,13 +165,13 @@ This file needs to be modified to reference any new models that needed to be cre
 
 You add a dependency at the top of the file:
 
-```
+```coffee
 # =require immunization.js.coffee
 ```
 
 And then add a reference to a set of objects for the new model:
 
-```
+```coffee
   ###*
   @returns {hQuery.CodedEntryList} A list of {@link Immunization} objects
   ###
