@@ -271,7 +271,7 @@ Find the model for whatever data criteria the attribute belongs to and add the a
 field :diagnosis, type: Hash
 ```
 
-## [Patient API](https://github.com/projecttacoma/patientapi):app/assets/javascripts/ or 
+## [Patient API](https://github.com/projecttacoma/patientapi):app/assets/javascripts/ or [HQMF2JS repository](https://github.com/projecttacoma/hqmf2js):app/assets/javascripts/patient_api_extension.js.coffee
 
 Find the model for whatever data criteria the attribute belongs to and add the attribute to that data model. For instance, "Diagnosis" belongs to "Encounter, Performed". This is represented by `app/assets/javascripts/encounter.js.coffee`. For "Diagnosis", add the following:
 
