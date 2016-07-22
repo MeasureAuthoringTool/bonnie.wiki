@@ -10,9 +10,7 @@ Documentation for "Immunization, Allergy" can be found in:
 * [QMD 4.2](https://ecqi.healthit.gov/system/files/qdm_4_2.pdf) page 40
 * [HQMF QDM IG](http://www.hl7.org/implement/standards/product_brief.cfm?product_id=346) vol 2 page 183
 
-## HQMF
-
-### [health-data-standards](https://github.com/projectcypress/health-data-standards):lib/hqmf-model/data_criteria.json
+## [health-data-standards](https://github.com/projectcypress/health-data-standards):lib/hqmf-model/data_criteria.json
 
 `data_criteria.json` is used in `lib/hqmf-model/data_criteria.rb`. In `data_criteria.rb`, `data_criteria.json` is parsed to create a settings mapping
 
@@ -56,7 +54,7 @@ For each field:
 * `patient_api_function`: How this type of data criteria on the patient model is accessed through the Patient API. This will either be in the [Patient API repository](https://github.com/projecttacoma/patientapi) (`app/assets/javascripts/patient.js.coffee`) or in the [HQMF2JS repository](https://github.com/projecttacoma/hqmf2js) (`app/assets/javascripts/patient_api_extension.js.coffee`).
 * `not_supported`: Whether or not this data criteria is supported within Bonnie (i.e. whether or not there's a Patient API function).
 
-### [health-data-standards](https://github.com/projectcypress/health-data-standards):lib/health-data-standards/util/hqmfr2_template_oid_map.json
+## [health-data-standards](https://github.com/projectcypress/health-data-standards):lib/health-data-standards/util/hqmfr2_template_oid_map.json
 
 `hqmfr2_template_oid_map.json` is used in `lib/health-data-standards/util/hqmf_template_helper.rb` to get the template OID based on the `definition` and `status` of a data criteria, or vice-versa. This is used to help parse HQMF and also to help generate QRDA.
 
@@ -151,7 +149,7 @@ codeSystemName="SNOMED-CT">
 
 The `<code valueSet="{$QDMElementValueSetOID}"/>` is the line that's accessed by `./*/cda:participation[@typeCode='CSM']/cda:role/cda:playingEntity[@classCode='MMAT']/cda:code`.
 
-### [health-data-standards](https://github.com/projectcypress/health-data-standards):lib/health-data-standards/models/record.rb
+## [health-data-standards](https://github.com/projectcypress/health-data-standards):lib/health-data-standards/models/record.rb
 
 A reference to the new data type needs to be added to the `Record` class (this represents a patient).
 
@@ -169,7 +167,7 @@ And then add `immunizations` to the `Sections` array:
    :insurance_providers, :functional_statuses]
 ```
 
-### [Patient API](https://github.com/projecttacoma/patientapi):app/assets/javascripts/
+## [Patient API](https://github.com/projecttacoma/patientapi):app/assets/javascripts/
 
 This directory needs to be checked to see if a new model needs to be created for the Patient API. It's likely that the new data type will be a variation on an existing data type, and you won't need to add a new model. However, you may need to change the existing model to make sure that it contains any new attributes.
 
@@ -177,7 +175,7 @@ Apparently, several of these model files were developed _before_ QDM was develop
 
 Most models inherit from the `CodedEntry` class (in `app/assets/javascripts/core.js.coffee`). The `CodedEntry` class provides things like `startDate`, `endDate`, `reason`, and `negationReason` (like `negationRationale`).
 
-### [Patient API](https://github.com/projecttacoma/patientapi):app/assets/javascripts/patient.js.coffee
+## [Patient API](https://github.com/projecttacoma/patientapi):app/assets/javascripts/patient.js.coffee
 
 This file needs to be modified to reference any new models that needed to be created.
 
@@ -203,4 +201,4 @@ And then add a reference to a set of objects for the new model:
 
 This is what gets used in the `patient_api_function` field in [health-data-standards](https://github.com/projectcypress/health-data-standards):`lib/hqmf-model/data_criteria.json`.
 
-## SimpleXML
+# Attributes
