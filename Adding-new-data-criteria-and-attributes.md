@@ -223,6 +223,32 @@ And then add a reference to a set of objects for the new model:
 
 This is what gets used in the `patient_api_function` field in [health-data-standards](https://github.com/projectcypress/health-data-standards):`lib/hqmf-model/data_criteria.json`.
 
+## [Bonnie](https://github.com/projecttacoma/bonnie):lib/generation/generator.rb
+
+You need to add an entry here to map what's in [health-data-standards](https://github.com/projectcypress/health-data-standards):`lib/health-data-standards/models/record.rb`
+ to what's in [Patient API](https://github.com/projecttacoma/patientapi):`app/assets/javascripts/patient.js.coffee` (or [HQMF2JS](https://github.com/projecttacoma/hqmf2js) `app/assets/javascripts/patient_api_extension.js.coffee`). This only seems to be necessary when there's a difference between the two, so immunizations is not included. As another example, here's care goals:
+
+```ruby
+      when :careGoals
+        "care_goals"
+```
+
+## [Bonnie](https://github.com/projecttacoma/bonnie):lib/assets/hqmf_template_oid_map.json
+
+**DO NOT CHANGE THIS FILE!** For some reason, this is an exact duplicate of [health-data-standards](https://github.com/projectcypress/health-data-standards):`lib/health-data-standards/util/hqmf_template_oid_map.json` WHICH IS THE R1 VERSION OF HQMF! This must mean this is no longer used...
+
+## [Bonnie](https://github.com/projecttacoma/bonnie):app/assets/javascripts/models/measure.js.coffee
+
+This file is the thorax measure model. Information needs to be added mapping the new data criteria to its unique attributes.
+
+For immunizations, this is:
+```coffee
+typeInclusions =
+  ...
+  immunizations: ['route', 'dose', 'reaction']
+  ...
+```
+
 # Attributes
 
 For an example, we will add a "Diagnosis" attribute to an "Encounter, Performed" data criteria.
@@ -285,4 +311,18 @@ Find the model for whatever data criteria the attribute belongs to and add the a
       hQuery.createCodedValues @json['diagnosis']['codes']
     else
       hQuery.createCodedValue @json['diagnosis']
+```
+
+## [Bonnie](https://github.com/projecttacoma/bonnie):app/assets/javascripts/models/measure.js.coffee
+
+This file is the thorax measure model. Information needs to be added mapping the new attributes to their existing data criteria.
+
+For Diagnosis in Encounter, this is:
+```coffee
+    typeInclusions =
+      ...
+      encounters: ['admit_time', 'discharge_time', 'discharge_disposition', 'facility',
+        'facility_arrival', 'facility_departure', 'transfer_to', 'transfer_to_time', 
+        'transfer_from', 'transfer_from_time', 'principal_diagnosis', 'diagnosis']
+      ...
 ```
