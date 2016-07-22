@@ -84,7 +84,7 @@ For each field:
 * `status`: The data criteria status as defined in `lib/hqmf-model/data_criteria.json`.
 * `negation`: Whether or not the data criteria can be negated. This is determined by the presence of `negationRationale` in the QDM model.
 
-### [health-data-standards](https://github.com/projectcypress/health-data-standards):lib/hqmf-parser/2.0/value_set_helper.rb
+## [health-data-standards](https://github.com/projectcypress/health-data-standards):lib/hqmf-parser/2.0/value_set_helper.rb
 
 `value_set_helper.rb` is used in `lib/hqmf-parser/2.0/data_criteria_helpers/dc_post_processing.rb` to get the appropriate value set for the data criteria. `value_set_helper.rb` contains a mapping between HQMF template OIDs and the xpath to the value set referenced within the template. If a result is included in the template, it also includes an xpath to the result. 
 
