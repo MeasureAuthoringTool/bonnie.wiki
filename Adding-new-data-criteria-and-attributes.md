@@ -48,12 +48,12 @@ To add "Immunization, Allergy", add the following (note that `sub_category` is u
 For each field:
 * key: The QDM datatype and status or the QDM datatype and subcategory.
 * `title`: The QDM datatype (singular) concatenated with the status or subcategory.
-* `category`: The QDM datatype (plural). This is used as `data_criteria.rb` as a way to collect multiple data criteria with the same data type together (e.g. "Immunization, Administered" and "Immunization, Ordered").
+* `category`: The QDM datatype (plural). This is used as `data_criteria.rb` as a way to collect multiple data criteria with the same data type together (e.g. "Immunization, Administered" and "Immunization, Ordered"). This is the name of the field in the patient record (`lib/health-data-standards/models/record.rb`).
 * `definition`: The datatype (singular) combined with the subcategory. This is used within `lib/health-data-standards/util/hqmfr2_template_oid_map.json`. _[Lizzie note: I do not know why this is combined with subcategory or why this is a separate field from category. They seem materially the same if subcategory isn't included. Subcategory is always removed from this field when it is used in the code.]_
 * `status`: An action on the datatype. Examples are `Recommended`, `Ordered`, `Performed`, and `Administered`. This is used within `lib/health-data-standards/util/hqmfr2_template_oid_map.json`.
 * `sub_category`: A modifier on the datatype that is not an action. Examples are `Allergy`, `Adverse Event`, `From Patient to Provider`. _[Lizzie note: This seems functionally the same as `status` and is used in place of `status` in the code when `status` isn't present. `status` and `sub_category` never seem to both be present in a data criteria, so these are basically the same thing.]_
 * `hard_status`: A flag that defines how logic around this criteria should be processed. `false` means that events without a `status` field (in addition to data criteria with a matching status field) can be included in calculations around this data criteria. `true` means that only data criteria with a matching status field can be included in calculations around this data criteria.
-* `patient_api_function`: How this type of data criteria on the patient model is accessed through the Patient API. This will either be in the [Patient API repository](https://github.com/projecttacoma/patientapi) (`app/assets/patient.js`) or in the [HQMF2JS repository](https://github.com/projecttacoma/hqmf2js) (`app/assets/javascripts/patient_api_extension.js.coffee`).
+* `patient_api_function`: How this type of data criteria on the patient model is accessed through the Patient API. This will either be in the [Patient API repository](https://github.com/projecttacoma/patientapi) (`app/assets/javascripts/patient.js.coffee`) or in the [HQMF2JS repository](https://github.com/projecttacoma/hqmf2js) (`app/assets/javascripts/patient_api_extension.js.coffee`).
 * `not_supported`: Whether or not this data criteria is supported within Bonnie (i.e. whether or not there's a Patient API function).
 
 ### [health-data-standards](https://github.com/projectcypress/health-data-standards):lib/health-data-standards/util/hqmfr2_template_oid_map.json
@@ -200,5 +200,7 @@ And then add a reference to a set of objects for the new model:
         list.pushIfUsable(new hQuery.Immunization(immunization))
     list
 ```
+
+This is what gets used in the `patient_api_function` field in [health-data-standards](https://github.com/projectcypress/health-data-standards):`lib/hqmf-model/data_criteria.json`.
 
 ## SimpleXML
