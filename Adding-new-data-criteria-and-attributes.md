@@ -1,3 +1,5 @@
+TODO: Look at changes made in this pull request to see how/if JSON changes need to be made: https://github.com/projectcypress/health-data-standards/pull/328
+
 # Adding new data criteria
 
 For an example, we will add "Immunization, Administered" and "Immunization, Allergy" to Bonnie.
@@ -149,6 +151,24 @@ codeSystemName="SNOMED-CT">
 
 The `<code valueSet="{$QDMElementValueSetOID}"/>` is the line that's accessed by `./*/cda:participation[@typeCode='CSM']/cda:role/cda:playingEntity[@classCode='MMAT']/cda:code`.
 
+## [health-data-standards](https://github.com/projectcypress/health-data-standards):lib/health-data-standards/models/
+
+**Lizzie note: I do not see where these models are used - possibly they are used for parsers, but not consistently. They are also used inconsistently in `lib/health-data-standards/models/record.rb`.**
+
+This directory needs to be checked to see if a new model needs to be created. It's likely that the new data type will be a variation on an existing data type, and you won't need to add a new model. However, you may need to change the existing model to make sure that it contains any new attributes.
+
+Apparently, several of these model files were developed _before_ QDM was developed. This means there are some misalignments with QDM.
+
+Most models inherit from the `Entry` class (in `lib/health-data-standards/models/entry.rb`). The `Entry` class provides things like `startDate`, `endDate`, `reason`, and `negationReason` (like `negationRationale`). If the new data criteria doesn't add any additional attributes onto the `Entry` class, you do not need to create a new model for it.
+
+## [health-data-standards](https://github.com/projectcypress/health-data-standards):lib/health-data-standards.rb
+
+If a new model was created in `lib/health-data-standards/models/`, then it needs to be referenced in this file:
+
+```
+require_relative 'health-data-standards/models/immunization'
+```
+
 ## [health-data-standards](https://github.com/projectcypress/health-data-standards):lib/health-data-standards/models/record.rb
 
 A reference to the new data type needs to be added to the `Record` class (this represents a patient).
@@ -174,6 +194,8 @@ This directory needs to be checked to see if a new model needs to be created for
 Apparently, several of these model files were developed _before_ QDM was developed. This means there are some misalignments with QDM.
 
 Most models inherit from the `CodedEntry` class (in `app/assets/javascripts/core.js.coffee`). The `CodedEntry` class provides things like `startDate`, `endDate`, `reason`, and `negationReason` (like `negationRationale`).
+
+Models in this file get used within the `app/assets/javascripts/patient.js.coffee` file.
 
 ## [Patient API](https://github.com/projecttacoma/patientapi):app/assets/javascripts/patient.js.coffee
 
@@ -202,3 +224,50 @@ And then add a reference to a set of objects for the new model:
 This is what gets used in the `patient_api_function` field in [health-data-standards](https://github.com/projectcypress/health-data-standards):`lib/hqmf-model/data_criteria.json`.
 
 # Attributes
+
+For an example, we will add a "Diagnosis" attribute to an "Encounter, Performed" data criteria.
+
+Documentation for the "Diagnosis" attribute for "Encounter, Performed" can be found in:
+* [QMD 4.2](https://ecqi.healthit.gov/system/files/qdm_4_2.pdf) page 38 as one of the listed attributes for the "Encounter, Performed" datatype.
+* [HQMF QDM IG](http://www.hl7.org/implement/standards/product_brief.cfm?product_id=346) vol 2 page 150, page 153 in the table, page 155 number 15, page 156 in the example.
+
+## [health-data-standards](https://github.com/projectcypress/health-data-standards):lib/hqmf-model/data_criteria.rb
+
+Diagnosis needs to be added to the `FIELDS` hash. The `FIELDS` hash only seems to be used in the SimpleXML parser to ensure that an attribute is a known attribute and to generate HQMF.
+
+```
+    FIELDS = {
+              ...
+              'DIAGNOSIS' => {title:'Diagnosis', coded_entry_method: :diagnosis, code:'29308-4', code_system:'2.16.840.1.113883.6.1' field_type: :value},
+              ...
+             }
+```
+
+For each field:
+* `title`: The QDM human readable title for the attribute.
+* `coded_entry_method`:
+* `field_type`: The type of whatever will be stored for this attribute. This will often be `:timestamp` or `:value`.
+* `code`: The code for the entry. This should be included to make HQMF generation work properly. This is whatever code is dictated in the HQMF. For Diagnosis, this is in [HQMF QDM IG](http://www.hl7.org/implement/standards/product_brief.cfm?product_id=346) vol 2 page 155 and is `29308-4`.
+* `code_system`: This is the oid for whatever code system contains `code`. For Diagnosis, this is LOINC: `2.16.840.1.113883.6.1`. This is also located at (http://www.hl7.org/implement/standards/product_brief.cfm?product_id=346) vol 2 page 155.
+* `template_id`: This no longer seems to mean anything. Maybe this is for HQMFr1? Or maybe it's for QRDA?
+
+
+
+Diagnosis also needs to be added to the `VALUE_FIELDS` hash. `VALUE_FIELDS` is keyed by the code. The value is the same as what's used as the key for the `FIELDS` hash. `VALUE_FIELDS` is used to map the code found in the HQMF being parsed to a human readable key that's used in the `@field_values` object in `lib/hqmf-parser/2.0/data_criteria.rb`.
+
+```
+    VALUE_FIELDS = {
+                    ...
+                    '29308-4'   => 'DIAGNOSIS',
+                    ...
+                   }
+```
+
+## [health-data-standards](https://github.com/projectcypress/health-data-standards):lib/health-data-standards/models/
+
+Find the model for whatever data criteria the attribute belongs to and add the attribute to that data model. For instance, "Diagnosis" belongs to "Encounter, Performed". This is represented by `lib/health-data-standards/models/encounter.rb`. For "Diagnosis", add the following:
+
+```
+field :diagnosis, type: Hash
+```
+
