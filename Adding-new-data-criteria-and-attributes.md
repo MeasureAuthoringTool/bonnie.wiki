@@ -249,7 +249,7 @@ For each field:
 * `field_type`: The type of whatever will be stored for this attribute. This will often be `:timestamp` or `:value`.
 * `code`: The code for the entry. This should be included to make HQMF generation work properly. This is whatever code is dictated in the HQMF. For Diagnosis, this is in [HQMF QDM IG](http://www.hl7.org/implement/standards/product_brief.cfm?product_id=346) vol 2 page 155 and is `29308-4`.
 * `code_system`: This is the oid for whatever code system contains `code`. For Diagnosis, this is LOINC: `2.16.840.1.113883.6.1`. This is also located at (http://www.hl7.org/implement/standards/product_brief.cfm?product_id=346) vol 2 page 155.
-* `template_id`: This no longer seems to mean anything. Maybe this is for HQMFr1? Or maybe it's for QRDA?
+* `template_id`: These appear to be related to HQMFr1 template ids. These appear to be dangerously out of date. Don't use.
 
 
 
@@ -271,3 +271,18 @@ Find the model for whatever data criteria the attribute belongs to and add the a
 field :diagnosis, type: Hash
 ```
 
+## [Patient API](https://github.com/projecttacoma/patientapi):app/assets/javascripts/ or 
+
+Find the model for whatever data criteria the attribute belongs to and add the attribute to that data model. For instance, "Diagnosis" belongs to "Encounter, Performed". This is represented by `app/assets/javascripts/encounter.js.coffee`. For "Diagnosis", add the following:
+
+```
+  ###*
+  @returns {CodedValue|CodedValue[]}
+  ###
+  diagnosis: ->
+    if @json['diagnosis']?['codes']
+      # Support for diagnosis with multiple codes
+      hQuery.createCodedValues @json['diagnosis']['codes']
+    else
+      hQuery.createCodedValue @json['diagnosis']
+```
