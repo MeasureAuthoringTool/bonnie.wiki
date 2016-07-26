@@ -153,8 +153,6 @@ The `<code valueSet="{$QDMElementValueSetOID}"/>` is the line that's accessed by
 
 ## [health-data-standards](https://github.com/projectcypress/health-data-standards):lib/health-data-standards/models/
 
-**Lizzie note: I do not see where these models are used - possibly they are used for parsers, but not consistently. They are also used inconsistently in `lib/health-data-standards/models/record.rb`.**
-
 This directory needs to be checked to see if a new model needs to be created. It's likely that the new data type will be a variation on an existing data type, and you won't need to add a new model. However, you may need to change the existing model to make sure that it contains any new attributes.
 
 Apparently, several of these model files were developed _before_ QDM was developed. This means there are some misalignments with QDM.
