@@ -1,5 +1,3 @@
-TODO: Look at changes made in this pull request to see how/if JSON changes need to be made: https://github.com/projectcypress/health-data-standards/pull/328
-
 # Adding new data criteria
 
 For an example, we will add "Immunization, Administered" and "Immunization, Allergy" to Bonnie.
@@ -184,6 +182,10 @@ And then add `immunizations` to the `Sections` array:
    :medications, :procedures, :results, :communications, :family_history, :social_history, :vital_signs, :support, :advance_directives,
    :insurance_providers, :functional_statuses]
 ```
+
+## [health-data-standards](https://github.com/projectcypress/health-data-standards):lib/resources/model_json_schema/
+
+This set of models was potentially going to be used by the pop health team. However, it is no longer being used. These do not need to be updated, but it may be a best practice to do so anyways. This is under consideration.
 
 ## [Patient API](https://github.com/projecttacoma/patientapi):app/assets/javascripts/
 
