@@ -273,7 +273,7 @@ Diagnosis needs to be added to the `FIELDS` hash. The `FIELDS` hash only seems t
 
 For each field:
 * `title`: The QDM human readable title for the attribute.
-* `coded_entry_method`:
+* `coded_entry_method`: this appears to be a way that fields here are referenced within Bonnie.
 * `field_type`: The type of whatever will be stored for this attribute. This will often be `:timestamp` or `:value`.
 * `code`: The code for the entry. This should be included to make HQMF generation work properly. This is whatever code is dictated in the HQMF. For Diagnosis, this is in [HQMF QDM IG](http://www.hl7.org/implement/standards/product_brief.cfm?product_id=346) vol 2 page 155 and is `29308-4`.
 * `code_system`: This is the oid for whatever code system contains `code`. For Diagnosis, this is LOINC: `2.16.840.1.113883.6.1`. This is also located at (http://www.hl7.org/implement/standards/product_brief.cfm?product_id=346) vol 2 page 155.
