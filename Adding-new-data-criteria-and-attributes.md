@@ -324,7 +324,7 @@ Other attributes are much simpler, like:
   reaction: ->  new hQuery.createCodedValue @json['reaction']
 ```
 
-Whatever code is included in the `@json[...]` should align with how the patient gets serialized into JSON. In the case of Bonnie, this is determined by the variable naming in the model files located in `[health-data-standards](https://github.com/projectcypress/health-data-standards):lib/health-data-standards/models/`.
+Whatever code is included in the `@json[...]` should align with how the patient gets serialized into JSON. In the case of Bonnie, this is determined by the variable naming in the model files located in [health-data-standards](https://github.com/projectcypress/health-data-standards):`lib/health-data-standards/models/`.
 
 ## [Bonnie](https://github.com/projecttacoma/bonnie):app/assets/javascripts/models/measure.js.coffee
 
