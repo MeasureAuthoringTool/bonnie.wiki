@@ -241,6 +241,8 @@ You need to add an entry here to map what's in [health-data-standards](https://g
 
 This file is the thorax measure model. Information needs to be added mapping the new data criteria to its unique attributes.
 
+This mapping defines what fields are included in the dropdown selection in the Bonnie Patient Builder view.
+
 For immunizations, this is:
 ```coffee
 typeInclusions =
@@ -301,7 +303,7 @@ field :diagnosis, type: Hash
 
 Find the model for whatever data criteria the attribute belongs to and add the attribute to that data model. For instance, "Diagnosis" belongs to "Encounter, Performed". This is represented by `app/assets/javascripts/encounter.js.coffee`. For "Diagnosis", add the following:
 
-```
+```coffee
   ###*
   @returns {CodedValue|CodedValue[]}
   ###
@@ -313,9 +315,22 @@ Find the model for whatever data criteria the attribute belongs to and add the a
       hQuery.createCodedValue @json['diagnosis']
 ```
 
+Other attributes are much simpler, like:
+
+```coffee
+  ###*
+  @returns {CodedValue}
+  ###
+  reaction: ->  new hQuery.createCodedValue @json['reaction']
+```
+
+Whatever code is included in the `@json[...]` should align with how the patient gets serialized into JSON. In the case of Bonnie, this is determined by the variable naming in the model files located in `[health-data-standards](https://github.com/projectcypress/health-data-standards):lib/health-data-standards/models/`.
+
 ## [Bonnie](https://github.com/projecttacoma/bonnie):app/assets/javascripts/models/measure.js.coffee
 
 This file is the thorax measure model. Information needs to be added mapping the new attributes to their existing data criteria.
+
+This mapping defines what fields are included in the dropdown selection in the Bonnie Patient Builder view.
 
 For Diagnosis in Encounter, this is:
 ```coffee
