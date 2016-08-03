@@ -200,12 +200,16 @@ The &lt;simple-xml-file-path&gt; should refer to the SimpleXML XML file. The out
 
 ### Backend Testing
 The backend tests are located in bonnie/test/. Sample data used in the backend tests islocated in bonnie/test/fixtures. To execute all of the backend tests, run:
-`bundle exec rake`
+
+    bundle exec rake
+
 This will result in the generation of a coverage report using simplecov. The coverage report can be found in bonnie/coverage.
 
 ### Frontend Testing
 The frontend tests are located in the models,views and integration directories found in bonnie/spec/javascripts. Sample data used in the frontend tests is located in bonnie/spec/javascripts/fixtures. These tests are written in coffeescript and make use of the jasmine testing framework. Code-coverage for the frontend tests is accomplished through the use of istanbul and teaspoon. To generate coverage reports, you will first have to install istanbul:
-`npm install -g istanbul`
+
+    npm install -g istanbul
+
 To run the frontend tests, you can start the rails server and navigate to 127.0.0.1:3000/jasmine. Or alternatively to run the frontend tests and generate a coverage report, run:
 
     rake teaspoon
