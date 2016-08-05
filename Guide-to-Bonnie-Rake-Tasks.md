@@ -216,6 +216,6 @@ The frontend tests are located in the models,views and integration directories f
 
 To run the frontend tests, you can start the rails server and navigate to 127.0.0.1:3000/jasmine. Or alternatively to run the frontend tests and generate a coverage report, run:
 
-    rake teaspoon
+    rake teaspoon USE_COVERAGE=default
 
 The generated coverage reports can be found in bonnie/coverage-frontend
