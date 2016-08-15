@@ -66,7 +66,53 @@ git pull --rebase
 
 To create a pull request from your local feature branch, do the following:
 
-
 1. Get the latest code for `master` from the repository
 
     ```
+git fetch
+    ```
+
+2. Rebase your code onto `master`
+
+    ```
+git rebase origin/master
+    ```
+    
+    Consider squashing/fixuping some commits during the rebase to reduce noise. The commits should still tell the story of the development process. To do squashes/fixups, do:
+
+    ```
+git rebase -i origin/master
+    ```
+
+3. Check to make sure only the changes you want are in your branch
+
+    ```
+git diff origin/master
+    ```
+
+4. Run all tests locally
+
+    ```
+bundle exec rake
+bundle exec rake jasmine:ci
+    ```
+
+5. Push branch to github
+
+    ```
+git push --set-upstream origin <branch_name>
+    ```
+
+    If your branch has already been pushed to github, you may have to do a force push if there were any changes from the rebase. ONLY do this if all work on the branch has been complete and you are doing this with the full knowledge and agreement of everyone working on the branch.
+
+    ```
+git push -f
+    ```
+
+6. Create pull request on github.
+
+    If the repository you're working is a fork of some other repository, make sure the pull request is against master of the same fork, rather than the base project of the fork.
+
+7. Ask someone to review your code and merge the request.
+
+    Whoever is doing the eventual merge should make sure that branch is on top of the latest version of master when doing the merge. **All merges onto master should be fast forward requests.**
