@@ -1,3 +1,12 @@
+# Contents
+* [Committing code](#committing-code)
+* [Creating a new branch](#creating-a-new-branch)
+* [Updating your branch](#updating-your-branch)
+* [Creating a pull request](#creating-a-pull-request)
+* [Modifying commits](#modifying-commits)
+* [Doing force pushes](#doing-force-pushes)
+* [Doing major code refactors](#doing-major-code-refactors)
+
 # Committing code
 
 1. Always check your diffs before committing.
@@ -52,15 +61,15 @@ git commit -m <commit message>
 
 # Updating your branch
 
-1. Rebase against the remote branch when updating your local branch (don't just do a `git pull`).
+Rebase against the remote branch when updating your local branch (don't just do a `git pull`).
 
-    ```
+```
 git pull --rebase
-    ```
+```
 
-    This ensure that all of your changes are "played" on top of all of the remote changes, making your changes easier to track. Additionally, doing this avoids "merge" commits.
+This ensures that all of your changes are "played" on top of all of the remote changes, making your changes easier to track. Additionally, doing this avoids "merge" commits.
 
-    See the [Atlassian site on merging vs rebasing](https://www.atlassian.com/git/tutorials/merging-vs-rebasing) for more details.
+See the [Atlassian site on merging vs rebasing](https://www.atlassian.com/git/tutorials/merging-vs-rebasing) for more details.
 
 # Creating a pull request
 
@@ -138,3 +147,13 @@ More-or-less, the same rules apply to force pushes as apply to changing commits:
 
 # Doing major code refactors
 
+Major code refactors are dangerous and error-prone. Additionally, they can be confusing and disruptive if other people are working on the same code. However, they are also often necessary to maintain code clarity and correctness.
+
+Major code refactors should only be done if:
+
+1. You are refactoring your own code that is not being actively developed by others.
+2. You have complete agreement from everyone using the code to do a code refactor.
+
+If you think code someone has written needs to be refactored, tell that person or put the recommendation in a pull request comment so they can refactor it themselves (and learn!). This creates a conversation about the refactor - maybe a refactor isn't necessary or is a bad idea (maybe there's a good reason the code looks the way it does). These are important things to know before doing a refactor.
+
+Major refactors should be contained within their own commits. Commits containing major refactors **should not** contain changes to functionality. This makes reviewing the code and checking the code for errors much easier.
