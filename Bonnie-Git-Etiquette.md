@@ -116,3 +116,25 @@ git push -f
 7. Ask someone to review your code and merge the request.
 
     Whoever is doing the eventual merge should make sure that branch is on top of the latest version of master when doing the merge. **All merges onto master should be fast forward requests.**
+
+# Modifying commits
+
+Do an interactive rebase with squashes and fixups to change commits. You might change a commit to reduce the number of commits (if you have a lot of very small commits that would make sense to put together), to re-order the commits (if the commits in a new order tell a better story), and to change the commit message (if the previous commit message didn't adequately reflect the content of the commit or if several commits got squashed or fixupped).
+
+You should only do squashes and fixups if:
+
+1. You are only changing local commits. The commits you are changing do not exist in the remote repository.
+2. You are the only person using the remote branch. No one else has the remote branch checked out and is working on it.
+3. You have complete agreement from all parties using the remote branch.
+4. You are cleaning up a pull request.
+
+# Doing force pushes
+
+More-or-less, the same rules apply to force pushes as apply to changing commits:
+
+1. You are the only person using the remote branch. No one else has the remote branch checked out and is working on it.
+3. You have complete agreement from all parties using the remote branch.
+4. You are cleaning up a pull request.
+
+# Doing major code refactors
+
