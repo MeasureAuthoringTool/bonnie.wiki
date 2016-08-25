@@ -69,6 +69,12 @@ git pull --rebase
 
 This ensures that all of your changes are "played" on top of all of the remote changes, making your changes easier to track. Additionally, doing this avoids "merge" commits.
 
+You can optionally configure your repo to automatically setup new branches to pull with rebase. Note that this wont configure your existing branches.
+
+```
+git config branch.autosetuprebase always
+```
+
 See the [Atlassian site on merging vs rebasing](https://www.atlassian.com/git/tutorials/merging-vs-rebasing) for more details.
 
 # Creating a pull request
