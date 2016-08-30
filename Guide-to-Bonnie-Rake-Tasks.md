@@ -207,7 +207,7 @@ This will result in the generation of a coverage report using simplecov. The cov
 
 If you do not want to wait for the whole test suite to run, you can run individual test files by running:
 
-    ruby -I test <test_file_to_run>
+    bundle exec ruby -I test <test/test_file_to_run>
 
 ### Frontend Testing
 The frontend tests are located in the models,views and integration directories found in bonnie/spec/javascripts. Sample data used in the frontend tests is located in bonnie/spec/javascripts/fixtures. These tests are written in coffeescript and make use of the jasmine testing framework. Code-coverage for the frontend tests is accomplished through the use of istanbul and teaspoon. To generate coverage reports, you will first have to install istanbul:
