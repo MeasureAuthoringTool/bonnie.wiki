@@ -15,6 +15,10 @@ The frontend tests are located in the models,views and integration directories f
 
     npm install -g istanbul
 
+Make sure you set the npm `proxy` variable if you are behind a proxy:
+
+    npm set proxy http://yourcompanyproxy.com:8080
+
 To run the frontend tests, you can start the rails server and navigate to 127.0.0.1:3000/jasmine. Or alternatively to run the frontend tests and generate a coverage report, run:
 
     rake teaspoon USE_COVERAGE=default
