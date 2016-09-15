@@ -15,7 +15,7 @@ The frontend tests are located in the models,views and integration directories f
 
     npm install -g istanbul
 
-Make sure you set the npm `proxy` variable if you are behind a proxy:
+If the install command does not work, make sure you set the npm `proxy` variable if applicable:
 
     npm set proxy http://yourcompanyproxy.com:8080
 
