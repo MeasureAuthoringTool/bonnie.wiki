@@ -19,7 +19,7 @@ If the install command does not work, make sure you set the npm `proxy` variable
 
     npm set proxy http://yourcompanyproxy.com:8080
 
-To run the frontend tests, you can start the rails server and navigate to 127.0.0.1:3000/jasmine. Or alternatively to run the frontend tests and generate a coverage report, run:
+To run the frontend tests, you can start the rails server and navigate to `127.0.0.1:3000/teaspoon`. Or alternatively to run the frontend tests and generate a coverage report, run:
 
     rake teaspoon USE_COVERAGE=default
 
