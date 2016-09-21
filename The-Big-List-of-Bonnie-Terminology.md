@@ -4,7 +4,8 @@
 | Data Criteria | |
 | Expected Value | |
 | Logic | |
-| Population | |
+| Population | e.g. IPP, DENOM, etc |
+| Population Set | e.g. a different but related set of logic for the IPP, DENOM, etc. Similar to stratification. |
 | Stratification | |
 | Value Set | |
 
