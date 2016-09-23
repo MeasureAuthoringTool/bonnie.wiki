@@ -53,6 +53,7 @@
 
 11. Set up the database
   * `bundle exec rake db:setup`
+  * (If this doesn't work, run mongo and try again)
 
 12. Make a temp directory in ~/git/bonnie
   * `mkdir tmp`
