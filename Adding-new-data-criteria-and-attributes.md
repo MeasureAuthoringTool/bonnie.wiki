@@ -251,6 +251,15 @@ typeInclusions =
   ...
 ```
 
+## [Bonnie](https://github.com/projecttacoma/bonnie):app/assets/javascripts/models/data_criteria.js.coffee
+
+If the data criteria can have a result, this is where that information goes. In the `canHaveResult` method, add the data criteria name (the `definition` concatenated with the `status` if it exists) to the following array:
+
+```coffee
+    criteriaType in ['diagnostic_study_performed', 'functional_status_performed', 'intervention_performed', 'laboratory_test_performed',
+                     'physical_exam_performed', 'procedure_performed', 'risk_category_assessment']
+```
+
 # Attributes
 
 For an example, we will add a "Diagnosis" attribute to an "Encounter, Performed" data criteria.
