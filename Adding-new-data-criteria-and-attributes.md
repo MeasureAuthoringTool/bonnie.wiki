@@ -251,7 +251,7 @@ typeInclusions =
   ...
 ```
 
-**NOTE:** If the data criteria can have a `result`, this is done in `app/assets/javascripts/models/data_criteria.js.coffee`.
+**NOTE:** If the data criteria can have a `result` or can be negated, this is done in `app/assets/javascripts/models/data_criteria.js.coffee`.
 
 ## [Bonnie](https://github.com/projecttacoma/bonnie):app/assets/javascripts/models/data_criteria.js.coffee
 
@@ -260,6 +260,23 @@ If the data criteria can have a result, this is where that information goes. In 
 ```coffee
     criteriaType in ['diagnostic_study_performed', 'functional_status_performed', 'intervention_performed', 'laboratory_test_performed',
                      'physical_exam_performed', 'procedure_performed', 'risk_category_assessment']
+```
+
+If the data criteria can be negated, the data criteria is added to the `negationList` in the `canHaveNegation` method.
+
+```coffee
+    negationList = 
+      device:           ['applied', 'ordered', 'recommended']
+      diagnostic_study: ['performed', 'ordered', 'recommended']
+      encounter:        ['ordered', 'performed', 'recommended']
+      function_status:  ['ordered', 'performed', 'recommended']
+      immunization:     ['administered', 'ordered']
+      intervention:     ['ordered', 'performed', 'recommended']
+      laboratory_test:  ['ordered', 'performed', 'recommended']
+      medication:       ['administered', 'discharge', 'dispensed', 'ordered']
+      physical_exam:    ['ordered', 'performed', 'recommended']
+      procedure:        ['ordered', 'performed', 'recommended']
+      substance:        ['administered', 'ordered', 'recommended']
 ```
 
 # Attributes
