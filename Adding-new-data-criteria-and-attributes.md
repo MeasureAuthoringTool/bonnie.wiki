@@ -251,6 +251,8 @@ typeInclusions =
   ...
 ```
 
+**NOTE:** If the data criteria can have a `result`, this is done in `app/assets/javascripts/models/data_criteria.js.coffee`.
+
 ## [Bonnie](https://github.com/projecttacoma/bonnie):app/assets/javascripts/models/data_criteria.js.coffee
 
 If the data criteria can have a result, this is where that information goes. In the `canHaveResult` method, add the data criteria name (the `definition` concatenated with the `status` if it exists) to the following array:
