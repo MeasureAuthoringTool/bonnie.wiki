@@ -406,3 +406,5 @@ If the data criteria can be negated, the data criteria is added to the `negation
 # QDM 5.0 updates for CQL
 
 Because we will not necessarily be parsing HQMF when doing CQL, it does not yet make sense to do any of the steps about that are related to HQMF parsing. This might change based on what is included in the HQMF package for CQL and if we need that information. This means that any changes outlined above that are in `hqmf-model` or `hqmf-parser` should not be done at this time for QDM 5.0 changes.
+
+For new QDM 5.0 attributes, these are not being added to the SimpleXML parsing or to the HQMF parsing.
