@@ -159,7 +159,7 @@ This directory needs to be checked to see if a new model needs to be created. It
 
 Apparently, several of these model files were developed _before_ QDM was developed. This means there are some misalignments with QDM.
 
-Most models inherit from the `Entry` class (in `lib/health-data-standards/models/entry.rb`). The `Entry` class provides things like `startDate`, `endDate`, `reason`, and `negationReason` (like `negationRationale`). If the new data criteria doesn't add any additional attributes onto the `Entry` class, you do not need to create a new model for it.
+Most models inherit from the `Entry` class (in `lib/health-data-standards/models/entry.rb`). The `Entry` class provides things like `startDate`, `endDate`, `reason`, and `negationReason` (like `negationRationale`).
 
 ## [health-data-standards](https://github.com/projectcypress/health-data-standards):lib/health-data-standards.rb
 
