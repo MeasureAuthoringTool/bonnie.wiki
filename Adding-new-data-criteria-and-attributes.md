@@ -1,3 +1,7 @@
+* [Adding new data criteria](#adding-new-data-criteria)
+* [Adding new attributes](#adding-new-attributes)
+* [QDM 5.0 updates for CQL](#qdm-50-updates-for-cql)
+
 # Adding new data criteria
 
 For an example, we will add "Immunization, Administered" and "Immunization, Allergy" to Bonnie.
@@ -279,7 +283,7 @@ If the data criteria can be negated, the data criteria is added to the `negation
       substance:        ['administered', 'ordered', 'recommended']
 ```
 
-# Attributes
+# Adding new attributes
 
 For an example, we will add a "Diagnosis" attribute to an "Encounter, Performed" data criteria.
 
@@ -398,3 +402,7 @@ If the data criteria can be negated, the data criteria is added to the `negation
       procedure:        ['ordered', 'performed', 'recommended']
       substance:        ['administered', 'ordered', 'recommended']
 ```
+
+# QDM 5.0 updates for CQL
+
+Because we will not necessarily be parsing HQMF when doing CQL, it does not yet make sense to do any of the steps about that are related to HQMF parsing. This might change based on what is included in the HQMF package for CQL and if we need that information. This means that any changes outlined above that are in `hqmf-model` or `hqmf-parser` should not be done at this time for QDM 5.0 changes.
