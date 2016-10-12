@@ -405,7 +405,4 @@ If the data criteria can be negated, the data criteria is added to the `negation
 
 # QDM 5.0 updates for CQL
 
-Because we will not necessarily be parsing HQMF when doing CQL, it does not yet make sense to do the steps about that are related to HQMF parsing. This means that any changes outlined above that are in `hqmf-model` or `hqmf-parser` should not be done at this time for QDM 5.0 changes.
-**The exception is for `hqmf-model/data_criteria.json`**. This still needs to have the data criteria information added to it.
-
-For new QDM 5.0 attributes, these are not being added to the SimpleXML parsing or to the HQMF parsing.
+Because there is substantial bleed over from the HQMF modeling logic to all other parts of the patient and measure models, all of the steps outlined above in `hqmf-model` should be followed. If there is not yet an hqmf oid associated with a data criteria (or never will be), you will need to make something up. This should be addressed at some point in the future.
