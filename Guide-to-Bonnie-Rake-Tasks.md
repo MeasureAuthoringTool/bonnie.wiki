@@ -30,7 +30,7 @@ It's possible to move a measure from one user account to another, moving all tes
 
 This will copy (not move) patients from one measure on one user account to the same (or another) measure on another account (optionally the same account).
 
-bundle exec rake bonnie:users:copy_measure_patients SOURCE_EMAIL="<source-user-email>" DEST_EMAIL="<destination-user-email>" SOURCE_CMS_ID="<source-measure-cms-id>" DEST_CMS_ID="<destination-measure-cms-id>"
+    bundle exec rake bonnie:users:copy_measure_patients SOURCE_EMAIL="<source-user-email>" DEST_EMAIL="<destination-user-email>" SOURCE_CMS_ID="<source-measure-cms-id>" DEST_CMS_ID="<destination-measure-cms-id>"
 
 ## Exporting a User's Test Patient Record Spreadsheets
 
