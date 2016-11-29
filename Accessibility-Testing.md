@@ -7,7 +7,8 @@ There are a few bookmarklets and browser extensions which can find common issues
 * [aXe: the accessibility engine](https://www.deque.com/products/axe/) is a robust javascript library that offers integration with a wide variety of tools.
   * [aXe Chrome Extension](http://bitly.com/aXe-Chrome)
   * [aXe Firefox Extension](http://bitly.com/aXe-Firefox)
-* [tota11y](http://khan.github.io/tota11y/) is a bookmarklet that can highlight issues with headings, link text, color constrast, ARIA landmarks, missing labels, and image alternative text.
+* [WAVE](https://chrome.google.com/webstore/detail/wave-evaluation-tool/jbbplnpkjmmeebjpijfedlgcdilocofh) is a browser extension that provides visual feedback about the accessibility of your web content by injecting icons and indicators into your page.
+* [tota11y](http://khan.github.io/tota11y/) is a bookmarklet that highlights issues with headings, link text, color constrast, ARIA landmarks, missing labels, and image alternative text.
 
 ## Manual testing
 Because it is by far the most common combination of tools, we test Bonnie using the [JAWS screen reader](http://www.freedomscientific.com/Products/Blindness/JAWS) on a Windows machine. We do not have a JAWS license, so the software must be used in demo mode. This means it will require a restart to continue usage after 40 minutes.
