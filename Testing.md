@@ -32,7 +32,7 @@ When writing jasmine tests that require the loading of JSONFixtures through the 
 ###Selenium Frontend Testing
 In order to run Selenium using Teaspoon you will need to download and install a driver for the given browser you want to test with. Please go to the [Selenium Browsers Page] (http://www.seleniumhq.org/about/platforms.jsp#browsers) for more information.
 
-In this example we will be downloading the [Chrome browser driver](https://sites.google.com/a/chromium.org/chromedriver/). Download the latest driver, unpack the zip and update the PATH environment variable with the install location:
+In this example we will be downloading the [Chrome driver](https://sites.google.com/a/chromium.org/chromedriver/). Download the latest driver, unpack the zip and update the PATH environment variable with the install location:
 
 1. Open up the terminal
 2. Run sudo vim /etc/paths
