@@ -45,4 +45,4 @@ Next, in spec/teaspoon_env.rb, uncomment the following lines:
     config.driver = :selenium
     config.driver_options = {client_driver :chrome}
 
-Replace ":chrome" with the driver you want to run. Once the lines are uncommented, bundling and running "rake teaspoon" will run all tests against the chosen browser.
+Replace ":chrome" with the driver you want to run. Once the lines are uncommented, bundling and running "rake teaspoon" will run all tests using the chosen browser.
