@@ -1,5 +1,5 @@
 The installation will require the installation of the following components
-  1. Ubuntu (these instructions are for Ubuntu version 12.04 LTS)
+  1. Ubuntu (these instructions are for Ubuntu version 14.04.5 LTS)
   2. Configure Proxy Settings
   3. Git
   4. RVM and Ruby 2
@@ -13,10 +13,10 @@ The installation will require the installation of the following components
 1. Installing Ubuntu
 -------------------------------------------
 
-The ISO for ubuntu 12.04 LTS can be downloaded from the following URL:
-http://releases.ubuntu.com/precise/
+The ISO for Ubuntu 14.04.5 LTS can be downloaded from the following URL:
+http://releases.ubuntu.com/14.04.5/
 
-These instructions were developed against the "64-bit PC (AMD64) server install CD" (ubuntu-12.04.1-server-amd64.iso).
+These instructions were developed against the "Server install image for 64-bit PC (AMD64) computers (standard download)" ISO file (ubuntu-14.04.5-server-amd64.iso).
 
 Installing Ubuntu is a fairly straight-forward process, but for more details on installing Ubuntu please visit the following URLs:
 
@@ -24,38 +24,38 @@ Installing Ubuntu is a fairly straight-forward process, but for more details on 
 https://help.ubuntu.com/community/GraphicalInstall
 
 **Installation using the Alternate CD (more configuration options):**
-https://help.ubuntu.com/12.04/installation-guide/index.html
+https://help.ubuntu.com/14.04/serverguide/installation.html
 
-Once Ubuntu has been installed you need to update the Apt packages.  Apt is a software package management system used by Ubuntu.  Note: the last command in the group below is only necessary if any packages were actually upgraded.
+Once Ubuntu has been installed, it is recommended you update the installed packages using APT (Advanced Packaging Tool). APT is the default software package management system used by Ubuntu. Note: the last command in the group below is only necessary if any packages were actually upgraded.
 
     sudo apt-get update
     sudo apt-get upgrade
     sudo shutdown -r now
 
-
-Once the machine reboots you will likely want to install an SSH server.  This will allow you to connect remotely to the machine.
+Once the machine reboots you will likely want to install an SSH server (if your Ubuntu installation did not include one by default). SSH will allow you to connect remotely to the machine.
 
     sudo apt-get install openssh-server
 
-Once SSH is installed, you can determine the IP address of the machine using the command
+Once SSH is installed, you can determine the IP address of the machine using the command:
 
     ifconfig
 
-In the output of this command, look under the block labelled eth0, you should find an IP address after the label **inet addr:**.
+Typically, the primary interface will be labeled eth0, and your external IP address is listed under **inet addr:**.
 
 2. Configure Proxy Settings
 -------------------------------------------
 
-This step is only required if the server you are installing Bonnie onto needs to go through an HTTP proxy server to reach the internet.  These steps will ensure that the appropriate proxy settings are in place for every user that logs into the system.
+This step is only required if the server you are installing Bonnie on needs to go through an HTTP proxy server to reach the internet. These steps will ensure that the appropriate proxy settings are in place for every user that logs into the system.
 
-Use your favourite text editor to create a file in _/etc/profile.d_ named **http_proxy.sh** with the following contents.  In the sample below, replace _your.proxy.host.com_ with the fully-qualified host name of your proxy server, and _your.proxy.port_ with the port number that the proxy server uses.
+Use your favorite text editor to create a file in _/etc/profile.d_ named **http_proxy.sh** with the following contents. In the sample below, replace _<your.proxy.host.com>_ with the fully-qualified host name of your proxy server, and _<your.proxy.port>_ with the port number that the proxy server uses.
 
     # Set up system-wide HTTP proxy settings for all users
-    http_proxy='http://your.proxy.host.com:your.proxy.port/'
-    https_proxy='http://your.proxy.host.com:your.proxy.port/'
-    export http_proxy https_proxy
+    export http_proxy=http://<your.proxy.host.com>:<your.proxy.port>/
+    export https_proxy=http://<your.proxy.host.com>:<your.proxy.port>/
+    export HTTP_PROXY=http://<your.proxy.host.com>:<your.proxy.port>/
+    export HTTPS_PROXY=http://<your.proxy.host.com>:<your.proxy.port>/
 
-Set proper permissions on the new file, and load the settings into the current environment.  NOTE: the proxy settings will automatically be loaded when a user logs in, but we are manually loading them here, to avoid having to log out and log back in again.
+Set proper permissions on the new file, and load the settings into the current environment. NOTE: the proxy settings will automatically be loaded when a user logs in, but we are manually loading them here, to avoid having to log out and log back in again.
 
     sudo chmod 0644 /etc/profile.d/http_proxy.sh
     source /etc/profile.d/http_proxy.sh
@@ -63,7 +63,7 @@ Set proper permissions on the new file, and load the settings into the current e
 Make sure that the _sudo_ command will allow the new proxy settings to be passed to commands it launches. This is done by using your text editor to create a file in _the /etc/sudoers.d_ directory named **http_proxy** (no extension) with the following contents:
 
     # keep http_proxy environment variables.
-    Defaults env_keep += "http_proxy https_proxy"
+    Defaults env_keep += "http_proxy https_proxy HTTP_PROXY HTTPS_PROXY"
 
 Set proper permissions on the new file:
 
@@ -72,14 +72,14 @@ Set proper permissions on the new file:
 3. Installing Git
 -------------------------------------------
 
-Git is a source control system.  It will be used later to download the Bonnie source code.
+Git is a source control system. It will be used later to download the Bonnie source code.
 
     sudo apt-get install git-core
 
-4. Installing RVM and Ruby 2.0
+4. Installing RVM and Ruby 2.2.3
 -------------------------------------------
 
-RVM is a system that allows managing different versions of Ruby.  It will allow the correct version of ruby to be easily installed on the system.  Ruby is the development language used for the Bonnie application.
+RVM is a system that allows managing different versions of Ruby. It will allow the correct version of ruby to be easily installed on the system. Ruby is the development language used for the Bonnie application.
 
 First we will need to install some dependencies:
 
@@ -91,49 +91,47 @@ Next install RVM.  This will install RVM for all users
 
 Log out, and then log back in again so that the settings RVM installs will be loaded in your environment. Once you have logged back in, run the following commands. These will install some more dependencies.
 
-We will install these dependencies using an admin console. The admin console can be opened with the following command:
+We will install these dependencies using super user privileges. An interactive super user privileged bash shell session can be opened with the following command:
 
     sudo -i
 
-Next we want to set the autolibs flag in rvm
+Next we want to set the autolibs flag in RVM:
    
     rvm autolibs enable
 
-Next we want to install Ruby 2.0.0 using RVM
+Next we want to install Ruby 2.2.3 using RVM:
 
-    rvm install 2.0.0
+    rvm install 2.2.3
 
-If you get a message about installing dependencies, press 'q'.  We have already installed everything we will need.
+Set the default ruby version to 2.2.3:
 
-Set ruby version 1.9.3 to be the default version:
+    rvm --default 2.2.3
 
-    rvm --default 2.0.0
-
-Install bundler.  Bundler is a Ruby Gem that allows downloading additional dependencies once we have the Bonnie source code:
+Install bundler. Bundler is a Ruby Gem that allows downloading additional dependencies once we have the Bonnie source code:
 
     gem install bundler
 
-Close the admin console by running:
+Close the super user privileged bash shell session by running:
 
     exit
 
-setup rvm for the admin user:
+Setup RVM for the current user:
 
     source /etc/profile.d/rvm.sh
-    rvm use 2.0.0
-    rvm --default 2.0.0
+    rvm use 2.2.3
+    rvm --default 2.2.3
 
 5. Installing MongoDB
 -------------------------------------------
 
-MongoDB is the database used by Bonnie.  To install MongoDB run the commands:
+MongoDB is the database used by Bonnie. To install MongoDB run the commands:
 
     sudo sh -c "echo 'deb http://downloads-distro.mongodb.org/repo/ubuntu-upstart dist 10gen' >> /etc/apt/sources.list"
     sudo apt-key adv --keyserver keyserver.ubuntu.com --recv 7F0CEB10
     sudo apt-get update
-    sudo apt-get install mongodb-10gen=2.4.6
+    sudo apt-get install mongodb-10gen=2.4.12
 
-To test connection (wait at least 15 seconds to let the db start up), run the command below.  If the command exits with a error about not being able to connect, then reboot, and log back in as the admin user.  Sometimes mongodb fails to create a network socket when it is started immediately after installation.  It should automatically start when the system is rebooted.
+To test the mongo connection (wait at least 15 seconds to let the db start up), run the command below. If the command exits with an error about not being able to connect, reboot the server (sudo reboot). Sometimes mongodb fails to create a network socket when it is started immediately after installation. It should automatically start when the system is rebooted.
 
     mongo
 
@@ -167,16 +165,15 @@ Nokogiri is used by Bonnie for XML processing and validation and must be install
 libraries that were installed in step 6.
 
     sudo -i
-    gem install nokogiri -v '1.6.0' -- --with-xml2-dir=/usr/local/lib --with-xml2-include=/usr/local/include/libxml2
+    gem install nokogiri -v '1.6.8' -- --with-xml2-dir=/usr/local/lib --with-xml2-include=/usr/local/include/libxml2
     exit
 
 8. Bonnie Source Code
 -------------------------------------------
 
-**add bonnie user**
+**Add a server user that Bonnie will run as**
 
     sudo adduser bonnie
-    sudo usermod -G sudo bonnie
     sudo su - bonnie
 
 **Getting the Bonnie code**
@@ -186,7 +183,6 @@ libraries that were installed in step 6.
     bundle install
     bundle exec rake assets:precompile 
     exit
-
 
 
 9. Configure Passenger / Apache
@@ -209,7 +205,8 @@ Install the apache passenger module.  If you need other dependencies, the insta
 Add a file (as root, using sudo -i):
 
     /etc/apache2/sites-available/bonnie
-With the following content (changing the path appropriately):
+
+With the following content (changing the path to point to where you cloned Bonnie appropriately):
 
     <VirtualHost *:80> 
 	DocumentRoot <path>/bonnie/current/public 
@@ -236,11 +233,11 @@ Make the default apache site be the bonnie provided content:
 
 Locate Ruby and Passenger directory
 
-    ls /usr/local/rvm/gem/
-    * Ruby directory should be similar to "ruby-2.0.0-p481" 
+    ls /usr/local/rvm/gems
+    * Ruby directory should be similar to "ruby-2.2.3" 
     
-    ls /usr/local/rvm/gem/[your ruby directory]/gem
-    * Passenger directory should be similar to "passenger-4.0.48"
+    ls /usr/local/rvm/rubies/[your ruby directory]/gem
+    * Passenger directory should be similar to "passenger-5.0.30"
  
 Update the apache configuration with the following commands:
     
@@ -253,7 +250,7 @@ Update the apache configuration with the following commands:
 
 Add a file (as root, using sudo -i):
 
-    /etc/apache2/conf.d/mod_passenger.conf 
+    /etc/apache2/conf-available/mod_passenger.conf 
    
 With the following content (use output from passenger-install-apache2-module): 
      
@@ -265,11 +262,17 @@ With the following content (use output from passenger-install-apache2-module):
           PassengerMaxPoolSize 4
           PassengerMaxRequests 1000
           PassengerPreStart http://localhost/
-     </IfModule> 
+     </IfModule>
+
+Then run:
+
+    sudo a2enconf mod_passenger
+    sudo a2dissite default
+    sudo a2ensite bonnie
 
 Restart apache:
 
-    service apache2 restart
+    sudo service apache2 reload
 
 Exit the root shell:
 
