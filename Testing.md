@@ -27,9 +27,6 @@ To run the frontend tests, you can start the rails server and navigate to `127.0
 
 The generated coverage reports can be found in bonnie/coverage-frontend
 
-When writing jasmine tests that require the loading of JSONFixtures through the use of the jasmine-jquery getJSONFixture function, it is important call 'jasmine.getJSONFixtures().clearCache()' first which ensures that getJSONFixture will not return fixtures modified by the running of previous tests/specs. Because we frequently reload the entire BonnieRouter, the accompanying fixtures are reloaded in the call to `window.bonnieRouterCache.load`
-
-
 ###Front End Fixture/State Loading
 
 Tests that require calculations/calculation should load their fixtures using the BonnieRouterCache
