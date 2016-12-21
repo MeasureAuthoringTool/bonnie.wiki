@@ -29,6 +29,21 @@ The generated coverage reports can be found in bonnie/coverage-frontend
 
 When writing jasmine tests that require the loading of JSONFixtures through the use of the jasmine-jquery getJSONFixture function, it is important call 'jasmine.getJSONFixtures().clearCache()' first which ensures that getJSONFixture will not return fixtures modified by the running of previous tests/specs.
 
+
+###Front End Fixture/State Loading
+
+Tests that require calculations/calculation should load their fixtures using the BonnieRouterCache
+Measure fixtures for jasmine tests are automatically loaded when the tests are executed: setup/measure.js.erb searches the fixtures directory for all directories containing files titled "measures.json".  Each of these files will be loaded, along with the "value_sets.json" file that needs to exist with them, into an instance of BonnieRouter that will be stored.
+
+In order load a specific state, the command 
+
+    window.bonnieRouterCache.load($key)
+
+Where the key is the path from fixtures to the files.
+Ex. To load the fixtures from the directory "bonnie/spec/javascripts/fixtures/base_set/measures.json", the command would be 
+
+    window.bonnieRouterCache.load("base_set)
+
 ###Selenium Frontend Testing
 In order to run Selenium using Teaspoon you will need to download and install a driver for the given browser you want to test with. Please go to the [Selenium Browsers Page] (http://www.seleniumhq.org/about/platforms.jsp#browsers) for more information.
 
