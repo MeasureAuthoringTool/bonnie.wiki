@@ -29,9 +29,19 @@ The generated coverage reports can be found in bonnie/coverage-frontend
 
 ###Front End Fixture/State Loading
 
-Tests that require calculations/calculation should load their fixtures using the BonnieRouterCache (example below).  Measure fixtures for jasmine tests are automatically loaded when the tests are executed by `setup/measure.js.erb` which searches the fixtures directory for all directories containing files titled `measures.json`.  Each of these files will be loaded, along with the `value_sets.json` file that needs to exist with them, into an instance of BonnieRouter that will be stored.
+Tests should avoid side effects by loading (likely in `beforeEach ->`) their fixtures using the BonnieRouterCache.
 
-In order load a specific state, use the command `window.bonnieRouterCache.load($key)`, where the `$key` is the path from fixtures to the files. Ex. To load the fixtures from the directory `bonnie/spec/javascripts/fixtures/base_set/measures.json`, the command would be `window.bonnieRouterCache.load("base_set")`
+At the startup of front-end tests execution, measure fixtures for jasmine tests are automatically loaded by `setup/measure.js.erb` which searches the fixtures directory for all directories containing files titled `measures.json`.  Each of these files will be loaded, along with the `value_sets.json` file that needs to exist with them, into an instance of BonnieRouter that will be stored.
+
+In order load a specific state, use the command:
+
+    window.bonnieRouterCache.load(key)
+
+where the _key_ is the path from fixtures to the files. For example, use the command:
+
+    window.bonnieRouterCache.load('base_set')
+
+to load the fixture  `bonnie/spec/javascripts/fixtures/base_set/measures.json`
 
 ###Selenium Frontend Testing
 In order to run Selenium using Teaspoon you will need to download and install a driver for the given browser you want to test with. Please go to the [Selenium Browsers Page] (http://www.seleniumhq.org/about/platforms.jsp#browsers) for more information.
