@@ -29,9 +29,7 @@ The generated coverage reports can be found in bonnie/coverage-frontend
 
 ###Front End Fixture/State Loading
 
-Tests that require calculations/calculation should load their fixtures using the BonnieRouterCache.
-
-Measure fixtures for jasmine tests are automatically loaded when the tests are executed by `setup/measure.js.erb` which searches the fixtures directory for all directories containing files titled "measures.json".  Each of these files will be loaded, along with the "value_sets.json" file that needs to exist with them, into an instance of BonnieRouter that will be stored.
+Tests that require calculations/calculation should load their fixtures using the BonnieRouterCache (example below).  Measure fixtures for jasmine tests are automatically loaded when the tests are executed by `setup/measure.js.erb` which searches the fixtures directory for all directories containing files titled "measures.json".  Each of these files will be loaded, along with the "value_sets.json" file that needs to exist with them, into an instance of BonnieRouter that will be stored.
 
 In order load a specific state, the command 
 
