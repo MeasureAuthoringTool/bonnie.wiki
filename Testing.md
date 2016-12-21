@@ -42,7 +42,7 @@ In order load a specific state, the command
 Where the key is the path from fixtures to the files.
 Ex. To load the fixtures from the directory "bonnie/spec/javascripts/fixtures/base_set/measures.json", the command would be 
 
-    window.bonnieRouterCache.load("base_set)
+    window.bonnieRouterCache.load("base_set")
 
 ###Selenium Frontend Testing
 In order to run Selenium using Teaspoon you will need to download and install a driver for the given browser you want to test with. Please go to the [Selenium Browsers Page] (http://www.seleniumhq.org/about/platforms.jsp#browsers) for more information.
