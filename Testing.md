@@ -43,6 +43,19 @@ where the _key_ is the path from fixtures to the files. For example, use the com
 
 to load the fixture  `bonnie/spec/javascripts/fixtures/base_set/measures.json`
 
+
+###Creating Frontend Fixtures
+
+There are currently two categories of frontend fixtures: those that are loaded through bonnieRouterCache and those that are loaded through jasmine.getJSONFixtures
+
+BonnieRouterCache fixtures are based on back-end fixtures.  To generate a set:
+    Create a measure fixture json named measures.json (the fixture export tool works for this).
+    Edit the measure json so that the top level of the json hierarchy is a json array.
+    In the same directory as the measures.json file, create a value_sets.json file.
+    value_sets.json should be populated by a json object mapping oids to value_sets
+
+jasmine.getJSONFixtures can be created by opening an instance of bonnie and using a json.stringify on the appropriate object.
+
 ###Selenium Frontend Testing
 In order to run Selenium using Teaspoon you will need to download and install a driver for the given browser you want to test with. Please go to the [Selenium Browsers Page] (http://www.seleniumhq.org/about/platforms.jsp#browsers) for more information.
 
