@@ -41,7 +41,7 @@ where the _key_ is the path from fixtures to the files. For example, use the com
 
     window.bonnieRouterCache.load('base_set')
 
-to load the fixture  `bonnie/spec/javascripts/fixtures/base_set/measures.json`
+to load the fixture  `bonnie/spec/javascripts/fixtures/measure_data/base_set/measures.json`
 
 
 ###Creating Frontend Fixtures
