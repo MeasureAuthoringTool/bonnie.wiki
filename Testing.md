@@ -53,7 +53,7 @@ BonnieRouterCache fixtures are based on back-end fixtures.  To generate a set:
     Create a measure fixture json named measures.json (The [fixture export rake tasks](https://github.com/projecttacoma/bonnie/wiki/Guide-to-Bonnie-Rake-Tasks#fixture-export-tool) will make this easy).
 
 1. Create the directory structure that will contain the files to be loaded.
-* If the fixtures are intended to be loaded with the measure_history_spec_loader, three paths will be required: under draft_measure, records and upload_summaries.
+1.1. If the fixtures are intended to be loaded with the measure_history_spec_loader, three paths will be required: under draft_measure, records and upload_summaries.
 * Convention is that directories under the category should be organized *feature*/*set purpose*/*base cms*/*state*/*versioned cms* for measure_data and records, *feature*/*set purpose*/*base cms* for upload_summaries
 
 2. Edit the measure json so that the top level of the json hierarchy is a json array.
