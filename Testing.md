@@ -52,12 +52,12 @@ Before creating fixtures, be aware that, by convention, record fixtures are crea
 BonnieRouterCache fixtures are based on back-end fixtures.  To generate a set:
     Create a measure fixture json named measures.json (The [fixture export rake tasks](https://github.com/projecttacoma/bonnie/wiki/Guide-to-Bonnie-Rake-Tasks#fixture-export-tool) will make this easy).
 
-    Create the directory structure that will contain the files to be loaded.
-        If the fixtures are intended to be loaded with the measure_history_spec_loader, three paths will be required: under draft_measure, records and upload_summaries.
-        Convention is that directories under the category should be organized *feature*/*set purpose*/*base cms*/*state*/*versioned cms* for measure_data and records, *feature*/*set purpose*/*base cms* for upload_summaries
-    Edit the measure json so that the top level of the json hierarchy is a json array.
-    In the same directory as the measures.json file, create a value_sets.json file.
-    value_sets.json should be populated by a json object mapping oids to value_sets
+1 Create the directory structure that will contain the files to be loaded.
+* If the fixtures are intended to be loaded with the measure_history_spec_loader, three paths will be required: under draft_measure, records and upload_summaries.
+* Convention is that directories under the category should be organized *feature*/*set purpose*/*base cms*/*state*/*versioned cms* for measure_data and records, *feature*/*set purpose*/*base cms* for upload_summaries
+2 Edit the measure json so that the top level of the json hierarchy is a json array.
+3 In the same directory as the measures.json file, create a value_sets.json file.
+4 value_sets.json should be populated by a json object mapping oids to value_sets
 
 Pure Frontend fixtures, open the developer console on whatever browser you are using.
 Execute the command "window.bonnie.mainView"
