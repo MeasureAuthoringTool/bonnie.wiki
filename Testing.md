@@ -8,7 +8,7 @@ This will result in the generation of a coverage report using simplecov. The cov
 
 If you do not want to wait for the whole test suite to run, you can run individual test files by running:
 
-    bundle exec ruby -I test <test/test_file_to_run>
+    rake TEST=<test/test_file_to_run>
 
 It is important to remember to start each setup portion of new test files with 'dump_database' to ensure that any changes made to fixtures in previous tests do not hold. If you are going to add fixtures, do not add them to existing fixture sets (eg: records/base_set). Instead, create your own new set (eg: records/<your_set_name>) and place the new fixtures here.
 
