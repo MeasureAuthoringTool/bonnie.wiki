@@ -204,7 +204,7 @@ Install the apache passenger module.  If you need other dependencies, the insta
 
 Add a file (as root, using sudo -i):
 
-    /etc/apache2/sites-available/bonnie
+    /etc/apache2/sites-available/bonnie.conf
 
 With the following content (changing the path to point to where you cloned Bonnie appropriately):
 
@@ -225,6 +225,15 @@ With the following content (changing the path to point to where you cloned Bonni
 		AddOutputFilterByType DEFLATE text/css application/x-javascript application/javascript text/javascript 
 	</Directory>
   </VirtualHost> 
+
+OPTIONAL: If you want to be able to easily put Bonnie into maintenance mode, add the following lines to the previous file below the DocumentRoot Line:
+
+    RewriteEngine On
+    RewriteCond %{DOCUMENT_ROOT}/maintenance.html -f
+    RewriteCond %{REQUEST_FILENAME} !/maintenance.html
+    RewriteRule ^.*$      /maintenance.html [L]
+
+Simply add a maintenance.html file in the Document Root to put Bonnie into maintenance mode (and remove it to leave maintenance mode).
 
 Make the default apache site be the bonnie provided content:
 
