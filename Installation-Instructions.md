@@ -233,6 +233,10 @@ OPTIONAL: If you want to be able to easily put Bonnie into maintenance mode, add
     RewriteCond %{REQUEST_FILENAME} !/maintenance.html
     RewriteRule ^.*$      /maintenance.html [L]
 
+And run:
+
+    sudo a2enmod rewrite
+
 Simply add a maintenance.html file in the Document Root to put Bonnie into maintenance mode (and remove it to leave maintenance mode).
 
 Make the default apache site be the bonnie provided content:
