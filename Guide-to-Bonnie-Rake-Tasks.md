@@ -209,7 +209,7 @@ The fixture export tool will create test-ready fixtures from an extant database.
 
 The fixture export task can be run from the command line as follows:
 
-    bundle exec rake HDS:test:generate_fixtures
+    bundle exec rake bonnie:fixtures:generate_backend_fixtures
 
 This command takes the following arguments:
 
@@ -219,19 +219,18 @@ This command takes the following arguments:
     user_email: email of user to export
     measure_id: id of measuer to export
 
-    Ex: bundle exec rake HDS:test:generate_fixtures[cms,test/CMSFakevFake,fake@fake,CMSFakevFake]
+    Ex: bundle exec rake bonnie:fixtures:generate_backend_fixtures[cms,test/CMSFakevFake,fake@fake,CMSFakevFake]
 
 It is also possible to generate frontend fixtures using this tool using:
 
-    bundle exec rake HDS:test:generate_frontend_fixture
+    bundle exec rake HDS:test:generate_frontend_fixtures
 
 With the arguments
 
     cms_hqmf: Use cms or hqmf id.
        values: cms, hqmf
     path: Fixture path.
-    test_name: Name of the test the fixture is for.
     user_email: email of user to export
     measure_id: id of measuer to export
 
-    Ex: bundle exec rake HDS:test:generate_fixtures[cms,test/CMSFakevFake,initialLoad,fake@fake,CMSFakevFake]
+    Ex: bundle exec rake bonnie:fixtures:generate_frontend_fixtures[cms,test/CMSFakevFake,initialLoad,fake@fake,CMSFakevFake]
