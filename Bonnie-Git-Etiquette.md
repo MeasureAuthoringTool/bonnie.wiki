@@ -6,6 +6,7 @@
 * [Modifying commits](#modifying-commits)
 * [Doing force pushes](#doing-force-pushes)
 * [Doing major code refactors](#doing-major-code-refactors)
+* [Pull requests policies](#pull-requests-policies)
 
 # Committing code
 
@@ -164,9 +165,10 @@ If you think code someone has written needs to be refactored, tell that person o
 
 Major refactors should be contained within their own commits. Commits containing major refactors **should not** contain changes to functionality. This makes reviewing the code and checking the code for errors much easier.
 
-# Pull requests into master
+# Pull requests policies
+## Pull requests into master
 * We require 2 reviewers to approve pull requests into master
 * Send announcement email for each pull request
 
-# Pull requests into feature branches
+## Pull requests into feature branches
 * At least 1 reviewer required
