@@ -163,3 +163,10 @@ Major code refactors should only be done if:
 If you think code someone has written needs to be refactored, tell that person or put the recommendation in a pull request comment so they can refactor it themselves (and learn!). This creates a conversation about the refactor - maybe a refactor isn't necessary or is a bad idea (maybe there's a good reason the code looks the way it does). These are important things to know before doing a refactor.
 
 Major refactors should be contained within their own commits. Commits containing major refactors **should not** contain changes to functionality. This makes reviewing the code and checking the code for errors much easier.
+
+# Pull requests into master
+* We require 2 reviewers to approve pull requests into master
+* Send announcement email for each pull request
+
+# Pull requests into feature branches
+* At least 1 reviewer required
