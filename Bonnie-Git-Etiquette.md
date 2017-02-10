@@ -170,8 +170,8 @@ Major refactors should be contained within their own commits. Commits containing
 * We require 2 reviewers to approve pull requests into master
 * Send announcement email for each pull request
 * A pull request should consist of:
-** a review of the code
-** running the code to test the functionality of the code.
+  * a review of the code
+  * running the code to test the functionality of the code.
 
 ## Pull requests into feature branches
 * At least 1 reviewer required.
