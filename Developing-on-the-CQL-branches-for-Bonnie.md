@@ -34,8 +34,10 @@ Cache-Control: no-cache
 In postman, this looks like:
 
 Setting the headers:
-<img src="https://raw.githubusercontent.com/wiki/projecttacoma/bonnie/images/postman_cql_headers.png" alt="Setting the headers in postman for a CQL request" width="300">
+
+<img src="https://raw.githubusercontent.com/wiki/projecttacoma/bonnie/images/postman_cql_headers.png" alt="Setting the headers in postman for a CQL request" width="800">
 
 
 Setting the body:
-<img src="https://raw.githubusercontent.com/wiki/projecttacoma/bonnie/images/postman_cql_body.png" alt="Setting the body in postman for a CQL request" width="300">
+
+<img src="https://raw.githubusercontent.com/wiki/projecttacoma/bonnie/images/postman_cql_body.png" alt="Setting the body in postman for a CQL request" width="800">
