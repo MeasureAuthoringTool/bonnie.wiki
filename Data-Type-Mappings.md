@@ -36,7 +36,7 @@
 || `ProviderPreference` | `(core.js.coffee) CodedEntryList` |
 || `Provider` | `Provider` |
 || `Record` | something |
-|| `Reference` | something |
+|| `Reference` | `Exists in HQMF2js patient_api_extension.js.coffee` |
 || `ResultValue` | `Result` |
 || `Support` | (patient.js.coffee) Supports` |
 || `Telecom` | (core.js.coffee) Telecom` |
