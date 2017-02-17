@@ -3,17 +3,17 @@
 |**QDM**| **HDS** | **Patient API** |
 | --- | --- | --- |
 | Adverse Event |||
-|| `Address` | something |
-|| `Allergy` | something |
-|| `Assessment` | something |
-|| `CareExperience` | something |
-|| `CareGoal` | something |
-|| `CDAIdentifier` | something |
-|| `CodedResultValue` | something |
-|| `Communication` | something |
-|| `Condition` | something |
-|| `EncounterPrincipalDiagnosis` | something |
-|| `Encounter` | something |
+|| `Address` | '(core.js.coffee) Address' |
+|| `Allergy` | 'Allergy' |
+|| `Assessment` | `Assessment` |
+|| `CareExperience` | `CareExperience` |
+|| `CareGoal` | `CareGoal` |
+|| `CDAIdentifier` | '(provider.js.coffee)' providerID |
+|| `CodedResultValue` | 'Result' |
+|| `Communication` | 'Communication' |
+|| `Condition` | 'Condition' |
+|| `EncounterPrincipalDiagnosis` | 'Encounter' |
+|| `Encounter` | 'Encounter' |
 || `Entry` | something |
 || `Facility` | something |
 || `FamilyHistory` | something |
