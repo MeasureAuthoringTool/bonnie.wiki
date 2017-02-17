@@ -17,7 +17,7 @@
 || `Entry` | something |
 || `Facility` | `(core.js.coffee) Facility` |
 || `FamilyHistory` | `FamilyHistory` |
-|| `FulfillmentHistory | `(medication.js.coffee) Fulfillment` |
+|| `FulfillmentHistory` | `(medication.js.coffee) Fulfillment` |
 || `FunctionalStatus` | `FunctionalStatus` |
 || `Guarantor` | `Provider` |
 || `Immunization` | `Immunization` |
@@ -30,19 +30,19 @@
 || `PatientPreference` | `(core.js.coffee) CodedEntryList` |
 || `Person` | `(core.js.coffee) Person` |
 || `Personable` | something |
-|| `PhysicalQuantityResultValue` | something |
-|| `Procedure` | something |
+|| `PhysicalQuantityResultValue` | `(core.js.coffee) PhysicalQuantity` |
+|| `Procedure` | `Procedure` |
 || `ProviderPerformance` | something |
-|| `ProviderPreference` | something |
-|| `Provider` | something |
+|| `ProviderPreference` | `(core.js.coffee) CodedEntryList` |
+|| `Provider` | `Provider` |
 || `Record` | something |
 || `Reference` | something |
-|| `ResultValue` | something |
-|| `Support` | something |
-|| `Telecom` | something |
+|| `ResultValue` | `Result` |
+|| `Support` | (patient.js.coffee) Supports` |
+|| `Telecom` | (core.js.coffee) Telecom` |
 || `ThingWithCodes` | something |
-|| `Transfer` | something |
-|| `TreatingProvider` | something |
-|| `VitalSign` | something |
+|| `Transfer` | `(core.js.coffee) CodedValue` |
+|| `TreatingProvider` | `Provider` |
+|| `VitalSign` | `(core.js.coffee) CodedEntryList` |
 
 # Patient API to QDM
