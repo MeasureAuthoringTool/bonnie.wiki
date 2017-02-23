@@ -178,11 +178,8 @@ libraries that were installed in step 6.
 
 **Getting the Bonnie code**
 
-See instructions on how to get bower [here](https://bower.io/#install-bower). Bower is used to install CSS and JavaScript libraries.
-
     git clone https://github.com/projecttacoma/bonnie.git
     cd bonnie
-    bower install
     bundle install
     bundle exec rake assets:precompile 
     exit
