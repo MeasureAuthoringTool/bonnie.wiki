@@ -3,46 +3,46 @@
 |**QDM**| **HDS** | **Patient API** |
 | --- | --- | --- |
 | Adverse Event |||
-|| `Address` | something |
-|| `Allergy` | something |
-|| `Assessment` | something |
-|| `CareExperience` | something |
-|| `CareGoal` | something |
-|| `CDAIdentifier` | something |
-|| `CodedResultValue` | something |
-|| `Communication` | something |
-|| `Condition` | something |
-|| `EncounterPrincipalDiagnosis` | something |
-|| `Encounter` | something |
+|| `Address` | `(core.js.coffee) Address` |
+|| `Allergy` | `Allergy` |
+|| `Assessment` | `Assessment` |
+|| `CareExperience` | `CareExperience` |
+|| `CareGoal` | `CareGoal` |
+|| `CDAIdentifier` | `(provider.js.coffee) providerID` |
+|| `CodedResultValue` | `Result` |
+|| `Communication` | `Communication` |
+|| `Condition` | `Condition` |
+|| `EncounterPrincipalDiagnosis` | `Encounter` |
+|| `Encounter` | `Encounter` |
 || `Entry` | something |
-|| `Facility` | something |
-|| `FamilyHistory` | something |
-|| `FulfillmentHistory | something |
-|| `FunctionalStatus` | something |
-|| `Guarantor` | something |
-|| `Immunization` | something |
-|| `InsuranceProvider` | something |
-|| `LabResult` | something |
-|| `MedicalEquipment` | something |
-|| `Medication` | something |
-|| `OrderInformation` | something |
-|| `Organization` | something |
-|| `PatientPreference` | something |
-|| `Person` | something |
+|| `Facility` | `(core.js.coffee) Facility` |
+|| `FamilyHistory` | `FamilyHistory` |
+|| `FulfillmentHistory` | `(medication.js.coffee) Fulfillment` |
+|| `FunctionalStatus` | `FunctionalStatus` |
+|| `Guarantor` | `Provider` |
+|| `Immunization` | `Immunization` |
+|| `InsuranceProvider` | `(core.js.coffee) CodedValue` |
+|| `LabResult` | `Result` |
+|| `MedicalEquipment` | `MedicalEquipment` |
+|| `Medication` | `Medication` |
+|| `OrderInformation` | `(medication.js.coffee) OrderInformation` |
+|| `Organization` | `(core.js.coffee) Organization` |
+|| `PatientPreference` | `(core.js.coffee) CodedEntryList` |
+|| `Person` | `(core.js.coffee) Person` |
 || `Personable` | something |
-|| `PhysicalQuantityResultValue` | something |
-|| `Procedure` | something |
+|| `PhysicalQuantityResultValue` | `(core.js.coffee) PhysicalQuantity` |
+|| `Procedure` | `Procedure` |
 || `ProviderPerformance` | something |
-|| `ProviderPreference` | something |
-|| `Provider` | something |
+|| `ProviderPreference` | `(core.js.coffee) CodedEntryList` |
+|| `Provider` | `Provider` |
 || `Record` | something |
-|| `Reference` | something |
-|| `ResultValue` | something |
-|| `Support` | something |
-|| `Telecom` | something |
+|| `Reference` | `Exists in HQMF2js patient_api_extension.js.coffee` |
+|| `ResultValue` | `Result` |
+|| `Support` | (patient.js.coffee) Supports` |
+|| `Telecom` | (core.js.coffee) Telecom` |
 || `ThingWithCodes` | something |
-|| `Transfer` | something |
-|| `TreatingProvider` | something |
-|| `VitalSign` | something |
+|| `Transfer` | `(core.js.coffee) CodedValue` |
+|| `TreatingProvider` | `Provider` |
+|| `VitalSign` | `(core.js.coffee) CodedEntryList` |
 
 # Patient API to QDM

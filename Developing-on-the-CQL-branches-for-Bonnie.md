@@ -25,7 +25,7 @@ The jar has RESTful end points. A good way to test the jar is to use [postman](h
 POST /cql/translator HTTP/1.1
 Host: localhost:8080
 Content-Type: application/cql
-Accept: application/elm+xml
+Accept: application/elm+json
 Cache-Control: no-cache
 
 <cql content>
