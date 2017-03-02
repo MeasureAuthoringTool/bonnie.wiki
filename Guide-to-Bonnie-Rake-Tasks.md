@@ -219,7 +219,7 @@ This command takes the following arguments:
     user_email: email of user to export
     measure_id: id of measuer to export
 
-    Ex: bundle exec rake bonnie:fixtures:generate_backend_fixtures[cms,test/CMSFakevFake,fake@fake,CMSFakevFake]
+    Ex: bundle exec rake bonnie:fixtures:generate_backend_fixtures[cms,test/CMS55v5,fake@fake,CMS55v5]
 
 It is also possible to generate frontend fixtures using this tool using:
 
@@ -233,4 +233,4 @@ With the arguments
     user_email: email of user to export
     measure_id: id of measuer to export
 
-    Ex: bundle exec rake bonnie:fixtures:generate_frontend_fixtures[cms,test/CMSFakevFake,initialLoad,fake@fake,CMSFakevFake]
+    Ex: bundle exec rake bonnie:fixtures:generate_frontend_fixtures[cms,test/CMS55v5,initialLoad,fake@fake,CMS55v5]
