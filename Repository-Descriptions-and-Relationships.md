@@ -86,5 +86,7 @@ SimpleXML Parser depends on
 
 <img src="https://raw.githubusercontent.com/wiki/projecttacoma/bonnie/images/calculate_patient.png" alt="Calculate patient repository flow" width="300">
 
+## Patient Representation
 
+<img src="https://raw.githubusercontent.com/wiki/projecttacoma/bonnie/images/PatientRepresentation1.png" alt="Patient Representation Between Repositories">
 
