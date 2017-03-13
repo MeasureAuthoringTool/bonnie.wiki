@@ -88,5 +88,5 @@ SimpleXML Parser depends on
 
 ## Patient Representation
 
-<img src="https://raw.githubusercontent.com/wiki/projecttacoma/bonnie/images/PatientRepresentation1.png" alt="Patient Representation Between Repositories" width="1200">
+<img src="https://raw.githubusercontent.com/wiki/projecttacoma/bonnie/images/PatientRepresentation1.png" alt="Patient Representation Between Repositories" width="2400">
 
