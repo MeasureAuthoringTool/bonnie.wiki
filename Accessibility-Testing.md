@@ -1,6 +1,50 @@
 # Bonnie is compliant with Section 508 
 While Section 508 has fewer specs than the Web Content Accessibility Guidelines, WCAG is expected to be incorporated into Section 508 soon, so we can preemptively up our game by striving to achieve compliance with WCAG 2.0 Level AA (Intermediate). These guidelines are detailed [very nicely at this link](http://code.viget.com/interactive-wcag/#responsibility=&level=aa), and [listed at the bottom of this page along with a few Bonnie-specific notes](#wcag-20-aa-guidelines).
 
+When I see developers develop, the most common "mistakes" I'll see are: 
+
+**Not hiding icons from screen readers**
+```html
+<i class="fa fa-fw fa-user"></i> <!-- Screen readers try to read this but it makes no sense -->
+<i class="fa fa-fw fa-user" aria-hidden="true"></i> <!-- Better -->
+```
+
+**Not specifying the scope of table headers, or not using th tags**
+```html
+<!-- Screen readers don't know whether a heading applies to a row or column -->
+<table>
+  <thead>
+    <tr>
+      <td>Name</td>
+      <td>Status</td>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>P. McPatient</td>
+      <td>Pass</td>
+    </tr>
+  </tbody>
+</table>
+<!-- Better -->
+<table>
+  <thead>
+    <tr>
+      <th scope="col">Name</th>
+      <th scope="col">Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">P. McPatient</th>
+      <td>Pass</td>
+    </tr>
+  </tbody>
+</table>
+```
+** Not ensuring that navigation is sensible with a keyboard **
+Try accomplishing tasks through the UI with the keyboard only!
+
 ## Testing Tools
 There are a few bookmarklets and browser extensions which can find common issues and suggest fixes with a simple click. Usually this has to be run separately on every distinct page/state/view.
 * [Google Accessibility Developer Tools](https://chrome.google.com/webstore/detail/accessibility-developer-t/fpkknkljclfencbdbgkenhalefipecmb) adds an accessibility audit to its DevTools.
