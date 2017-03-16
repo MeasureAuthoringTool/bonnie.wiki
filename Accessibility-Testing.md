@@ -42,7 +42,8 @@ When I see developers develop, the most common "mistakes" I'll see are:
   </tbody>
 </table>
 ```
-** Not ensuring that navigation is sensible with a keyboard **
+**Not ensuring that navigation is sensible with a keyboard**
+
 Try accomplishing tasks through the UI with the keyboard only!
 
 ## Testing Tools
