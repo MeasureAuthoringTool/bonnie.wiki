@@ -34,6 +34,6 @@ The next step is to define how the error should be handled in the back end. In t
         body: 'Tried to access a property of a null object! More info: ' + error_info[:sample_data] 
       }
 
-Notice the usage of `error_info[:sample_data]` - `:sample_data` comes from what we defined in the section definition in the front end. Lets say we wanted to write a custom error message with the context of a measure. Including the measure id would allow us to write a more helpful error message that would tell the user exactly what measure is causing issues.
+Notice the usage of `error_info[:sample_data]`. `:sample_data` comes from what we defined in the section definition in the front end. Lets say we wanted to write a custom error message with the context of a measure. Including the measure id would allow us to write a more helpful error message that would tell the user exactly what measure is causing issues.
 
 This will then cause a flash message to the user containing the error you have defined.
