@@ -30,6 +30,12 @@
 
 7. Install RVM: https://rvm.io/
   * Make sure you install so ruby is included: `\curl -sSL https://get.rvm.io | bash -s stable --ruby`
+  * Then install our latest ruby 2.3.4:
+```
+rvm install 2.3.4
+rvm use 2.3.4
+rvm --default 2.3.4
+```
 
 8. Restart terminal
 
