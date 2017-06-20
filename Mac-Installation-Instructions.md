@@ -56,6 +56,7 @@ rvm --default 2.3.4
   * `gem install eventmachine -v '1.0.7'`
   * `bundle install`
   * (If this doesn’t work, do `gem install bundler`)
+  * (Also sometimes `gem install eventmachine –v '1.0.7' -- --with-cppflags=-I/usr/local/opt/openssl/include`)
 
 11. Set up the database
   * `bundle exec rake db:setup`
