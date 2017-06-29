@@ -19,8 +19,7 @@
   * `brew link openssl --force`
 
 4. Install mongodb using homebrew
-  * `brew install https://raw.githubusercontent.com/Homebrew/homebrew/e766380092dfd523f05b8e79e7ffb0bb85a43161/Library/Formula/mongodb.rb`
-  * NOTE: brew install mongodb would normally work, but there is an issue with mongo version 3.0.7
+  * `brew install mongo`
 
 5. Follow instructions for starting mongo db on launch and immediately. Should look something like:
   * For starting on reboot: `ln -sfv /usr/local/opt/mongodb/*.plist ~/Library/LaunchAgents/`
