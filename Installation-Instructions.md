@@ -182,6 +182,7 @@ libraries that were installed in step 6.
     cd bonnie
     bundle install
     bundle exec rake assets:precompile 
+    bundle exec rake db:setup RAILS_ENV=production
     exit
 
 
