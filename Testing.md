@@ -27,7 +27,7 @@ To run the frontend tests, you can start the rails server and navigate to `127.0
 
 The generated coverage reports can be found in bonnie/coverage-frontend
 
-###Front End Fixture/State Loading
+### Front End Fixture/State Loading
 
 Tests should avoid side effects by loading (likely in `beforeEach ->`) their fixtures using the BonnieRouterCache.
 
@@ -43,7 +43,7 @@ where the _key_ is the path from fixtures to the files. For example, use the com
 
 to load the fixture  `bonnie/spec/javascripts/fixtures/measure_data/base_set/measures.json`
 
-###Selenium Frontend Testing
+### Selenium Frontend Testing
 In order to run Selenium using Teaspoon you will need to download and install a driver for the given browser you want to test with. Please go to the [Selenium Browsers Page] (http://www.seleniumhq.org/about/platforms.jsp#browsers) for more information.
 
 In this example we will be downloading the [Chrome driver](https://sites.google.com/a/chromium.org/chromedriver/). Download the latest driver, unpack the zip and update the PATH environment variable with the install location:
