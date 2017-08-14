@@ -244,6 +244,19 @@ With the arguments
        values: cms, hqmf
     path: Fixture path.
     user_email: email of user to export
-    measure_id: id of measuer to export
+    measure_id: id of measure to export
 
     Ex: bundle exec rake bonnie:fixtures:generate_frontend_fixtures[cms,test/CMS55v5,initialLoad,fake@fake,CMS55v5]
+
+On the cql4bonnie branch, cql measures can be exported in a similar manner with one notable exception:
+Frontend fixtures add two fields to allow the user to define a single patient to export.  The cql frontend export arguments are:
+
+    cms_hqmf: Use cms or hqmf id.
+       values: cms, hqmf
+    path: Fixture path.
+    user_email: email of user to export
+    measure_id: id of measure to export
+    first_name: first name of patient to export, set it and last_name to nil if you want to export all patients.
+    last_name: last name of the patient to export, set it and first_name to nil if you want to export all patients.
+    
+    Ex: bundle exec rake bonnie:fixtures:generate_frontend_fixtures[cms,test/CMS55v5,initialLoad,fake@fake,CMS55v5,nil,nil]
