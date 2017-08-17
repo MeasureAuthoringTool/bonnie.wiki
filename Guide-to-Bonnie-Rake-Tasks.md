@@ -259,4 +259,4 @@ Frontend fixtures add two fields to allow the user to define a single patient to
     first_name: first name of patient to export, set it and last_name to nil if you want to export all patients.
     last_name: last name of the patient to export, set it and first_name to nil if you want to export all patients.
     
-    Ex: bundle exec rake bonnie:fixtures:generate_frontend_fixtures[cms,test/CMS55v5,initialLoad,fake@fake,CMS55v5,nil,nil]
+    Ex: bundle exec rake bonnie:fixtures:generate_frontend_cql_fixtures[cms,test/CMS55v5,initialLoad,fake@fake,CMS55v5,nil,nil]
