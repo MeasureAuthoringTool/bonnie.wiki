@@ -256,7 +256,11 @@ Frontend fixtures add two fields to allow the user to define a single patient to
     path: Fixture path.
     user_email: email of user to export
     measure_id: id of measure to export
-    first_name: first name of patient to export, set it and last_name to nil if you want to export all patients.
-    last_name: last name of the patient to export, set it and first_name to nil if you want to export all patients.
+    patient_first_name: first name of patient to export.  Do not include this argument if you want to export all patients.
+    patient_last_name: last name of the patient to export. Do not include this argument if you want to export all patients.
     
-    Ex: bundle exec rake bonnie:fixtures:generate_frontend_cql_fixtures[cms,test/CMS55v5,initialLoad,fake@fake,CMS55v5,nil,nil]
+    Ex: Export with all patients 
+    bonnie:fixtures:generate_frontend_cql_fixtures[cms,test/CMS55v5,fake@fake,CMS55v5]
+
+    Ex: Export with specific patient
+    bonnie:fixtures:generate_frontend_cql_fixtures[cms,test/CMS55v5,fake@fake,CMS55v5,fakeFirst,fakeLast]
