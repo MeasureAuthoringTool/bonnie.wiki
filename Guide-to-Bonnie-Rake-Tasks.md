@@ -264,3 +264,5 @@ Frontend fixtures add two fields to allow the user to define a single patient to
 
     Ex: Export with specific patient
     bonnie:fixtures:generate_frontend_cql_fixtures[cms,test/CMS55v5,fake@fake,CMS55v5,fakeFirst,fakeLast]
+
+For the CQL-based measures, we have adopted a convention of exporting measures to the "CQL/CMSxxx" folder, where xxx is the measure ID without version, i.e. `CQL/CMS741`
