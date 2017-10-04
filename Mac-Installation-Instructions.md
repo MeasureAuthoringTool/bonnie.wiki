@@ -21,13 +21,21 @@
 4. Install mongodb using homebrew
   * `brew install mongo`
 
-5. Follow instructions for starting mongo db on launch and immediately. Should look something like:
+5. Configure mongodb to allow more depth in BSON documents.
+  * Add the following to `/usr/local/etc/mongod.conf`
+```
+setParameter:
+  maxBSONDepth: 500
+```
+
+6. Follow instructions for starting mongo db on launch and immediately. Should look something like:
   * For starting on reboot: `ln -sfv /usr/local/opt/mongodb/*.plist ~/Library/LaunchAgents/`
   * For starting immediately: `launchctl load ~/Library/LaunchAgents/homebrew.mxcl.mongodb.plist`
+  * Note that you may also have the option to use `brew services mongodb start`
 
-6. Install gpg: https://gpgtools.org
+7. Install gpg: https://gpgtools.org
 
-7. Install RVM: https://rvm.io/
+8. Install RVM: https://rvm.io/
   * Make sure you install so ruby is included: `\curl -sSL https://get.rvm.io | bash -s stable --ruby`
   * Then install our latest ruby 2.3.4:
 ```
@@ -36,9 +44,9 @@ rvm use 2.3.4
 rvm --default 2.3.4
 ```
 
-8. Restart terminal
+9. Restart terminal
 
-9. (Optional) install git bash-completion tools
+10. (Optional) install git bash-completion tools
   * `brew install git bash-completion`
   * Add the following to ~/.bash_profile
   ```
@@ -47,7 +55,7 @@ rvm --default 2.3.4
     fi
   ```
 
-10. Install bonnie  
+11. Install bonnie  
   * `mkdir git`
   * `cd git`
   * `git clone https://github.com/projecttacoma/bonnie.git`
@@ -57,17 +65,17 @@ rvm --default 2.3.4
   * (If this doesn’t work, do `gem install bundler`)
   * (Also sometimes `gem install eventmachine –v '1.0.7' -- --with-cppflags=-I/usr/local/opt/openssl/include`)
 
-11. Set up the database
+12. Set up the database
   * `bundle exec rake db:setup`
   * (If this doesn't work, run mongo and try again)
 
-12. Make a temp directory in ~/git/bonnie
+13. Make a temp directory in ~/git/bonnie
   * `mkdir tmp`
 
-13. Turn on the BONNIE demo database
+14. Turn on the BONNIE demo database
   * `bundle exec rake bonnie:db:reset DEMO=true`
 
-14. Open the mongo shell and switch to the bonnie_development database: 
+15. Open the mongo shell and switch to the bonnie_development database: 
   * `mongo`
   * `show dbs` 
   * Should get back: 
@@ -78,17 +86,17 @@ rvm --default 2.3.4
   * If you don’t see this result, try in various orders starting the mongo db and calling the `bundle exec rake` commands
   * `use bonnie_development`
 
-15. Open the rails shell:
+16. Open the rails shell:
   * `bundle exec rails console`
   * `User.last` 
   * Should not be `nil`.
   * If you get nil, try in various orders starting the mongo db and calling the bundle exec rake commands
 
-16. Start the web server:
+17. Start the web server:
   * `bundle exec rails server`
   * BONNIE should be available at `http://localhost:3000`
 
-17. Log in
+18. Log in
   * The package comes with one user account:
     * User: bonnie@example.com
     * Pass: b0nn13
