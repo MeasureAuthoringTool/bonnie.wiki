@@ -21,7 +21,7 @@
 4. Install mongodb using homebrew
   * `brew install mongo`
 
-5. Configure mongodb to allow more depth in BSON documents.
+5. If mongodb 3.4.4 or newer is installed. Configure mongodb to allow more depth in BSON documents.
   * Add the following to `/usr/local/etc/mongod.conf`
 ```
 setParameter:
