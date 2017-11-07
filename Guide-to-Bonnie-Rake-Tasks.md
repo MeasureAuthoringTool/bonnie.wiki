@@ -285,7 +285,7 @@ You have to pass in your VSAC credentials in the command line like this:
 $ bundle exec rake test TEST=/Users/lwosborne/git/bonnie/test/functional/measures_controller_test.rb ENV['VSAC_USERNAME']=<your username here> ENV['VSAC_PASSWORD']=<your password here>
 ```
 
-Your username and password are filtered so they aren't stored in the .yml file:
+Update the .yml file to remove your username and password, replacing the line with:
 ```
 string: username=<VSAC_USERNAME>&password=<VSAC_PASSWORD>
 ```
