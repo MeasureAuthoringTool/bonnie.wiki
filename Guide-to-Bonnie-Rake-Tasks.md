@@ -286,7 +286,7 @@ When you run the test, it will generate the .yml file that is the cassette.  You
 You have to pass in your VSAC credentials in the command line like this:
 
 ```
-$ bundle exec rake test TEST=/Users/lwosborne/git/bonnie/test/functional/measures_controller_test.rb ENV['VSAC_USERNAME']=<your username here> ENV['VSAC_PASSWORD']=<your password here>
+$ bundle exec rake test TEST=/Users/lwosborne/git/bonnie/test/functional/measures_controller_test.rb VSAC_USERNAME=<your username here> VSAC_PASSWORD=<your password here>
 ```
 
 Update the .yml file to remove your username and password, replacing the line with:
