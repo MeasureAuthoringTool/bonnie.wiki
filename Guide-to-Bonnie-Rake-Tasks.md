@@ -286,6 +286,6 @@ Your username and password are filtered so they aren't stored in the .yml file:
 ```
 string: username=<VSAC_USERNAME>&password=<VSAC_PASSWORD>
 ```
- You should verify that they do not appear there before committing the cassette to github.
+ You should verify that they do not appear there before committing the cassette to github.  Also, clear your BASH history (`history -c` on mac) or at least remove the line containing your password.
 
 For an example see `test "measure show with period or special chars in key"` in `bonnie/test/functional/measures_controller_test.rb`
