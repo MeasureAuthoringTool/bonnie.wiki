@@ -268,7 +268,11 @@ Frontend fixtures add two fields to allow the user to define a single patient to
 For the CQL-based measures, we have adopted a convention of exporting measures to the "CQL/CMSxxx" folder, where xxx is the measure ID without version, i.e. `CQL/CMS741`
 
 ## Generating VCR Cassettes
-VCR cassettes allow you to replay the network traffic for unit tests, useful for when you need to upload a measure in a unit test.  They are stored in `bonnie/test/fixtures/vcr_cassettes`.  To generate them, wrap the code you want to use the cassette in this:
+VCR cassettes allow you to replay the network traffic for unit tests, useful for when you need to upload a measure in a unit test.  They are stored in `bonnie/test/fixtures/vcr_cassettes`.  
+
+First, go on outernet, turn on alwaysonsuspend, and reset your `http_proxy` and `https_proxy` environmental variables.
+
+To generate them, wrap the code you want to use the cassette in this:
 ```
 VCR.use_cassette("valid_vsac_response_<unique_name_here>") do
   post :create, {vsac_date: '11/07/2017 <CHANGE ME>', include_draft: true, measure_file: measure_file, measure_type: 'ep', calculation_type: 'patient', vsac_username: ENV['VSAC_USERNAME'], vsac_password: ENV['VSAC_PASSWORD']}
