@@ -280,7 +280,7 @@ Note you need to change the `vsac_date` to be the date of the creation of the ca
 When you run the test, it will generate the .yml file that is the cassette.  You may need to comment out all other tests in order to get around proxy issues, but that may not be necessary if it doesn't need to use the JAR.  
 
 You have to pass in your VSAC credentials in the command line like this:
-```bundle exec rake test TEST=/Users/lwosborne/git/bonnie/test/functional/measures_controller_test.rb ENV['VSAC_USERNAME']=lwosborne ENV['VSAC_PASSWORD']=<your password here>```
+```bundle exec rake test TEST=/Users/lwosborne/git/bonnie/test/functional/measures_controller_test.rb ENV['VSAC_USERNAME']=<your username here> ENV['VSAC_PASSWORD']=<your password here>```
 
 Your username and password are filtered so they aren't stored in the .yml file:
 ```
