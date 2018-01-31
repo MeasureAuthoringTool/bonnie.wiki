@@ -33,7 +33,7 @@ This will copy (not move) patients from one measure on one user account to the s
     bundle exec rake bonnie:users:copy_measure_patients SOURCE_EMAIL="<source-user-email>" DEST_EMAIL="<destination-user-email>" SOURCE_CMS_ID="<source-measure-cms-id>" DEST_CMS_ID="<destination-measure-cms-id>"
 
 
-## Copying test cases (e.g. patients) from production to alpha
+## Copying test cases (e.g. patients) from production to alpha (a.k.a. Patient Transfers)
 
 1) First export the patients from production, something like:
 
@@ -44,6 +44,13 @@ This will copy (not move) patients from one measure on one user account to the s
 2) Test locally, and after there are no issues, import patients into alpha, something like:
 
     `bundle exec rake bonnie:patients:import_patients EMAIL=hmdmtjc@gmail.com HQMF_SET_ID=93F3479F-75D8-4731-9A3F-B7749D8BCD37 FILENAME=CMS72_patients.json MEASURE_TYPE=CQL`
+
+3) To determine if the patient had any facility or diagnosis objects that need updating, run locally first:
+
+    `bundle exec bonnie:update_facilities_and_diagnoses`
+
+   If there are any results, this task also needs to be run after importing into alpha on the server.
+
 
 ## Exporting a User's Test Patient Record Spreadsheets
 
