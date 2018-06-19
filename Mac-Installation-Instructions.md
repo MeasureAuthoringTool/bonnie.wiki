@@ -39,9 +39,9 @@ setParameter:
   * Make sure you install so ruby is included: `\curl -sSL https://get.rvm.io | bash -s stable --ruby`
   * Then install our latest ruby 2.3.4:
 ```
-rvm install 2.3.4
-rvm use 2.3.4
-rvm --default 2.3.4
+rvm install 2.3.5
+rvm use 2.3.5
+rvm --default 2.3.5
 ```
 
 9. Restart terminal
