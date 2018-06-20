@@ -18,7 +18,7 @@
 3. Install homebrew: http://brew.sh/
   * `brew link openssl --force`
 
-4. Install mongodb using homebrew
+4. Install mongodb using homebrew (note there might be problems with mongo 3.5 and higher)
   * `brew install mongo`
 
 5. If mongodb 3.4.4 or newer is installed. Configure mongodb to allow more depth in BSON documents.
