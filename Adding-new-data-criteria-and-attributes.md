@@ -164,6 +164,8 @@ Apparently, several of these model files were developed _before_ QDM was develop
 
 Most models inherit from the `Entry` class (in `lib/health-data-standards/models/entry.rb`). The `Entry` class provides things like `startDate`, `endDate`, `reason`, and `negationReason` (like `negationRationale`).
 
+Also note that `authorDatetime` is the same as `startDate` and so does not need to be added to models.
+
 ## [health-data-standards](https://github.com/projectcypress/health-data-standards):lib/health-data-standards.rb
 
 If a new model was created in `lib/health-data-standards/models/`, then it needs to be referenced in this file:
