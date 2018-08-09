@@ -4,6 +4,10 @@
 
 # Adding new data criteria
 
+**For CQL, this documentation is in the CQL HQMF IG**
+
+2018 CQL HQMF IG published August 2018 for CQL 1.3
+
 For an example, we will add "Immunization, Administered" and "Immunization, Allergy" to Bonnie.
 
 Documentation for "Immunization, Administered" can be found in:
