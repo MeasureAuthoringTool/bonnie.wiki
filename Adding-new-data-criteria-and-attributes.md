@@ -63,6 +63,8 @@ For each field:
 
 ## [health-data-standards](https://github.com/projectcypress/health-data-standards):lib/health-data-standards/util/hqmfr2_template_oid_map.json
 
+**For CQL** this needs to be added to `hqmfr2cql_template_oid_map.json`.
+
 `hqmfr2_template_oid_map.json` is used in `lib/health-data-standards/util/hqmf_template_helper.rb` to get the template OID based on the `definition` and `status` of a data criteria, or vice-versa. This is used to help parse HQMF and also to help generate QRDA.
 
 To add "Immunization, Administered", add the following (note that `status` is used):
