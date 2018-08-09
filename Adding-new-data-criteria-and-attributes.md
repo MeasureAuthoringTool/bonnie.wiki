@@ -5,8 +5,7 @@
 # Adding new data criteria
 
 **For CQL, this documentation is in the CQL HQMF IG**
-
-2018 CQL HQMF IG published August 2018 for CQL 1.3
+* [CQL HQMF IG for CQL 1.3 published August 2018](https://github.com/projecttacoma/bonnie/wiki/files/V3_IG_CQL_HQMF_R1_STU3_2018AUG.zip)
 
 For an example, we will add "Immunization, Administered" and "Immunization, Allergy" to Bonnie.
 
@@ -288,6 +287,9 @@ If the data criteria can be negated, the data criteria is added to the `negation
 ```
 
 # Adding new attributes
+
+**For CQL, this documentation is in the CQL HQMF IG**
+* [CQL HQMF IG for CQL 1.3 published August 2018](https://github.com/projecttacoma/bonnie/wiki/files/V3_IG_CQL_HQMF_R1_STU3_2018AUG.zip)
 
 For an example, we will add a "Diagnosis" attribute to an "Encounter, Performed" data criteria.
 
