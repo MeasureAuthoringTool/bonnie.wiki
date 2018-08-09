@@ -93,6 +93,8 @@ For each field:
 
 ## [health-data-standards](https://github.com/projectcypress/health-data-standards):lib/hqmf-parser/2.0/value_set_helper.rb
 
+**For CQL** this goes in lib/hqmf-parser/cql/value_set_helper.rb
+
 `value_set_helper.rb` is used in `lib/hqmf-parser/2.0/data_criteria_helpers/dc_post_processing.rb` to get the appropriate value set for the data criteria. `value_set_helper.rb` contains a mapping between HQMF template OIDs and the xpath to the value set referenced within the template. If a result is included in the template, it also includes an xpath to the result. 
 
 To add "Immunization, Administered", you'd add:
