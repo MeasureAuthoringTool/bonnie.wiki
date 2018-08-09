@@ -202,6 +202,8 @@ This set of models was potentially going to be used by the pop health team. Howe
 
 ## [Patient API](https://github.com/projecttacoma/patientapi):app/assets/javascripts/
 
+**For CQL** Updates to this file are not needed.
+
 This directory needs to be checked to see if a new model needs to be created for the Patient API. It's likely that the new data type will be a variation on an existing data type, and you won't need to add a new model. However, you may need to change the existing model to make sure that it contains any new attributes.
 
 Apparently, several of these model files were developed _before_ QDM was developed. This means there are some misalignments with QDM.
@@ -211,6 +213,8 @@ Most models inherit from the `CodedEntry` class (in `app/assets/javascripts/core
 Models in this file get used within the `app/assets/javascripts/patient.js.coffee` file.
 
 ## [Patient API](https://github.com/projecttacoma/patientapi):app/assets/javascripts/patient.js.coffee
+
+**For CQL** Updates to this file are not needed.
 
 This file needs to be modified to reference any new models that needed to be created.
 
