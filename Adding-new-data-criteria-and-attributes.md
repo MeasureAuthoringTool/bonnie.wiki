@@ -200,7 +200,7 @@ And then add `immunizations` to the `Sections` array:
 
 This set of models was potentially going to be used by the pop health team. However, it is no longer being used. These do not need to be updated, but it may be a best practice to do so anyways. This is under consideration.
 
-## [Patient API](https://github.com/projecttacoma/patientapi):app/assets/javascripts/
+## ~[Patient API](https://github.com/projecttacoma/patientapi):app/assets/javascripts/~
 
 **For CQL** Updates to this file are not needed.
 
@@ -212,7 +212,7 @@ Most models inherit from the `CodedEntry` class (in `app/assets/javascripts/core
 
 Models in this file get used within the `app/assets/javascripts/patient.js.coffee` file.
 
-## [Patient API](https://github.com/projecttacoma/patientapi):app/assets/javascripts/patient.js.coffee
+## ~[Patient API](https://github.com/projecttacoma/patientapi):app/assets/javascripts/patient.js.coffee~
 
 **For CQL** Updates to this file are not needed.
 
@@ -239,6 +239,10 @@ And then add a reference to a set of objects for the new model:
 ```
 
 This is what gets used in the `patient_api_function` field in [health-data-standards](https://github.com/projectcypress/health-data-standards):`lib/hqmf-model/data_criteria.json`.
+
+## [CQL QDM Patient API](https://github.com/projecttacoma/cql_qdm_patientapi):app/assets/javascripts/datatypes/
+
+The appropriate data type needs to be added to this file and linked to the HDS model.
 
 ## [Bonnie](https://github.com/projecttacoma/bonnie):lib/generation/generator.rb
 
@@ -347,7 +351,7 @@ Find the model for whatever data criteria the attribute belongs to and add the a
 field :diagnosis, type: Hash
 ```
 
-## [Patient API](https://github.com/projecttacoma/patientapi):app/assets/javascripts/ or [HQMF2JS](https://github.com/projecttacoma/hqmf2js):app/assets/javascripts/patient_api_extension.js.coffee
+## ~[Patient API](https://github.com/projecttacoma/patientapi):app/assets/javascripts/ or [HQMF2JS](https://github.com/projecttacoma/hqmf2js):app/assets/javascripts/patient_api_extension.js.coffee~
 
 Find the model for whatever data criteria the attribute belongs to and add the attribute to that data model. For instance, "Diagnosis" belongs to "Encounter, Performed". This is represented by `app/assets/javascripts/encounter.js.coffee`. For "Diagnosis", add the following:
 
@@ -373,6 +377,10 @@ Other attributes are much simpler, like:
 ```
 
 Whatever code is included in the `@json[...]` should align with how the patient gets serialized into JSON. In the case of Bonnie, this is determined by the variable naming in the model files located in [health-data-standards](https://github.com/projectcypress/health-data-standards):`lib/health-data-standards/models/`.
+
+## [CQL QDM Patient API](https://github.com/projecttacoma/cql_qdm_patientapi):app/assets/javascripts/datatypes/
+
+The attribute needs to be added to the corresponding model.
 
 ## [Bonnie](https://github.com/projecttacoma/bonnie):app/assets/javascripts/models/measure.js.coffee
 
