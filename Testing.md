@@ -60,3 +60,8 @@ Next, in spec/teaspoon_env.rb, uncomment the following lines:
     config.driver_options = {client_driver :chrome}
 
 Replace ":chrome" with the driver you want to run. Once the lines are uncommented, bundling and running "rake teaspoon" will run all tests using the chosen browser.
+
+### Cql_qdm_patientapi test debugging
+cql_qdm_patientapi tests can similarly be run or debugged from the browser.
+
+See https://github.com/projecttacoma/cql_qdm_patientapi/blob/master/test/README.md for instructions.
