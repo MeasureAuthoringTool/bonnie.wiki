@@ -5,7 +5,7 @@
 | Adverse Event |||
 || `Address` | `(core.js.coffee) Address` |
 || `Allergy` | `Allergy` |
-|| `Assessment` | `Assessment` |
+| `Assessment` | `Assessment` | `Assessment` |
 || `CareExperience` | `CareExperience` |
 || `CareGoal` | `CareGoal` |
 || `CDAIdentifier` | `(provider.js.coffee) providerID` |
@@ -22,16 +22,19 @@
 || `Guarantor` | `Provider` |
 || `Immunization` | `Immunization` |
 || `InsuranceProvider` | `(core.js.coffee) CodedValue` |
-|| `LabResult` | `Result` |
+| `Laboratory Test` | `LabResult` | `Result` |
 || `MedicalEquipment` | `MedicalEquipment` |
-|| `Medication` | `Medication` |
+| `Medication` | `Medication` | `Medication` |
+| `Substance` | `Medication` | |
 || `OrderInformation` | `(medication.js.coffee) OrderInformation` |
 || `Organization` | `(core.js.coffee) Organization` |
 || `PatientPreference` | `(core.js.coffee) CodedEntryList` |
 || `Person` | `(core.js.coffee) Person` |
 || `Personable` | something |
 || `PhysicalQuantityResultValue` | `(core.js.coffee) PhysicalQuantity` |
-|| `Procedure` | `Procedure` |
+| `Procedure` | `Procedure` | `Procedure` |
+| `Physical Exam` | `Procedure` | |
+| `Diagnostic Study` | `Procedure` | |
 || `ProviderPerformance` | something |
 || `ProviderPreference` | `(core.js.coffee) CodedEntryList` |
 || `Provider` | `Provider` |
