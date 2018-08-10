@@ -10,7 +10,7 @@
 || `CareGoal` | `CareGoal` |
 || `CDAIdentifier` | `(provider.js.coffee) providerID` |
 || `CodedResultValue` | `Result` |
-|| `Communication` | `Communication` |
+| `Communication` | `Communication` | `Communication` |
 || `Condition` | `Condition` |
 || `EncounterPrincipalDiagnosis` | `Encounter` |
 || `Encounter` | `Encounter` |
@@ -24,17 +24,14 @@
 || `InsuranceProvider` | `(core.js.coffee) CodedValue` |
 | `Laboratory Test` | `LabResult` | `Result` |
 || `MedicalEquipment` | `MedicalEquipment` |
-| `Medication` | `Medication` | `Medication` |
-| `Substance` | `Medication` | |
+| `Medication`, `Substance`, `Immunization` | `Medication` | `Medication` |
 || `OrderInformation` | `(medication.js.coffee) OrderInformation` |
 || `Organization` | `(core.js.coffee) Organization` |
 || `PatientPreference` | `(core.js.coffee) CodedEntryList` |
 || `Person` | `(core.js.coffee) Person` |
 || `Personable` | something |
 || `PhysicalQuantityResultValue` | `(core.js.coffee) PhysicalQuantity` |
-| `Procedure` | `Procedure` | `Procedure` |
-| `Physical Exam` | `Procedure` | |
-| `Diagnostic Study` | `Procedure` | |
+| `Procedure`, `Physical Exam`, `Diagnostic Study`  | `Procedure` | `Procedure` |
 || `ProviderPerformance` | something |
 || `ProviderPreference` | `(core.js.coffee) CodedEntryList` |
 || `Provider` | `Provider` |
