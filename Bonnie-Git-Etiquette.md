@@ -13,7 +13,7 @@
 1. Always check your diffs before committing.
 
     ```
-git diff
+    git diff
     ```
 
     You should be checking to make sure:
@@ -33,8 +33,8 @@ To create a new branch, perform the following steps:
 1. Update your local master branch to the most recent
 
     ```
-git checkout master
-git pull
+    git checkout master
+    git pull
     ```
 
     Note: we're doing a `git pull` here because there should be no local changes so nothing would be merged. If you want to keep things consistent so you're always doing the same thing, you can also do `git pull --rebase`.
@@ -42,7 +42,7 @@ git pull
 2. Create a feature branch to contain your work
 
     ```
-git checkout -b <branch_name>
+    git checkout -b <branch_name>
     ```
 
     Branch names should be lower case with underscores (e.g. `a_new_branch`).
@@ -52,10 +52,10 @@ git checkout -b <branch_name>
 4. Check in your work (see [Committing Code](#committing-code))
 
     ```
-git diff
-git add <changed and new files>
-git status
-git commit -m <commit message>
+    git diff
+    git add <changed and new files>
+    git status
+    git commit -m <commit message>
     ```
 
 5. Repeat steps 3 and 4 as needed.
@@ -85,44 +85,44 @@ To create a pull request from your local feature branch, do the following:
 1. Get the latest code for `master` from the repository
 
     ```
-git fetch
+    git fetch
     ```
 
 2. Rebase your code onto `master`
 
     ```
-git rebase origin/master
+    git rebase origin/master
     ```
     
     Consider squashing/fixuping some commits during the rebase to reduce noise. The commits should still tell the story of the development process. To do squashes/fixups, do:
 
     ```
-git rebase -i origin/master
+    git rebase -i origin/master
     ```
 
 3. Check to make sure only the changes you want are in your branch
 
     ```
-git diff origin/master
+    git diff origin/master
     ```
 
 4. Run all tests locally
 
     ```
-bundle exec rake
-bundle exec rake jasmine:ci
+    bundle exec rake
+    bundle exec rake jasmine:ci
     ```
 
 5. Push branch to github
 
     ```
-git push --set-upstream origin <branch_name>
+    git push --set-upstream origin <branch_name>
     ```
 
     If your branch has already been pushed to github, you may have to do a force push if there were any changes from the rebase. ONLY do this if all work on the branch has been complete and you are doing this with the full knowledge and agreement of everyone working on the branch.
 
     ```
-git push -f
+    git push -f
     ```
 
 6. Create pull request on github.
