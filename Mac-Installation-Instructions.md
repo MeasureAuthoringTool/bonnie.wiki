@@ -43,6 +43,7 @@ rvm install 2.3.5
 rvm use 2.3.5
 rvm --default 2.3.5
 ```
+  * If installation is failing due to an error message similar to "bash: /root/.rvm/scripts/rvm: No such file or directory" try following the top solution in this [Stack Overflow page](https://stackoverflow.com/questions/22747258/install-rvm-bash-root-rvm-scripts-rvm-no-such-file-or-directory).  
 
 9. Restart terminal
 
