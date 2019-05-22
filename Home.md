@@ -9,14 +9,14 @@
   * [Repository Descriptions and Relationships](Repository-Descriptions-and-Relationships)
   * [The Big List of Bonnie Terminology](The-Big-List-of-Bonnie-Terminology)
 
-* Working with Data Criteria
-  * [Adding new data criteria and attributes](Adding-new-data-criteria-and-attributes)
-  * [Data type mappings](Data-Type-Mappings)
-  * [Parsing HQMF](Parsing-HQMF)
-
-* CQL
-  * [CQL Calculation Workflow](CQL-Calculation-Workflow)
-  * [Developing on the CQL branches for Bonnie](Developing-on-the-CQL-branches-for-Bonnie)
+* Updating Bonnie for Standards Changes
+  * QDM
+    * [Adding new data criteria and attributes](Adding-new-data-criteria-and-attributes)
+  * CQL
+    * [CQL Calculation Workflow](CQL-Calculation-Workflow)
+    * [Developing on the CQL branches for Bonnie](Developing-on-the-CQL-branches-for-Bonnie)
+  * HQMF
+    * [Parsing HQMF](Parsing-HQMF)
 
 * UI
   * [Accessibility Testing](Accessibility-Testing)
