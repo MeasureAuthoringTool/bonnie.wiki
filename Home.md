@@ -14,7 +14,7 @@
     * [Adding new data criteria and attributes](Adding-new-data-criteria-and-attributes)
   * CQL
     * [CQL Calculation Workflow](CQL-Calculation-Workflow)
-    * [Testing Hand-Jammed CQL Logic Changes](Testing-hand-jammed-CQL-logic-changes)
+    * [Editing CQL of an Existing Package](Testing-hand-jammed-CQL-logic-changes)
   * HQMF
     * TBD
 
