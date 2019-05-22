@@ -51,27 +51,11 @@ A library for importing and exporting reporting standards for eCQMs, in particul
 
 # Diagrams
 
-## Parsing measure uploads
-
-### MAT package
-<img src="https://raw.githubusercontent.com/wiki/projecttacoma/bonnie/images/MAT_package_upload.png" alt="MAT package upload repository flow" width="600">
-
-### HQMF XML
-<img src="https://raw.githubusercontent.com/wiki/projecttacoma/bonnie/images/HQMF_upload.png" alt="HQMF upload repository flow" width="300">
-
-### SimpleXML
-<img src="https://raw.githubusercontent.com/wiki/projecttacoma/bonnie/images/SimpleXML_upload.png" alt="SimpleXML upload repository flow" width="600">
-
-## Measure Logic Generation (on Measure Upload)
-
-<img src="https://raw.githubusercontent.com/wiki/projecttacoma/bonnie/images/upload_measure.png" alt="Upload measure repository flow" width="300">
-
-## QRDA Export
-<img src="https://raw.githubusercontent.com/wiki/projecttacoma/bonnie/images/export_qrda.png" alt="Export QRDA repository flow" width="300">
+## Parsing MAT packages
 
 ## Patient Calculation
 
-<img src="https://raw.githubusercontent.com/wiki/projecttacoma/bonnie/images/calculate_patient.png" alt="Calculate patient repository flow" width="300">
+## QRDA Export
 
 ## Patient Representation
 
