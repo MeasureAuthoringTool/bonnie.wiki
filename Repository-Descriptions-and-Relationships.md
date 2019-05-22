@@ -5,62 +5,43 @@
 Bonnie is an application that enables measure developers to test their electronic clinical quality measures (eCQMs) by creating a test deck of synthetic patient records. These synthetic patient records are calculated against the measure logic and help ensure that the clinical intent of the measure is being met.
 
 Bonnie depends on:
-* Bonnie Bundler
-* Health Data Standards
-* Quality Measure Engine
-* HQMF2js
-* HQuery Patient API
-* SimpleXML Parser
+* [cqm-parsers](https://github.com/projecttacoma/cqm-parsers)
+* [cqm-models](https://github.com/projecttacoma/cqm-models)
+* [cqframework/cql-execution](https://github.com/cqframework/cql-execution)
+* [cqm-execution](https://github.com/projecttacoma/cqm-execution)
+* [cqm-execution-service](https://github.com/projecttacoma/cqm-execution-service)
 
-## Bonnie Bundler
-[git repository](https://github.com/projecttacoma/bonnie_bundler)
+## cqm-parsers
+[git repository](https://github.com/projecttacoma/cqm-parsers)
 
-Bonnie Bundler manages loading XML or MAT packages and outputting reports. It uses the Health Data Standards library to manage the HQMF XML loading and the SimpleXML Parser to manage the SimpleXML loading. It uses the Quality Measure Engine for creating bundle export. The bundle exports are used by the Cypress team. Bonnie Bundler is given a configuration file from Bonnie (`bonnie/config/bonnie.yml`).
+This project contains libraries for parsing HQMF documents and parsing MAT packages.
 
-Bonnie Bundler depends on:
-* Health Data Standards
-* Quality Measure Engine
-* HQMF2js
-* HQuery Patient API
-* SimpleXML Parser
+## cqm-models
+[git repository](https://github.com/projecttacoma/cqm-models)
 
-## Health Data Standards
-[git repository](https://github.com/projectcypress/health-data-standards)
+This library contains auto generated Mongoid (Ruby) and Mongoose (JavaScript) models that correspond to the QDM (Quality Data Model) specification.
 
-Health Data Standards is a library that parses and generates various health data standards. Relevant to Bonnie, Health Data Standards manages parsing HQMF-QDM measures and puts them into an HQMF document model. Additionally, Health Data Standards generates the QRDA documents associated with the synthetic patient test sets included in Bonnie.
+## cqframework/cql-execution
+[git repository](https://github.com/cqframework/cql-execution)
 
-Health Data Standards does not have any internal dependencies.
+The CQL Execution Framework is a set of CoffeeScript libraries that can execute CQL artifacts expressed as JSON ELM.
 
-## HQMF2js
-[git repository](https://github.com/projecttacoma/hqmf2js)
+## cqm-execution
+[git repository](https://github.com/projecttacoma/cqm-execution)
 
-HQMF2js takes a measure represented as an HQMF document model (as defined in Health Data Standards) and converts the measure logic to javascript code to be used in client-side measure calculations.
+This repository contains an npm module for calculating eCQMs (electronic clinical quality measures) written in CQL (clinical quality language), using the Project Tacoma [CQM models](https://github.com/projecttacoma/cqm-models).
 
-HQMF2js depends on
-* HQuery Patient API
-* Health Data Standards.
+cqm-execution depends on:
+* [cqm-models](https://github.com/projecttacoma/cqm-models)
 
-## hQuery Patient API
-[git repository](https://github.com/projecttacoma/patientapi)
+## cqm-execution-service
+[git repository](https://github.com/projecttacoma/cqm-execution-service)
 
-The hQuery Patient API creates an interface to allow patient calculations to be done across patient models. In Bonnie, the Patient API is only used in the auto-generated JavaScript logic. It takes a patient model as an argument. The resulting patient object is used in all of the calculation methods.
+A Dockerized node based service for calculating clinical quality measures.
 
-hQuery Patient API does not have any internal dependencies.
-
-## Quality Measure Engine
-[git repository](https://github.com/pophealth/quality-measure-engine)
-
-The Quality Measure Engine calculates clinical quality measures over a given population. The results are output in JSON and the measure logic is output in JavaScript. The Quality Measure Engine is exclusively used in Bonnie to create bundles for Cypress. It is used by the Bonnie Bundler project.
-
-Quality Measure Engine has no internal dependencies.
-
-## SimpleXML Parser
-[git repository](https://github.com/projecttacoma/simplexml_parser)
-
-SimpleXML Parser parses the MAT SimpleXML format into the HQMF Document model, the representation of a measure in Health Data Standards.
-
-SimpleXML Parser depends on
-* Health Data Standards
+cqm-execution-service depends on:
+* [cqm-execution](https://github.com/projecttacoma/cqm-execution)
+* [cqm-models](https://github.com/projecttacoma/cqm-models)
 
 # Diagrams
 
