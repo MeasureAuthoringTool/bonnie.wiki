@@ -53,13 +53,12 @@ A library for importing and exporting reporting standards for eCQMs, in particul
 
 ## Parsing MAT packages
 
+Coming soon
+
 ## Patient Calculation
+
+Coming soon
 
 ## QRDA Export
 
-## Patient Representation
-
-<img src="https://raw.githubusercontent.com/wiki/projecttacoma/bonnie/images/PatientRepresentation.png" alt="Patient Representation Between Repositories">
-
-<img src="https://raw.githubusercontent.com/wiki/projecttacoma/bonnie/images/PatientRepresentation2.png" alt="Additional Patient Representation Between Repositories">
-
+Coming soon
