@@ -14,7 +14,7 @@
     * [Adding new data criteria and attributes](Adding-new-data-criteria-and-attributes)
   * CQL
     * [CQL Calculation Workflow](CQL-Calculation-Workflow)
-    * [Developing on the CQL branches for Bonnie](Developing-on-the-CQL-branches-for-Bonnie)
+    * [Testing Hand-Jammed CQL Logic Changes](Testing-hand-jammed-CQL-logic-changes)
   * HQMF
     * TBD
 
