@@ -9,14 +9,15 @@
   * [Repository Descriptions and Relationships](Repository-Descriptions-and-Relationships)
   * [The Big List of Bonnie Terminology](The-Big-List-of-Bonnie-Terminology)
 
-* Updating Bonnie for Standards Changes
-  * QDM
-    * [Adding new data criteria and attributes](Adding-new-data-criteria-and-attributes)
-  * CQL
-    * [CQL Calculation Workflow](CQL-Calculation-Workflow)
-    * [Editing CQL of an Existing Package](Editing-CQL-of-an-Existing-Package)
-  * HQMF
-    * TBD
+* QDM
+  * [Adding new data criteria and attributes](Adding-new-data-criteria-and-attributes)
+
+* CQL
+  * [CQL Calculation Workflow](CQL-Calculation-Workflow)
+  * [Editing CQL of an Existing Package](Editing-CQL-of-an-Existing-Package)
+
+* HQMF
+  * TBD
 
 * UI
   * [Accessibility Testing](Accessibility-Testing)
