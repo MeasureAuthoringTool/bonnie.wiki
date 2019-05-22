@@ -10,6 +10,7 @@ Bonnie depends on:
 * [cqframework/cql-execution](https://github.com/cqframework/cql-execution)
 * [cqm-execution](https://github.com/projecttacoma/cqm-execution)
 * [cqm-execution-service](https://github.com/projecttacoma/cqm-execution-service)
+* [cqm-reports](https://github.com/projecttacoma/cqm-reports)
 
 ## cqm-parsers
 [git repository](https://github.com/projecttacoma/cqm-parsers)
@@ -42,6 +43,11 @@ A Dockerized node based service for calculating clinical quality measures.
 cqm-execution-service depends on:
 * [cqm-execution](https://github.com/projecttacoma/cqm-execution)
 * [cqm-models](https://github.com/projecttacoma/cqm-models)
+
+## cqm-reports
+[git repository](https://github.com/projecttacoma/cqm-reports)
+
+A library for importing and exporting reporting standards for eCQMs, in particular, QRDA.
 
 # Diagrams
 
