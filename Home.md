@@ -16,7 +16,7 @@
     * [CQL Calculation Workflow](CQL-Calculation-Workflow)
     * [Developing on the CQL branches for Bonnie](Developing-on-the-CQL-branches-for-Bonnie)
   * HQMF
-    * [Parsing HQMF](Parsing-HQMF)
+    * TBD
 
 * UI
   * [Accessibility Testing](Accessibility-Testing)
