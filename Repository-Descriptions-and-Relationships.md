@@ -64,7 +64,7 @@ This library depends on:
 
 ## Parsing MAT packages
 
-Coming soon
+<img src="https://raw.githubusercontent.com/wiki/projecttacoma/bonnie/images/measure_upload.png" alt="Measure Upload" width="800">
 
 ## Patient Calculation
 
