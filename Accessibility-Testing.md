@@ -1,7 +1,7 @@
 # Bonnie is compliant with Section 508 
 While Section 508 has fewer specs than the Web Content Accessibility Guidelines, WCAG is expected to be incorporated into Section 508 soon, so we can preemptively up our game by striving to achieve compliance with WCAG 2.0 Level AA (Intermediate). These guidelines are detailed [very nicely at this link](http://code.viget.com/interactive-wcag/#responsibility=&level=aa), and [listed at the bottom of this page along with a few Bonnie-specific notes](#wcag-20-aa-guidelines).
 
-When I see developers develop, the most common "mistakes" I'll see are: 
+## Common issues
 
 **Not hiding icons from screen readers**
 ```html
