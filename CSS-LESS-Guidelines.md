@@ -19,11 +19,11 @@ This project utilizes LESS, which is a dynamic stylesheet language that extends 
 * We are using Twitter Bootstrap, so our naming conventions should follow theirs whenever possible.
     * For example, use the form `.[name] .[name]-[status]`, where `[name]` is the name of the element (btn, text, etc.) and `[status]` is a descriptor indicating something what changed by the second class (e.g. `.btn .btn-success`).
 
-##Id Names
+## Id Names
 * Use camel case (e.g. `#thisIsAnId`)
 * Only use ids when absolutely necessary.
 
-##LESS Variables
+## LESS Variables
 * If Twitter Bootstrap defines a variable for something, use or override their variable over creating your own.
     * `@brand-primary` for the standard color
     * `@brand-success` for success color (usually green)
@@ -33,10 +33,10 @@ This project utilizes LESS, which is a dynamic stylesheet language that extends 
 * Use them for any value that will be commonly reused (e.g. color)
 * Use LESS functions, when appropriate. For example, use `darken()` or `lighten()` when transforming a color to a different shade.
 
-##Bootstrap
+## Bootstrap
 The Bootstrap classes `.row`, `.pull-right`, and `.pull-left` should be placed directly in the markup, while other classes such as `.col-sm-2` should be used only in page specific files, hidden behind a semantic class. The goal of this is to make the markup easily readable by everyone
 
-##Other Notes
+## Other Notes
 * Remove deprecated styles as you discover it or as you remove old HTML. 
 * Do not put styles in the HTML using the style attribute. All styles should be in `.less` file.
 
