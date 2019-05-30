@@ -42,26 +42,3 @@ where the _key_ is the path from fixtures to the files. For example, use the com
     window.bonnieRouterCache.load('base_set')
 
 to load the fixture  `bonnie/spec/javascripts/fixtures/measure_data/base_set/measures.json`
-
-### Selenium Frontend Testing
-In order to run Selenium using Teaspoon you will need to download and install a driver for the given browser you want to test with. Please go to the [Selenium Browsers Page] (http://www.seleniumhq.org/about/platforms.jsp#browsers) for more information.
-
-In this example we will be downloading the [Chrome driver](https://sites.google.com/a/chromium.org/chromedriver/). Download the latest driver, unpack the zip and update the PATH environment variable with the install location:
-
-1. Open up the terminal
-2. Run sudo vim /etc/paths
-3. Enter password
-4. Add the path to the driver to the end of the file
-5. To double check, relaunch the terminal and run "echo $PATH". You should see your newly added path.
-
-Next, in spec/teaspoon_env.rb, uncomment the following lines:
-
-    config.driver = :selenium
-    config.driver_options = {client_driver :chrome}
-
-Replace ":chrome" with the driver you want to run. Once the lines are uncommented, bundling and running "rake teaspoon" will run all tests using the chosen browser.
-
-### Cql_qdm_patientapi test debugging
-cql_qdm_patientapi tests can similarly be run or debugged from the browser.
-
-See https://github.com/projecttacoma/cql_qdm_patientapi/blob/master/test/README.md for instructions.
