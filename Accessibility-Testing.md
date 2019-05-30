@@ -47,6 +47,9 @@ While Section 508 has fewer specs than the Web Content Accessibility Guidelines,
 Try accomplishing tasks through the UI with the keyboard only!
 
 ## Testing Tools
+
+**The Bonnie team uses the Google WAVE plug-in**
+
 There are a few bookmarklets and browser extensions which can find common issues and suggest fixes with a simple click. Usually this has to be run separately on every distinct page/state/view.
 * [Google Accessibility Developer Tools](https://chrome.google.com/webstore/detail/accessibility-developer-t/fpkknkljclfencbdbgkenhalefipecmb) adds an accessibility audit to its DevTools.
 * [aXe: the accessibility engine](https://www.deque.com/products/axe/) is a robust javascript library that offers integration with a wide variety of tools.
