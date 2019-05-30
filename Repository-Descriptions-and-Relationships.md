@@ -62,14 +62,22 @@ This library depends on:
 
 # Diagrams
 
+## Repository dependency chart
+
+<img src="https://raw.githubusercontent.com/wiki/projecttacoma/bonnie/images/repo_dependencies.png" alt="Repository dependencies" width="800">
+
 ## Parsing MAT packages
 
-<img src="https://raw.githubusercontent.com/wiki/projecttacoma/bonnie/images/measure_upload.png" alt="Measure Upload" width="800">
+<img src="https://raw.githubusercontent.com/wiki/projecttacoma/bonnie/images/measure_upload.png" alt="Measure Upload" width="500">
 
-## Patient Calculation
+## Front-End Patient Calculation
 
-Coming soon
+<img src="https://raw.githubusercontent.com/wiki/projecttacoma/bonnie/images/front_end_calculation.png" alt="Front end patient calculation" width="800">
+
+## Back-End Patient Calculation
+
+<img src="https://raw.githubusercontent.com/wiki/projecttacoma/bonnie/images/back_end_calculation.png" alt="Back end patient calculation" width="800">
 
 ## QRDA Export
 
-Coming soon
+<img src="https://raw.githubusercontent.com/wiki/projecttacoma/bonnie/images/qrda_export.png" alt="QRDA export" width="500">
