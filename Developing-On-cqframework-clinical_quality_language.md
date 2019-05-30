@@ -1,4 +1,4 @@
-# Environment and Settup
+# Environment and Set Up
 
 This guide covers setting up a java development environment for working on the CQL Framework.
 
