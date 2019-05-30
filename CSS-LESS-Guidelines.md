@@ -40,4 +40,3 @@ The Bootstrap classes `.row`, `.pull-right`, and `.pull-left` should be placed d
 * Remove deprecated styles as you discover it or as you remove old HTML. 
 * Do not put styles in the HTML using the style attribute. All styles should be in `.less` file.
 
-If you are unclear on something, talk to Liam (@carpeliam) about it.
