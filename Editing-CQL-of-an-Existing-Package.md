@@ -13,8 +13,16 @@ Sometimes it is helpful to try a different piece of CQL logic before suggesting 
 4.  Delete the `*.json` in the folder.
 5.  Zip up folder. In Finder, right click folder, click compress.
 6.  In a terminal navigate to the bonnie code folder on branch `master`.
-7.  Run `bundle exec rake bonnie:cql:add_json_to_package[PATH_TO_ZIP_FILE]`. Dragging the zip file from Finder onto the terminal session will paste the absolute path.
-8.  If successful, a new zip package will be created next to the original with `with_json` appended to the name. This can be uploaded to bonnie. It is suggested to check for syntax errors first though.
+7.  Run the rake task. Choose between passing in the .zip or the directory:
+    - `$ bundle exec rake bonnie:cql:rebuild_package[path/to/package.zip]`
+    or
+    - `$ bundle exec rake bonnie:cql:rebuild_package[path/to/package_dir]`
+    - NOTE: This rake task DOES NOT work with composite measures
+    - NOTE: The cql-to-elm cqlTranslationServer JAR must be running on your local machine.
+    - NOTE: If you are using a zsh terminal, you need to use 'noglob':
+        - `$ noglob bundle exec rake bonnie:cql:rebuild_package[path/to/package.zip])`
+    - Dragging the zip file from Finder onto the terminal session will paste the absolute path.
+8.  If successful, a new zip package will be created next to the original with `_rebuilt` appended to the name. This can be uploaded to Bonnie. It is suggested to check for syntax errors first though.
 
 To check for syntax errors:
 
