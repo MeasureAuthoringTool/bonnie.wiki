@@ -3,7 +3,6 @@
 Sometimes it is helpful to try a different piece of CQL logic before suggesting it to a measure developer. The bonnie:cql:add_json_to_package rake task can make this fairly easy. There are a few caveats.
 *  You cannot change the name of the population defining statements. The HQMF references them by name.
 *  The MAT may not allow them to use your suggestion.
-*  Syntax errors aren't easily seen.
 
 ### Process
 
@@ -22,10 +21,5 @@ Sometimes it is helpful to try a different piece of CQL logic before suggesting 
     - NOTE: If you are using a zsh terminal, you need to use 'noglob':
         - `$ noglob bundle exec rake bonnie:cql:rebuild_package[path/to/package.zip])`
     - Dragging the zip file from Finder onto the terminal session will paste the absolute path.
-8.  If successful, a new zip package will be created next to the original with `_rebuilt` appended to the name. This can be uploaded to Bonnie. It is suggested to check for syntax errors first though.
+8.  If successful, a new zip package will be created next to the original with `_rebuilt` appended to the name. This can be uploaded to Bonnie. If there are syntax errors, they will be printed out and no package will be created.
 
-To check for syntax errors:
-
-1.  Extract the new package.
-2.  Open the edited CQL's `.json`.
-3.  If there are syntax errors they will be at the top of the document in `library` -> `annotation`.
