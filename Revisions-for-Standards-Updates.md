@@ -1,4 +1,4 @@
-# Updating Bonnie and Dependencies for Standards Updates
+# Revising Bonnie and Dependencies for Standards Updates
 
 Bonnie (and/or dependencies listed in parentheses) needs to be kept up-to-date with changes in the following standards:
 - Clinical Quality Language (CQL) (cql-execution)
