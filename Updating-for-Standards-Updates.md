@@ -177,7 +177,7 @@ Bonnie relies on the models in cqm-models for both calculation of eCQMs and for 
 Bonnie uses cqm-models to determine which views to display on QDM attribute input dialogs.  It looks at the schema for a QDM attribute and determines which timing elements to display as well as adding other inputs dynamically.  There are views implemented in bonnie for all QDM basetypes in `app/assets/javascripts/views/patient_builder/inputs/`, so if any new QDM basetypes are added or the name of a QDM basetype changes (e.g. `Id` -> `Identifier`, a new view will need to be added following the pattern of the views already there.  Other than that, Bonnie should be able to automatically deal with updates to the QDM Data model without any modifications.  Unit tests may need to be updated to reflect the changes.
 
 ## Health Quality Measure Format (HQMF) (cqm-parsers)
-spec link
+[HQMF Specification](https://ecqi.healthit.gov/hqmf)
 cqm-parsers link
 
 ## Quality Reporting Document Architecture (QRDA) (cqm-reports)
