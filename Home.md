@@ -11,7 +11,7 @@
 
 * QDM
   * [Adding new data criteria and attributes](Adding-new-data-criteria-and-attributes)
-  * [Updating UI for standards updates](Updating-UI-for-Standards-Updates)
+  * [Updating for standards updates](Updating-for-Standards-Updates)
 
 * CQL
   * [CQL Calculation Workflow](CQL-Calculation-Workflow)
