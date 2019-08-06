@@ -127,20 +127,20 @@ lib/generate_models.rb:146:in `block (2 levels) in <main>': Unsupported type fro
 This indicates that there is a change from QDM 5.4 to 5.5 that the generator
 currently does not support, and the generator needs to be updated.  In this
 case, QDM.Id was renamed to QDM.Identifier, so the TYPE_LOOKUP_RB and
-TYPE_LOOKUP_JS maps need to be updated.  These maps contain the name of the
+TYPE_LOOKUP_JS maps need to be updated.  These maps contain the names of the
 types in the modelinfo mapped to the Ruby and JavaScript class names,
 respectively. Re-running the generator results in similar errors that act as
 cues for how to fix any remaining items in these maps. Once these maps are finished,
 The generator completes successfully.
 
-NOTE: The ruby models do not automatically get overwritten unless you select `y` when the command line prompts you.  alternatively, you can pipe the generator into the `yes` process, which will respond `yes` automatically to all of these queries:
+NOTE: The ruby models do not automatically get overwritten unless you select `y` when the command line prompts you.  Alternatively, you can pipe the generator into the `yes` process, which will respond `yes` automatically to all of these queries:
 
 ```
 yes | ruby lib/generate_models.rb modelinfo/qdm-modelinfo-5.5.xml data/oids_qdm_5.5.json
 ```
 
 Once the models are updated, run the unit tests:
-`yarn test` for JavaScript tests
+`yarn test` for JavaScript tests.
 `bundle exec rake` for Ruby tests.
 
 The failing tests will serve as cues for things that need to be updated manually. For the case of QDM 5.4 to 5.5, the Id to Identifier change mentioned earlier resulted in this failing test:
