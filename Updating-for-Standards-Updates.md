@@ -131,9 +131,42 @@ currently does not support, and the generator needs to be updated.  In this
 case, QDM.Id was renamed to QDM.Identifier, so the TYPE_LOOKUP_RB and
 TYPE_LOOKUP_JS maps need to be updated.  These maps contain the name of the
 types in the modelinfo mapped to the Ruby and JavaScript class names,
-respectively.
+respectively. Re-running the generator results in similar errors that act as
+cues for how to fix any remaining items in these maps. Once these maps are finished,
+The generator completes successfully.
+
+NOTE: The ruby models do not automatically get overwritten unless you select `y` when the command line prompts you.  alternatively, you can pipe the generator into the `yes` process, which will respond `yes` automatically to all of these queries:
+
+```
+yes | ruby lib/generate_models.rb modelinfo/qdm-modelinfo-5.5.xml data/oids_qdm_5.5.json
+```
+
+Once the models are updated, run the unit tests:
+`yarn test` for JavaScript tests
+`bundle exec rake` for Ruby tests.
+
+The failing tests will serve as cues for things that need to be updated manually. For the case of QDM 5.4 to 5.5, the Id to Identifier change mentioned earlier resulted in this failing test:
+
+`ReferenceError: IdentifierSchema is not defined`
+
+Which can be resolved by modifying `templates/id_template.js.erb` to use the new `Identifier` name and updating the reference in generate_models.rb:
+
+```
+  - Id: 'templates/id_template.js.erb'
+  + Identifier: 'templates/identifier_template.js.erb'
+```
+
+The new require statements in mongoose_template.js.erb also needs to be added:
+```
+ const { IdentifierSchema } = require('./Identifier');
+ const QDMDate = require('./basetypes/QDMDate');
+```
+
+QDMDate was added as a wrapper for CQL `Date` to resolve the name conflict with JavaScripts `Date` class.  This is a one-off addition that will not likely need to be repeated in future updates.
 
 ### Bonnie UI Updates
+
+
 PatientBuilder UI Views
 Tests
 
