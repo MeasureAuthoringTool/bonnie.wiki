@@ -1,0 +1,150 @@
+# Updating Bonnie and Dependencies for Standards Updates
+
+Bonnie (and/or dependencies listed in parentheses) needs to be kept up-to-date with changes in the following standards:
+- Clinical Quality Language (CQL) (cql-execution)
+- Quality Data Model (QDM) (cqm-models)
+- Health Quality Measure Format (HQMF) (cqm-parsers)
+- Quality Reporting Document Architecture (QRDA) (cqm-reports)
+
+This guide aims to provide general documentation of requirements for finding
+what needs to be updated and making those updates either in Bonnie or in its
+dependencies.
+
+## Clinical Quality Language (CQL) (cql-execution)
+
+[Clinical Quality Language Specification](https://github.com/HL7/cql/blob/master/spec/09-b-cqlreference.adoc)
+
+[cql-execution Repository](https://github.com/cqframework/cql-execution)
+
+### Finding Changes
+In addition to viewing the diff of the whole spec to a previous version, you can
+look at the commits on https://github.com/HL7/cql/commits/master. These commits
+are more likely to be grouped thematically.  For example, the pattern to return
+`null` instead of throw an error may affect several operators but be one
+thematic change.
+
+Once the changes are identified for the new version of CQL, that defines what
+needs to be verified or updated in cql-exeuction.
+
+In some cases, there are existing unit tests in cql-execution that prove the
+current behavior matches the new spec.  Nothing needs to be updated in this
+case.
+
+In some cases, cql-execution will match the new version spec, but there will not be unit
+tests to prove this.  In this case, unit tests should be added (see testing
+section below).
+
+In most cases, it's likely that cql-execution will need to be modified to match
+the changes to the new version of the spec.  In this case, both code and tests
+will need to be added to cql-execution to make the updates.
+
+### Implementing Changes
+Developing in cql-execution
+See https://github.com/cqframework/cql-execution/blob/master/README.md for
+information on configuring cql-execution and developing tests.
+
+The key steps are:
+1. Clone or fork https://github.com/cqframework/cql-execution
+2. `yarn install` - Installs dependencies and generates cql4browsers.js (a
+   browserified version of cql-execution)
+3. `yarn test` - Transpiles CoffeeScript to JavaScript and runs tests.
+4. `yarn watch-all` - Continuously transpile CoffeeScript to JavaScript or build
+   test data from .cql files
+
+### Using in Bonnie
+cql-execution is loaded into Bonnie via an indirect route.
+cql-execution is a direct dependency of cqm-models. cqm-models is a dependency
+of cqm-execution. cqm-execution is browserified by running `yarn run browser`
+inside of cqm-execution.  This browserified version is loaded into bonnie as a
+dependency.  cqm-models is accessible in bonnie using the `cqm.models` namespace
+in the browser.  cql-execution is accessible via `cqm.models.CQL` in the
+browser.
+
+## Quality Data Model (QDM) (cqm-models)
+https://ecqi.healthit.gov/qdm
+https://github.com/projecttacoma/cqm-models
+
+The steps for updating the QDM models that Bonnie uses for standards updates
+involve creating or modifying templates for any QDM attributes that follow a
+substantially new pattern and generating the updated models using the cqm-models
+generator.
+
+### QDM ModelInfo File 
+
+In addition to the PDF QDM specification, a ModelInfo file is created which is a
+Data Model implementation of the QDM spec.  The CQM Models repository uses this
+data model to generate both the Ruby and JavaScript QDM classes that Bonnie
+uses. The process for updating the models is therefore mostly automatic, with
+only minor updates needing to be made manually. Tests for any new elements may
+be added as well.
+
+[modelinfo file link](https://github.com/cqframework/clinical_quality_language/tree/master/Src/java/qdm/src/main/resources/gov/healthit/qdm)
+Note that you may have to checkout a different branch to download a future
+version of the modelinfo file.
+
+These modelinfo files are then placed in the cqm-models/modelinfo/ directory to
+be used by the generator, discussed below.
+
+### QDM oids
+In addition to the QDM Modelinfo file, there is a map of qdm attribute to
+{ hqmf_oid, qrda_oid, qdm_category, and qdm_status }
+
+For hqmf_oid, refer to the HQMF spec: https://ecqi.healthit.gov/hqmf
+qdm_category and qdm_status can be derived from the QDM Spec
+
+https://github.com/projecttacoma/cqm-models/blob/master/data/oids_qdm_5.4.json
+
+### CQM Models Generator
+See Also: https://github.com/projecttacoma/cqm-models/blob/master/README.md
+The cqm-models repository generates the Ruby and JavaScript models from
+templates and information from the modelinfo file.
+
+After updating the modelinfo file and oids map, the generator can be run with
+the command with the paths to the oid map and modelinfo file updated.
+
+```(bash)
+ruby lib/generate_models.rb modelinfo/qdm-modelinfo-5.4.xml data/oids_qdm_5.4.json
+```
+
+For an example of the changes involved in a version update (most changes are
+from the generator), this PR includes the updates from QDM 5.4 to QDM 5.5:
+https://github.com/projecttacoma/cqm-models/pull/124
+
+Here is a step-by-step description of how those changes were made.
+
+1. The QDM 5.5 modelinfo file was added to the modelinfo directory
+2. The oids_qdm_5.5.json map was generated as described above
+3. The generator script was attempted:
+
+```
+ruby lib/generate_models.rb modelinfo/qdm-modelinfo-5.5.xml data/oids_qdm_5.5.json
+```
+
+Which resulted in an error:
+
+```
+lib/generate_models.rb:146:in `block (2 levels) in <main>': Unsupported type from modelinfo file for Ruby types: QDM.Identifierfrom: Entity (RuntimeError)
+```
+
+This indicates that there is a change from QDM 5.4 to 5.5 that the generator
+currently does not support, and the generator needs to be updated.  In this
+case, QDM.Id was renamed to QDM.Identifier, so the TYPE_LOOKUP_RB and
+TYPE_LOOKUP_JS maps need to be updated.  These maps contain the name of the
+types in the modelinfo mapped to the Ruby and JavaScript class names,
+respectively.
+
+### Bonnie UI Updates
+PatientBuilder UI Views
+Tests
+
+## Health Quality Measure Format (HQMF) (cqm-parsers)
+spec link
+cqm-parsers link
+
+## Quality Reporting Document Architecture (QRDA) (cqm-reports)
+spec link
+cqm-reports link
+
+## Testing Standard Updates
+### Regression testing
+### Database Conversion
