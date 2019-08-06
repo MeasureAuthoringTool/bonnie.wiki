@@ -19,7 +19,7 @@
   * [Updating for Standards Updates](https://github.com/projecttacoma/bonnie/wiki/Updating-for-Standards-Updates#quality-data-model-qdm-cqm-models)
 
 * HQMF
-  * TBD
+  * [Updating for Standards Updates](https://github.com/projecttacoma/bonnie/wiki/Updating-for-Standards-Updates#quality-data-model-qdm-cqm-models)
 
 * UI
   * [Accessibility Testing](Accessibility-Testing)
