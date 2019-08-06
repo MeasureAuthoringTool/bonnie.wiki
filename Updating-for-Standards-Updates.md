@@ -61,8 +61,9 @@ in the browser.  cql-execution is accessible via `cqm.models.CQL` in the
 browser.
 
 ## Quality Data Model (QDM) (cqm-models)
-https://ecqi.healthit.gov/qdm
-https://github.com/projecttacoma/cqm-models
+[QDM Specification](https://ecqi.healthit.gov/qdm)
+
+[cqm-models](https://github.com/projecttacoma/cqm-models)
 
 The steps for updating the QDM models that Bonnie uses for standards updates
 involve creating or modifying templates for any QDM attributes that follow a
