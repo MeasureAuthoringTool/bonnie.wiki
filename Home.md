@@ -8,6 +8,7 @@
   * [Key Directory Structure](Key-Directory-Structure)
   * [Repository Descriptions and Relationships](Repository-Descriptions-and-Relationships)
   * [The Big List of Bonnie Terminology](The-Big-List-of-Bonnie-Terminology)
+  * [Updating Bonnie and Dependencies for Standards Updates](Updating-for-Standards-Updates)
 
 * QDM
   * [Adding new data criteria and attributes](Adding-new-data-criteria-and-attributes)
