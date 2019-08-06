@@ -178,12 +178,9 @@ Bonnie uses cqm-models to determine which views to display on QDM attribute inpu
 
 ## Health Quality Measure Format (HQMF) (cqm-parsers)
 [HQMF Specification](https://ecqi.healthit.gov/hqmf)
-cqm-parsers link
+[cqm-parsers](https://github.com/projecttacoma/cqm-parsers)
+
 
 ## Quality Reporting Document Architecture (QRDA) (cqm-reports)
-spec link
-cqm-reports link
-
-## Testing Standard Updates
-### Regression testing
-### Database Conversion
+[QRDA Specification](https://ecqi.healthit.gov/qrda)
+[cqm-reports](https://github.com/projecttacoma/cqm-reports)
