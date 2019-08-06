@@ -159,16 +159,22 @@ Which can be resolved by modifying `templates/id_template.js.erb` to use the new
 The new require statements in mongoose_template.js.erb also needs to be added:
 ```
  const { IdentifierSchema } = require('./Identifier');
- const QDMDate = require('./basetypes/QDMDate');
+ const QDMDate = require('../basetypes/QDMDate');
 ```
 
 QDMDate was added as a wrapper for CQL `Date` to resolve the name conflict with JavaScripts `Date` class.  This is a one-off addition that will not likely need to be repeated in future updates.
 
-### Bonnie UI Updates
+Another one-off change that resulted from the 5.4 to 5.5 update was the implementation of inheritance in the cqm-models generator.  The new `Entity` attribute of QDM 5.5 required this change.  Looking at the changes in the pull request above will give you a sense of how this was implemented, but it is not expected that this change will need to be repeated.  If other attributes are added that use inheritance, the pattern of `Entity` can be used.  As this change involved some modifications to the directory structure of cqm-models and updates to the `models_template.rb.erb` and `mongoose_template.js.erb` files.
 
+### Bonnie Updates
+Bonnie relies on the models in cqm-models for both calculation of eCQMs and for generating parts of the Patient Builder UI.
 
-PatientBuilder UI Views
-Tests
+#### Calculation Updates
+[cqm-execution](https://github.com/projecttacoma/cqm-execution) is the interface between Bonnie, cqm-models, and cql-execution that enables calculation of cqm patients.  It has `cqm-models` as both a direct and indirect (via bonnie for test fixtures) dependency.  Updating cqm-execution for new models involves pointing to the updated branch of `cqm-models` as well as using test fixtures that have been either newly created using the new models, or otherwise converted from older models.  Once these changes have been made, running the unit tests should tell you if there are any updates that need to be made to this repository related to the standards update and help guide the update process.
+
+ 
+#### UI Updates
+Bonnie uses cqm-models to determine which views to display on QDM attribute input dialogs.  It looks at the schema for a QDM attribute and determines which timing elements to display as well as adding other inputs dynamically.  There are views implemented in bonnie for all QDM basetypes in `app/assets/javascripts/views/patient_builder/inputs/`, so if any new QDM basetypes are added or the name of a QDM basetype changes (e.g. `Id` -> `Identifier`, a new view will need to be added following the pattern of the views already there.  Other than that, Bonnie should be able to automatically deal with updates to the QDM Data model without any modifications.  Unit tests may need to be updated to reflect the changes.
 
 ## Health Quality Measure Format (HQMF) (cqm-parsers)
 spec link
