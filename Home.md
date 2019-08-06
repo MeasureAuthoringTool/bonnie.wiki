@@ -11,7 +11,7 @@
 
 * QDM
   * [Adding new data criteria and attributes](Adding-new-data-criteria-and-attributes)
-  * [Updating for standards updates](Updating-for-Standards-Updates)
+  * [Updating for standards updates](https://github.com/projecttacoma/bonnie/wiki/Updating-for-Standards-Updates#quality-data-model-qdm-cqm-models)
 
 * CQL
   * [CQL Calculation Workflow](CQL-Calculation-Workflow)
