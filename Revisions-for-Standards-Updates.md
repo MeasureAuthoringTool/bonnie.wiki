@@ -84,11 +84,11 @@ These modelinfo files are then placed in the cqm-models/modelinfo/ directory to
 be used by the generator, this is discussed further below.
 
 ### QDM oids
-In addition to the QDM Modelinfo file, there is a map of qdm attribute to
+In addition to the QDM ModelInfo file, there is a map of qdm attribute to
 { hqmf_oid, qrda_oid, qdm_category, and qdm_status }
 
 For hqmf_oid, refer to the HQMF spec: https://ecqi.healthit.gov/hqmf
-qdm_category and qdm_status can be derived from the QDM Spec
+qdm_category and qdm_status can be derived from the QDM Spec.
 
 https://github.com/projecttacoma/cqm-models/blob/master/data/oids_qdm_5.4.json
 
