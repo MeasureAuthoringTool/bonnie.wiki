@@ -16,6 +16,7 @@
 * CQL
   * [CQL Calculation Workflow](CQL-Calculation-Workflow)
   * [Editing CQL of an Existing Package](Editing-CQL-of-an-Existing-Package)
+  * [Updating for Standards Updates](https://github.com/projecttacoma/bonnie/wiki/Updating-for-Standards-Updates#quality-data-model-qdm-cqm-models)
 
 * HQMF
   * TBD
