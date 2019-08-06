@@ -140,7 +140,7 @@ yes | ruby lib/generate_models.rb modelinfo/qdm-modelinfo-5.5.xml data/oids_qdm_
 ```
 
 Once the models are updated, run the unit tests:
-`yarn test` for JavaScript tests.
+`yarn test` for JavaScript tests,
 `bundle exec rake` for Ruby tests.
 
 The failing tests will serve as cues for things that need to be updated manually. For the case of QDM 5.4 to 5.5, the Id to Identifier change mentioned earlier resulted in this failing test:
