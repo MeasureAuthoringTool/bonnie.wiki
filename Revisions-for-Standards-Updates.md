@@ -6,9 +6,7 @@ Bonnie (and/or dependencies listed in parentheses) needs to be kept up-to-date w
 - Health Quality Measure Format (HQMF) (cqm-parsers)
 - Quality Reporting Document Architecture (QRDA) (cqm-reports)
 
-This guide aims to provide general documentation of requirements for finding
-what needs to be updated and making those updates either in Bonnie or in its
-dependencies.
+This document will guide developers in determining if Bonnie and/or its dependencies need updates and how to make those required revisions.
 
 ## Clinical Quality Language (CQL) (cql-execution)
 
@@ -17,25 +15,24 @@ dependencies.
 [cql-execution Repository](https://github.com/cqframework/cql-execution)
 
 ### Finding Changes
-In addition to viewing the diff of the whole spec to a previous version, you can
+In addition to viewing the diff between the whole spec and one of its previous versions, you can
 look at the commits on https://github.com/HL7/cql/commits/master. These commits
 are more likely to be grouped thematically.  For example, the pattern to return
-`null` instead of throw an error may affect several operators but be one
+`null` instead of throw an error may affect several operators, but be one
 thematic change.
 
-Once the changes are identified for the new version of CQL, that defines what
+Once the required changes are identified for the new version of CQL, this defines what
 needs to be verified or updated in cql-exeuction.
 
-In some cases, there are existing unit tests in cql-execution that prove the
-current behavior matches the new spec.  Nothing needs to be updated in this
-case.
+In some instances, there are existing unit tests in cql-execution that prove the
+current behavior matches the new spec.  If this is the case, no updates are needed.
 
-In some cases, cql-execution will match the new version spec, but there will not be unit
-tests to prove this.  In this case, unit tests should be added (see testing
+In other instances, cql-execution will match the new version spec, but there will not be 
+unit tests to prove this.  If this is the case, unit tests should be added (see testing
 section below).
 
-In most cases, it's likely that cql-execution will need to be modified to match
-the changes to the new version of the spec.  In this case, both code and tests
+In most instances, it's likely that cql-execution will need to be modified to match
+the changes to the new version of the spec.  If this is the case, both code and tests
 will need to be added to cql-execution to make the updates.
 
 ### Implementing Changes
@@ -75,7 +72,7 @@ generator.
 In addition to the PDF QDM specification, a ModelInfo file is created which is a
 Data Model implementation of the QDM spec.  The CQM Models repository uses this
 data model to generate both the Ruby and JavaScript QDM classes that Bonnie
-uses. The process for updating the models is therefore mostly automatic, with
+uses. The process for updating the models is therefore primarily automatic, with
 only minor updates needing to be made manually. Tests for any new elements may
 be added as well.
 
@@ -84,7 +81,7 @@ Note that you may have to checkout a different branch to download a future
 version of the modelinfo file.
 
 These modelinfo files are then placed in the cqm-models/modelinfo/ directory to
-be used by the generator, discussed below.
+be used by the generator, this is discussed further below.
 
 ### QDM oids
 In addition to the QDM Modelinfo file, there is a map of qdm attribute to
