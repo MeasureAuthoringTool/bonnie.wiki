@@ -29,7 +29,7 @@ current behavior matches the new spec.  If this is the case, no updates are need
 
 In other instances, cql-execution will match the new version spec, but there will not be 
 unit tests to prove this.  If this is the case, unit tests should be added (see testing
-section below).
+section of the [cql-execution README](https://github.com/cqframework/cql-execution/blob/master/README.md)).
 
 In most instances, it's likely that cql-execution will need to be modified to match
 the changes to the new version of the spec.  If this is the case, both code and tests
