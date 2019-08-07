@@ -70,7 +70,7 @@ generator.
 ### QDM ModelInfo File 
 
 In addition to the PDF QDM specification, a ModelInfo file is created which is a
-Data Model implementation of the QDM spec.  The CQM Models repository uses this
+Data Model implementation of the QDM spec.  The cqm-models repository uses this
 data model to generate both the Ruby and JavaScript QDM classes that Bonnie
 uses. The process for updating the models is therefore primarily automatic, with
 only minor updates needing to be made manually. Tests for any new elements may
