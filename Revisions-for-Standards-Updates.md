@@ -70,7 +70,7 @@ generator.
 ### QDM ModelInfo File 
 
 In addition to the PDF QDM specification, a ModelInfo file is created which is a
-Data Model implementation of the QDM spec. *Note:* The PDF specification is the source of truth,
+Data Model implementation of the QDM spec. **Note:** The PDF specification is the source of truth,
 review the changes in the ModelInfo to ensure they are correct. The cqm-models repository uses this
 data model to generate both the Ruby and JavaScript QDM classes that Bonnie
 uses. The process for updating the models is therefore primarily automatic, with
@@ -174,6 +174,10 @@ Bonnie relies on the models in cqm-models for both calculation of eCQMs and for 
  
 #### UI Updates
 Bonnie uses cqm-models to determine which views to display on QDM attribute input dialogs.  It looks at the schema for a QDM attribute and determines which timing elements to display as well as adding other inputs dynamically.  There are views implemented in bonnie for all QDM basetypes in `app/assets/javascripts/views/patient_builder/inputs/`, so if any new QDM basetypes are added or the name of a QDM basetype changes (e.g. `Id` -> `Identifier`), a new view will need to be added following the pattern of the views already there.  Other than that, Bonnie should be able to automatically deal with updates to the QDM Data model without any modifications.  Unit tests may need to be updated to reflect the changes.
+
+New attributes will need a user friendly name to show in the UI. These can be added to the `@ATTRIBUTE_TITLE_MAP`
+in `app/assets/javascripts/models/data_criteria.js.coffee`. Optional attributes of composite types, such as coded fields of entities can be added to the `@OPTIONAL_ATTRS` map in 
+`app/assets/javascripts/views/patient_builder/inputs/composite.js.coffee`.
 
 ## Health Quality Measure Format (HQMF) (cqm-parsers)
 [HQMF Specification](https://ecqi.healthit.gov/hqmf)
