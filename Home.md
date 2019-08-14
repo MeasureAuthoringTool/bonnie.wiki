@@ -7,7 +7,6 @@
   * [Guide to Bonnie Rake Tasks](Guide-to-Bonnie-Rake-Tasks)
   * [Key Directory Structure](Key-Directory-Structure)
   * [Repository Descriptions and Relationships](Repository-Descriptions-and-Relationships)
-  * [The Big List of Bonnie Terminology](The-Big-List-of-Bonnie-Terminology)
   * [Updating Bonnie and Dependencies for Standards Updates](Revisions-for-Standards-Updates)
 
 * QDM
