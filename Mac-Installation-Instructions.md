@@ -18,8 +18,11 @@
 3. Install homebrew: http://brew.sh/
   * `brew link openssl --force`
 
-4. Install mongodb using homebrew (note there might be problems with mongo 3.5 and higher)
-  * `brew install mongo`
+4. Install mongodb using homebrew
+  * `brew install mongodb@3.4`
+  or
+  * `brew install mongo` (note there might be problems with mongo 3.5 and higher)
+
 
 5. If mongodb 3.4.4 or newer is installed. Configure mongodb to allow more depth in BSON documents.
   * Add the following to `/usr/local/etc/mongod.conf`
@@ -37,11 +40,11 @@ setParameter:
 
 8. Install RVM: https://rvm.io/
   * Make sure you install so ruby is included: `\curl -sSL https://get.rvm.io | bash -s stable --ruby`
-  * Then install our latest ruby 2.3.5:
+  * Then install our latest ruby 2.4.5:
 ```
-rvm install 2.3.5
-rvm use 2.3.5
-rvm --default 2.3.5
+rvm install 2.4.5
+rvm use 2.4.5
+rvm --default 2.4.5
 ```
   * If installation is failing due to an error message similar to "bash: /root/.rvm/scripts/rvm: No such file or directory" try following the top solution in this [Stack Overflow page](https://stackoverflow.com/questions/22747258/install-rvm-bash-root-rvm-scripts-rvm-no-such-file-or-directory).  
 
@@ -66,7 +69,7 @@ rvm --default 2.3.5
   * (If this doesn’t work, do `gem install bundler`)
   * (Also sometimes `gem install eventmachine –v '1.0.7' -- --with-cppflags=-I/usr/local/opt/openssl/include`)
 
-12. Set up the database
+12. Set up the bonnie_development database
   * `bundle exec rake db:setup`
   * (If this doesn't work, run mongo and try again)
 
