@@ -53,7 +53,7 @@ rvm --default 2.4.5
 10. (Optional) install git bash-completion tools
   * `brew install git bash-completion`
   * Add the following to ~/.bash_profile
-  ```
+  ```(bash)
     if [ -f `brew --prefix`/etc/bash_completion ]; then
         . `brew --prefix`/etc/bash_completion
     fi
@@ -107,36 +107,45 @@ rvm --default 2.4.5
   * To make any user an admin, open the rails console (bundle exec rails console) and use the following:
     * `User.first.update_attributes approved: true, admin: true`
     * Replace User.first with any user you would like to make admin, e.g. User.where(email:/\w/).first
+    * NOTE that bonnie@example.com will be set up as an admin by default.
 
 ### Set up the rest of your Coding Environment
-1. Pull down a few more items from project Tacoma and project Cypress
-  * `cd ~/git`
-  * `git clone https://github.com/projecttacoma/hqmf2js.git` 
-  * `git clone https://github.com/projectcypress/health-data-standards.git`
+1. Pull down a few more dependencies
 
-2. (optional) download and install Atom
-  *  In Atom, add your BONNIE directory as a project
-    * File > Add Project Folder
-  * Turn off the auto whitespace trimmer (it creates unnecessary diff lines)
-    * File > Preferences > Packages
-    * Search for ‘whitespace’ and disable it
+  ```(bash)
+  cd ~/git
+  git clone https://github.com/cqframework/cql-execution
+  git clone https://github.com/projecttacoma/cqm-models
+  git clone https://github.com/projecttacoma/cqm-execution
+  git clone https://github.com/projecttacoma/cqm-execution-service
+  git clone https://github.com/projecttacoma/cqm-parsers
+  git clone https://github.com/projecttacoma/cqm-reports
+  ```
 
 ### Troubleshooting and Debugging in BONNIE
 
-1. If working with local copies of libraries like hqmf2js or health-data-standards
+1. If working with local copies of libraries
   * In /Gemfile, set up BONNIE to pull hqmf2js and health-data-standards from your local environment rather than git
     * Comment out:
     ```
-    gem 'health-data-standards', :git => 'https://github.com/projectcypress/health-data-standards.git', :branch => 'master'
-    gem 'hqmf2js', :git => 'https://github.com/projecttacoma/hqmf2js.git', :branch => 'master'
+    gem 'cqm-models', :git => 'https://github.com/projecttacoma/cqm-models.git', :branch => 'master'
     ```
 
     * Uncomment:
 
     ```
-    # gem 'health-data-standards', :path => '../health-data-standards'
-    # gem 'hqmf2js', path: '../hqmf2js'
+    # gem 'cqm-models', :path => '../cqm-models'
     ```
+  * In package.json,
+    * replace
+    ```
+        "cqm-execution": "https://github.com/projecttacoma/cqm-execution#2019-standards-update"
+    ```
+    * with 
+    ```
+        "cqm-execution": "../cqm-execution"
+    ```
+  * Then re-run `bundle install` (which also calls `yarn install`)
 
 2. Helpful web browser console commands
   * `bonnie.mainView.getView().model.attributes` – this gets the attributes of the model of the current view, which should be super helpful for discovering data inconsistencies
