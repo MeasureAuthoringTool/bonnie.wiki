@@ -198,24 +198,6 @@ The `<measure-zip-file>` is a MAT file that contains both the HQMF and SimpleXML
 
     bundle exec rake bonnie:parser_comparison:compare_calculation FILE=<measure-zip-file> VSAC_USERNAME=<vsac-username> VSAC_PASSWORD=<vsac-password>
 
-## HQMF and SimpleXML Parsing
-
-QDM logic measures packaged using HQMF are parsed using the Health Data Standards library (https://github.com/projectcypress/health-data-standards/). When debugging measure parsing issues, it can be useful to parse a measure and examine the resulting data model, or have a simple command line way to start parsing in order to interact with the parsing code using a debugger.
-
-Note: this rake task is available in the Health Data Standards library, not in Bonnie.
-
-    bundle exec rake hqmf:parse[<hqmf-file-path>,<hqmf-version>]
-
-The &lt;hqmf-file-path&gt; should refer to the HQMF XML file, and the &lt;hqmf-version&gt; should be either `1` or `2`. The version number changes which parser is invoked; all recent measures use version `2`. The output of parsing is written as a JSON representation of the measure model, in a file in tmp/json/ (the rake task displays the name and location of the output file).
-
-In addition to HQMF, eCQMs from the MAT can also be represented in SimpleXML. While not a formal standard, measures in this format can be useful, mainly as a comparison point with the HQMF version. SimpleXML parsing support is provided to Bonnie via the simplexml_parser library (https://github.com/projecttacoma/simplexml_parser/). SimpleXML parsing can be run via the command line similarly to HQMF parsing.
-
-Note: this rake task is available in the SimpleXML library, not in Bonnie.
-
-    bundle exec rake simplexml:parse[<simple-xml-file-path>]
-
-The &lt;simple-xml-file-path&gt; should refer to the SimpleXML XML file. The output of parsing is written as a JSON representation of the measure model, in a file in tmp/parsed/ (the rake task displays the name and location of the output file).
-
 
 ## Fixture Export Tool
 
