@@ -87,47 +87,6 @@ This can be used for creating snapshots for, say, debugging or as part of a regu
 
     bundle exec rake bonnie:db:prune_dumps
 
-## Regenerating Measure JavaScript
-
-QDM logic based measures are calculated in Bonnie by generating executable JavaScript based on the measure logic, which then gets run against patient data. This JavaScript is automatically created when a Measure is loaded into Bonnie, and is cached on the Measure object, since once generated it does not normally need to change. There are some circumstances where the measure logic JavaScript needs to be regenerated, such as when a bug is fixed in the actual generation code. To regenerate the JavaScript for all measures in the database, run
-
-    bundle exec rake bonnie:measures:reset_js
-
-The reset_js rake task combines two other tasks for clearing the JS and generating the JS, which can be invoked individually if desired:
-
-    bundle exec rake bonnie:measures:clear_js
-    bundle exec rake bonnie:measures:pregenerate_js
-
-Note that if a measure does not have JS, it will be created and cached the next time that measure is used within Bonnie.
-
-## Re-materialize Patients
-
-For calculation, Bonnie makes use of a patient model where the important parts look something like
-
-    {
-        birthdate: ...
-        first: ...
-        last: ...
-        conditions: [...]
-        encounters: [...]
-        procedures: [...]
-    }
-
-For patient creation and editing, the important parts of the patient model look more like
-
-    {
-        birthdate: ...
-        first: ...
-        last: ...
-        source_data_criteria: [...]
-    }
-
-Where the `source_data_criteria` contains information on all the conditions, encounters, procedures, etc that are part of the patient history. Before calculation can happen, the data in `source_data_criteria` needs to be translated into data for populating the conditions, encounters, etc fields, including the selection of appropriate codes (ie ICD-10, SNOMED, etc). That step is called "materialization". All test patient records in Bonnie can be "re-materialized" via a rake task:
-
-**NOTE: This rake task has a significant issue, and should not be run until it's addressed; notably, when codes are selected during materialization, previously selected codes are preserved on the `source_data_criteria` and are re-used; this happens correctly for primary codes for data criteria (ie Encounter, Performed: Office Visit), but not for embedded field values (ie a Diagnosis embedded within an Encounter, Performed). This may cause some codes to change unexpectedly, changing calculation results.**
-
-    bundle exec rake bonnie:patients:materialize_all
-
 ## Shifting Dates in Patient Records
 
 Bonnie provides the same measure period for all users; historically this has been set to the full year of 2012, and typically isn't changed on deployed servers because changing it would change the results of most calculations. When using Bonnie to generate patient data for specific purposes, such as Cypress test decks, it can be useful to change the measure period. When making that change, it can be necessary to shift the date information within patient records. This can be done via a rake task:
