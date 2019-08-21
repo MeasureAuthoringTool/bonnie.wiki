@@ -26,7 +26,7 @@ It's possible to move a measure from one user account to another, moving all tes
 
     bundle exec rake bonnie:users:move_measure SOURCE_EMAIL="<source-user-email>" DEST_EMAIL="<destination-user-email>" CMS_ID="<measure-cms-id>"
 
-## Copying Patients between Measures and (optionally) Accounts (Currently only available on the cql4bonnie branch)
+## Copying Patients between Measures and (optionally) Accounts
 
 This will copy (not move) patients from one measure on one user account to the same (or another) measure on another account (optionally the same account).
 
