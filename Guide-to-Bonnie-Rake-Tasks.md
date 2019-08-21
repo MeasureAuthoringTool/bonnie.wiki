@@ -69,14 +69,6 @@ This task clears all existing data and populates the database with a single user
     Username: bonnie@example.com
     Password: b0nn13
 
-## Re-run Measure Post-save Processing Steps
-
-When measures are saved, some actions are completed triggered by the save just prior to writing the measure to the database, such as calculating measure complexity. This rake task re-saves all measures in the database:
-
-    bundle exec rake bonnie:db:resave_measures
-
-Note that this does not regenerate the measure calculation JavaScript, to do that see the reset_js task.
-
 ## Backup the Bonnie Database
 
 The contents of a Bonnie MongoDB database can be dumped to a backup file using
