@@ -35,15 +35,15 @@ This will copy (not move) patients from one measure on one user account to the s
 
 ## Copying test cases (e.g. patients) from production to alpha (a.k.a. Patient Transfers)
 
-1) First export the patients from production, something like:
+1) First export the patients from source server, something like:
 
-    `bundle exec rake bonnie:patients:export_patients EMAIL=hmdmtjc@gmail.com HQMF_SET_ID=93F3479F-75D8-4731-9A3F-B7749D8BCD37 FILENAME=CMS72_patients.json`
+    `bundle exec rake bonnie:patients:export_patients EMAIL=<user_email> HQMF_SET_ID=93F3479F-75D8-4731-9A3F-B7749D8BCD37 FILENAME=CMS72_patients.json`
 
     Substitute in the appropriate email, HQMF set id, and a unique filename. Note: on the AHRQ-hosted sites you must also include the flag `RAILS_ENV=production`
 
-2) Test locally, and after there are no issues, import patients into alpha, something like:
+2) Test locally, and after there are no issues, import patients into destination server, something like:
 
-    `bundle exec rake bonnie:patients:import_patients EMAIL=hmdmtjc@gmail.com HQMF_SET_ID=93F3479F-75D8-4731-9A3F-B7749D8BCD37 FILENAME=CMS72_patients.json MEASURE_TYPE=CQL`
+    `bundle exec rake bonnie:patients:import_patients EMAIL=<user_email> HQMF_SET_ID=93F3479F-75D8-4731-9A3F-B7749D8BCD37 FILENAME=CMS72_patients.json`
 
 
 ## Exporting a User's Test Patient Record Spreadsheets
