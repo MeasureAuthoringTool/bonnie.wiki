@@ -103,40 +103,6 @@ The complexity and change dashboard allows users with dashboard access to compar
 
 This task takes the zip files that CMS uses to distribute sets of measures (ie the 2016 EP measures available at https://ecqi.healthit.gov/system/files/ecqm/2016/EP/2014_eCQM_EligibleProfessional_April2016.zip) which contain further zip files, one for each measure. The task will create a new user account with the email provided if necessary (otherwise using an existing account), generate a random password for that account (the password is not needed since the account does not need to be logged into), set the account to be a dashboard set account, and load each measure into the account.
 
-## Running Calculation and Colorization Regression Tests
-
-The eCQM calculation engine used by Bonnie, https://github.com/projecttacoma/hqmf2js, is an extremely complex piece of software. When changes need to be made, it is very useful to be able to perform regression testing to ensure that only the desired targeted behavior changes occur. There are some rake tasks in Bonnie that allow all the patient records loaded into a Bonnie instance to be used as a regression test.
-
-There are two sets of regression tests, which operate in a very similar fashion but target slightly different parts of the calculation process. The first (Calculation Tests) targets the simple end results of the calculation on a population level (ie IPP, NUMER, DENOM, etc), while the second (Colorization Tests) targets the calculation rationale, which includes detailed information on intermediate calculation results, and the specificsRationale, which factors the results of specific occurrence calculations into the intermediate calculation results and is used when highlighting the logic when displayed in Bonnie.
-
-### Calculation Tests
-
-To run the calculation tests, first set up the development environment to a state before any code changes are present, then run
-
-    bundle exec rake bonnie:calculation_tests:prime_regression
-
-This calculates every patient record in the Bonnie DB against the measure it's associated with and stores the calculation result in the database. After the prime step completes, update the development environment to a state that includes the code changes to be tested and run
-
-    bundle exec rake bonnie:calculation_tests:test_regression
-
-This will compare the calculation results to the stored calculation results and display any discrepancies.
-
-If the goal is to just run all the calculations and see if there are execution errors, without actually considering results, run the following task:
-
-    bundle exec rake bonnie:calculation_tests:calculate_all
-
-### Colorization Tests
-
-To run the colorization tests, first set up the development environment to a state before any code changes are present, then run
-
-    bundle exec rake bonnie:colorization_tests:prime_regression
-
-This calculates every patient record in the Bonnie DB against the measure it's associated with and stores the rationale and specificsRationale in the database. After the prime step completes, update the development environment to a state that includes the code changes to be tested and run
-
-    bundle exec rake bonnie:colorization_tests:test_regression
-
-This will compare the calculation results to the stored calculation results and display any discrepancies.
-
 ## Fixture Export Tool
 
 The fixture export tool will create test-ready fixtures from an extant database.  Before using this tool, make sure to load a copy of the desired database and set the database property in config/mongoid.yml
