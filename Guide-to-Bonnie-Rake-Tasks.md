@@ -46,11 +46,11 @@ This will copy (not move) patients from one measure on one user account to the s
     `bundle exec rake bonnie:patients:import_patients EMAIL=<user_email> HQMF_SET_ID=93F3479F-75D8-4731-9A3F-B7749D8BCD37 FILENAME=CMS72_patients.json`
 
 
-## Exporting a User's Test Patient Record Spreadsheets
+## Exporting Users Test Patient Record Spreadsheets
 
-Users can export their test patient data with corresponding calculation results in excel format using the web interface; there's a rake task that allows the same spreadsheets to be generated for a user account, one spreadsheet per measure:
+Users can export their test patient data with corresponding calculation results in excel format using the web interface; there's a rake task that allows the same spreadsheets to be generated for users accounts, one spreadsheet per measure. First, add the list of accounts whose measures you would like to export excel files for to the `ACCOUNTS` variable in `lib/tasks/bonnie_run_once.rake`, then run:
 
-    bundle exec rake bonnie:users:export_spreadsheets USER_EMAIL="<user-email>"
+    bundle exec rake bonnie:patients:super_user_excel
 
 The measures are exported into files with the name &lt;measure-cms-id&gt;.xlsx
 
