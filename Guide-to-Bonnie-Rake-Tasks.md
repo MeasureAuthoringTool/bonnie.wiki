@@ -67,7 +67,7 @@ This can be limited to a smaller set of data by using the DEMO flag
 This task clears all existing data and populates the database with a single user account with some measures loaded:
 
     Username: bonnie@example.com
-    Password: b0nn13
+    Password: b0nn13p455
 
 ## Backup the Bonnie Database
 
