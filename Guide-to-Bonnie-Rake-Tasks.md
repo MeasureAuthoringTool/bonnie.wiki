@@ -33,7 +33,7 @@ This will copy (not move) patients from one measure on one user account to the s
     bundle exec rake bonnie:users:copy_measure_patients SOURCE_EMAIL="<source-user-email>" DEST_EMAIL="<destination-user-email>" SOURCE_CMS_ID="<source-measure-cms-id>" DEST_CMS_ID="<destination-measure-cms-id>"
 
 
-## Copying test cases (e.g. patients) from production to alpha (a.k.a. Patient Transfers)
+## Copying test cases (e.g. patients) between Bonnie instances(a.k.a. Patient Transfers)
 
 1) First export the patients from source server, something like:
 
