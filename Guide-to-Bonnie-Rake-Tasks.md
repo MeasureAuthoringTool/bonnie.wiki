@@ -87,7 +87,7 @@ Value sets are sets of codes (ICD-9, ICD-10, SNOMED, LOINC, etc) grouped togethe
 
 The second retrieves the current listing of VSAC expansion profiles from VSAC. Expansion profiles (ie "MU2 Update 2015-05-01") are a type of versioning, needed to allow different sets of codes to be present in value sets at different times. Retrieve the list of these using
 
-    bundle exec rake bonnie:vsac:get_profiles USERNAME=<vsac-username> PASSWORD=<vsac-password>
+    bundle exec rake bonnie:vsac:get_profile_names USERNAME=<vsac-username> PASSWORD=<vsac-password>
 
 ## Fixture Export Tool
 
