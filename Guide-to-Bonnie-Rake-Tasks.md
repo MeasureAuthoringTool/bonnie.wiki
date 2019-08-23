@@ -95,7 +95,7 @@ The fixture export tool will create test-ready fixtures from an extant database.
 
 The fixture export task can be run from the command line as follows:
 
-    bundle exec rake bonnie:fixtures:generate_backend_fixtures
+    bundle exec rake bonnie:fixtures:generate_backend_cqm_fixtures
 
 This command takes the following arguments:
 
@@ -105,11 +105,11 @@ This command takes the following arguments:
     user_email: email of user to export
     measure_id: id of measuer to export
 
-    Ex: bundle exec rake bonnie:fixtures:generate_backend_fixtures[cms,test/CMS55v5,fake@fake,CMS55v5]
+    Ex: bundle exec rake bonnie:fixtures:generate_backend_cqm_fixtures[cms,test/CMS55v5,fake@fake,CMS55v5]
 
 It is also possible to generate frontend fixtures using this tool using:
 
-    bundle exec rake HDS:test:generate_frontend_fixtures
+    bundle exec rake HDS:test:generate_frontend_cqm_fixtures
 
 With the arguments
 
@@ -119,26 +119,7 @@ With the arguments
     user_email: email of user to export
     measure_id: id of measure to export
 
-    Ex: bundle exec rake bonnie:fixtures:generate_frontend_fixtures[cms,test/CMS55v5,initialLoad,fake@fake,CMS55v5]
-
-On the cql4bonnie branch, cql measures can be exported in a similar manner with one notable exception:
-Frontend fixtures add two fields to allow the user to define a single patient to export.  The cql frontend export arguments are:
-
-    cms_hqmf: Use cms or hqmf id.
-       values: cms, hqmf
-    path: Fixture path.
-    user_email: email of user to export
-    measure_id: id of measure to export
-    patient_first_name: first name of patient to export.  Do not include this argument if you want to export all patients.
-    patient_last_name: last name of the patient to export. Do not include this argument if you want to export all patients.
-    
-    Ex: Export with all patients 
-    bonnie:fixtures:generate_frontend_cql_fixtures[cms,test/CMS55v5,fake@fake,CMS55v5]
-
-    Ex: Export with specific patient
-    bonnie:fixtures:generate_frontend_cql_fixtures[cms,test/CMS55v5,fake@fake,CMS55v5,fakeFirst,fakeLast]
-
-For the CQL-based measures, we have adopted a convention of exporting measures to the "CQL/CMSxxx" folder, where xxx is the measure ID without version, i.e. `CQL/CMS741`
+    Ex: bundle exec rake bonnie:fixtures:generate_frontend_cqm_fixtures[cms,test/CMS55v5,initialLoad,fake@fake,CMS55v5]
 
 ## Generating VCR Cassettes
 VCR cassettes allow you to replay the network traffic for unit tests, useful for when you need to upload a measure in a unit test.  They are stored in `bonnie/test/fixtures/vcr_cassettes`.  
