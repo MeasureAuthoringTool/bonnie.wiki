@@ -77,7 +77,7 @@ rvm --default 2.4.5
   * `mkdir tmp`
 
 14. Turn on the BONNIE demo database
-  * `bundle exec rake bonnie:db:reset DEMO=true`
+  * `bundle exec rake db:setup DEMO=true`
 
 15. Open the mongo shell and switch to the bonnie_development database: 
   * `mongo`
