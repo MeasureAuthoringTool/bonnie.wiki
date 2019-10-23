@@ -1,6 +1,6 @@
 ## Absolute Beginner’s Guide to BONNIE Development on a Mac
 
-### Setting up Your BONNIE Environment
+### Setting up Your Local BONNIE Environment
 
 1. Download and install xcode and xcode developer tools – without them, nothing works
   * Install xcode from the Mac App Store: https://itunes.apple.com/us/app/xcode/id497799835?mt=12
@@ -15,32 +15,42 @@
   * `export no_proxy="localhost,127.0.0.1"`
   * `export NO_PROXY="localhost,127.0.0.1"`
 
-3. Install homebrew: http://brew.sh/
+3. Install Yarn
+  * `brew install yarn` 
+
+4. Install homebrew: http://brew.sh/
+  * `brew install openssl`
   * `brew link openssl --force`
 
-4. Install mongodb using homebrew
-  * `brew install mongodb@3.4`
+5. Install mongodb using homebrew
+  * `brew tap mongodb/brew`
+  * `brew install mongodb-community@3.4`
   or
   * `brew install mongo` (note there might be problems with mongo 3.5 and higher)
+  * If you want `mongod` and `mongo` command to be available from anywhere in the terminal, export mongodb path to **_.bash_profile_** as: 
+   
+    ```
+    sudo vi ~/.bash_profile  //open .bash_profile
+    export PATH="/usr/local/opt/mongodb-community@3.4/bin:$PATH"   //paste this in .bash_profile
+    source ~/.bash_profile    //reload .bash_profile
+6. If mongodb 3.4.4 or newer is installed. Configure mongodb to allow more depth in BSON documents. Add the following to `/usr/local/etc/mongod.conf`
 
+   ```
+    setParameter:
+       maxBSONDepth: 500
+    ```
 
-5. If mongodb 3.4.4 or newer is installed. Configure mongodb to allow more depth in BSON documents.
-  * Add the following to `/usr/local/etc/mongod.conf`
-```
-setParameter:
-  maxBSONDepth: 500
-```
+7. Follow instructions for starting mongo db on launch and immediately. Should look something like:
+  * To have launchd start mongodb now and on reboot: `brew services start mongodb/brew/mongodb-community@3.4`
+  * If you don't want to run mongodb on reboot but run in background: `mongod --config /usr/local/etc/mongod.conf & `
+  * Note that you may also have the option to use: `brew services mongodb start`
 
-6. Follow instructions for starting mongo db on launch and immediately. Should look something like:
-  * For starting on reboot: `ln -sfv /usr/local/opt/mongodb/*.plist ~/Library/LaunchAgents/`
-  * For starting immediately: `launchctl load ~/Library/LaunchAgents/homebrew.mxcl.mongodb.plist`
-  * Note that you may also have the option to use `brew services mongodb start`
+8. Install gpg: https://gpgtools.org
 
-7. Install gpg: https://gpgtools.org
-
-8. Install RVM: https://rvm.io/
+9. Install RVM: https://rvm.io/
   * Make sure you install so ruby is included: `\curl -sSL https://get.rvm.io | bash -s stable --ruby`
-  * Then install our latest ruby 2.4.5:
+  * To start using RVM run: `source ~/.rvm/scripts/rvm`
+  * Bonnie uses ruby 2.4.5. To install ruby 2.4.5:
 ```
 rvm install 2.4.5
 rvm use 2.4.5
@@ -48,9 +58,9 @@ rvm --default 2.4.5
 ```
   * If installation is failing due to an error message similar to "bash: /root/.rvm/scripts/rvm: No such file or directory" try following the top solution in this [Stack Overflow page](https://stackoverflow.com/questions/22747258/install-rvm-bash-root-rvm-scripts-rvm-no-such-file-or-directory).  
 
-9. Restart terminal
+10. Restart terminal
 
-10. (Optional) install git bash-completion tools
+11. (Optional) install git bash-completion tools
   * `brew install git bash-completion`
   * Add the following to ~/.bash_profile
   ```(bash)
@@ -59,7 +69,7 @@ rvm --default 2.4.5
     fi
   ```
 
-11. Install bonnie  
+12. Install bonnie  
   * `mkdir git`
   * `cd git`
   * `git clone https://github.com/projecttacoma/bonnie.git`
@@ -69,42 +79,34 @@ rvm --default 2.4.5
   * (If this doesn’t work, do `gem install bundler`)
   * (Also sometimes `gem install eventmachine –v '1.0.7' -- --with-cppflags=-I/usr/local/opt/openssl/include`)
 
-12. Set up the bonnie_development database
+13. Set up the bonnie_development database
   * `bundle exec rake db:setup`
-  * (If this doesn't work, run mongo and try again)
+  *  `mongo`
+  *  `show dbs;`  
+     ```
+       admin               0.000GB
+       bonnie_development  0.000GB
+       local               0.000GB
+     ```
 
-13. Make a temp directory in ~/git/bonnie
+14. Make a temp directory in ~/git/bonnie
   * `mkdir tmp`
 
-14. Turn on the BONNIE demo database
-  * `bundle exec rake db:setup DEMO=true`
-
-15. Open the mongo shell and switch to the bonnie_development database: 
-  * `mongo`
-  * `show dbs` 
-  * Should get back: 
-  ```
-       bonnie_development  0.078GB
-       local               0.078GB
-  ```
-  * If you don’t see this result, try in various orders starting the mongo db and calling the `bundle exec rake` commands
-  * `use bonnie_development`
-
-16. Open the rails shell:
+15. Open the rails shell:
   * `bundle exec rails console`
   * `User.last` 
   * Should not be `nil`.
   * If you get nil, try in various orders starting the mongo db and calling the bundle exec rake commands
 
-17. Start the web server:
+16. Start the web server:
   * `bundle exec rails server`
   * BONNIE should be available at `http://localhost:3000`
 
-18. Log in
+17. Log in
   * The package comes with one user account:
     * User: bonnie@example.com
-    * Pass: b0nn13
-  * To make any user an admin, open the rails console (bundle exec rails console) and use the following:
+    * Password: b0nn13p455
+  * To make any user an admin, open the rails console (`bundle exec rails console`) and use the following:
     * `User.first.update_attributes approved: true, admin: true`
     * Replace User.first with any user you would like to make admin, e.g. User.where(email:/\w/).first
     * NOTE that bonnie@example.com will be set up as an admin by default.
