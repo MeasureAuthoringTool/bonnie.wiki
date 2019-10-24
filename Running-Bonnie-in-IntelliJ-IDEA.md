@@ -18,7 +18,7 @@ and IntelliJ Idea ultimate edition installed
 * Provide path to **Project compiler output** e.g. PATH_TO_BONNIE_PROJECT/bonnie/out
 * Click on **Apply** and then **Ok** buttons from right bottom corner of window 
 * Make sure that you have `frameworks detection` enabled by default: `File-> Project Structure-> Facets-> Detection` Check **Enable framework detection** checkbox 
-* Click on _**Event log**_ from bottom right most corner of IntelliJ. It will open a window where you can see ```
+* Click on _**Event log**_ from bottom right most corner of IntelliJ. It will open a window where you can see
    ```
      Frameworks Detected
      JRuby on Rails, JRuby frameworks are detected.
