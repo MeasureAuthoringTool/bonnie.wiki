@@ -48,7 +48,7 @@
 8. Install gpg: https://gpgtools.org
 
 9. Install RVM: https://rvm.io/
-  * Make sure you install so ruby is included: `\curl -sSL https://get.rvm.io | bash -s stable --ruby`
+  * Install RVM stable with ruby: `\curl -sSL https://get.rvm.io | bash -s stable --ruby`
   * This will ask gp2 keys to import. You can generate using gptools or import one given by rvm
   * To start using RVM run: `source ~/.rvm/scripts/rvm`
   * Bonnie uses ruby 2.4.5. To install ruby 2.4.5:
