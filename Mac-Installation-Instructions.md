@@ -18,7 +18,7 @@
 3. Install Yarn
   * `brew install yarn` 
 
-4. Install homebrew: http://brew.sh/
+4. Install homebrew: `/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"` For more information- http://brew.sh/ 
   * `brew install openssl`
   * `brew link openssl --force`
 
