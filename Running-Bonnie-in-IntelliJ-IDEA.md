@@ -5,7 +5,7 @@ and IntelliJ Idea ultimate edition installed
 * Go to plugins dialog: From the Menu- `IntelliJ IDEA->Preferences->Plugins` (or use shortcut `⌘,`)
 * Type `ruby by jetbrains` in pugin's searchbox
 * Click on Install button(if it is already installed, it will show `Installed` button grayed out)  
-* Restart IntelliJ IDEA
+* Once installation is complete, restart IntelliJ IDEA
 * For more informations follow [official guide by IntelliJ](https://www.jetbrains.com/help/idea/ruby-plugin.html)
 
 ### Open project in IntelliJ
