@@ -1,5 +1,3 @@
-## Guide to run Bonnie in IntelliJ IDEA
-
 **Prerequisite**: You have completed [Mac installation Instructions](https://github.com/projecttacoma/bonnie/wiki/Mac-Installation-Instructions)
 and IntelliJ Idea ultimate edition installed
 
