@@ -76,8 +76,7 @@
   * `git clone https://github.com/projecttacoma/bonnie.git`
   * `cd bonnie`
   * `gem install eventmachine -v '1.0.7'`
-  * `bundle install`
-  * (If this doesn’t work, do `gem install bundler`)
+  * `bundle install` (If this doesn’t work, do `gem install bundler`)
   * (Also sometimes `gem install eventmachine –v '1.0.7' -- --with-cppflags=-I/usr/local/opt/openssl/include`)
 
 13. Set up the bonnie_development database
