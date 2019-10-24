@@ -15,7 +15,7 @@ and IntelliJ Idea ultimate edition installed
 
 ### Configure project SDK & Rails framework 
 * `File-> Project Structure-> Project (or use short key ⌘;)` select ruby-2.4.5 from Project SDK dropdown(or create new one and your ruby if not present in dropdown). 
-* Provide path to **Project compiler output** e.g. PATH_TO_BONY_PROJECT/bonnie/out
+* Provide path to **Project compiler output** e.g. PATH_TO_BONNIE_PROJECT/bonnie/out
 * Click on **Apply** and then **Ok** buttons from right bottom corner of window 
 * Make sure that you have `frameworks detection` enabled by default: `File-> Project Structure-> Facets-> Detection` Check **Enable framework detection** checkbox 
 * Click on _**Event log**_ from bottom right most corner of IntelliJ. It will open a window where you can see ```
