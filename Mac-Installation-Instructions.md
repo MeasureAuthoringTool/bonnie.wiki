@@ -52,11 +52,11 @@
   * This will ask gp2 keys to import. You can generate using gptools or import one given by rvm
   * To start using RVM run: `source ~/.rvm/scripts/rvm`
   * Bonnie uses ruby 2.4.5. To install ruby 2.4.5:
-```
-rvm install 2.4.5
-rvm use 2.4.5
-rvm --default 2.4.5
-```
+    ```
+      rvm install 2.4.5
+      rvm use 2.4.5
+      rvm --default 2.4.5
+    ```
   * If installation is failing due to an error message similar to "bash: /root/.rvm/scripts/rvm: No such file or directory" try following the top solution in this [Stack Overflow page](https://stackoverflow.com/questions/22747258/install-rvm-bash-root-rvm-scripts-rvm-no-such-file-or-directory).  
 
 10. Restart terminal
@@ -64,11 +64,11 @@ rvm --default 2.4.5
 11. (Optional) install git bash-completion tools
   * `brew install git bash-completion`
   * Add the following to ~/.bash_profile
-  ```(bash)
-    if [ -f `brew --prefix`/etc/bash_completion ]; then
+    ```(bash)
+      if [ -f `brew --prefix`/etc/bash_completion ]; then
         . `brew --prefix`/etc/bash_completion
-    fi
-  ```
+      fi
+    ```
 
 12. Install bonnie  
   * `mkdir git`
@@ -83,7 +83,7 @@ rvm --default 2.4.5
 13. Set up the bonnie_development database
   * `bundle exec rake db:setup`
   *  `mongo`
-  *  `show dbs;`  
+  *  `show dbs;` shows: 
      ```
        admin               0.000GB
        bonnie_development  0.000GB
