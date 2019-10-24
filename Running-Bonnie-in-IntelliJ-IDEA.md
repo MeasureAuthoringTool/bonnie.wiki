@@ -24,7 +24,7 @@ and IntelliJ Idea ultimate edition installed
    ```
 * Click on **configure** and select all the checkboxes and click on **Ok** button 
      
-### Add Run configuration and Run Bonnie
+### Add configuration and Run Bonnie
 * Click on **Add configuration** button from toolbar menu. **_Run/Debug Configuration_** will appear 
 * Click on `+` and click on `Rails` from left pane.
 * From right pane change _Unnamed_ to _startbonnie_. Select _Environment_ as **development** 
