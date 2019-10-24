@@ -2,11 +2,11 @@
 and IntelliJ Idea ultimate edition installed
 
 ### Install Ruby plugin from marketplace
-1. Go to plugins dialog: From the Menu- `IntelliJ IDEA->Preferences->Plugins` (or use shortcut `⌘,`)
-2. Type `ruby by jetbrains` in pugin's searchbox
-3. Click on Install button(if it is already installed, it will show `Installed` button grayed out)  
-4. Restart IntelliJ IDEA
-5. For more informations follow [official guide by IntelliJ](https://www.jetbrains.com/help/idea/ruby-plugin.html)
+* Go to plugins dialog: From the Menu- `IntelliJ IDEA->Preferences->Plugins` (or use shortcut `⌘,`)
+* Type `ruby by jetbrains` in pugin's searchbox
+* Click on Install button(if it is already installed, it will show `Installed` button grayed out)  
+* Restart IntelliJ IDEA
+* For more informations follow [official guide by IntelliJ](https://www.jetbrains.com/help/idea/ruby-plugin.html)
 
 ### Open project in IntelliJ
 * From menu `File-> Open-> select your project`
