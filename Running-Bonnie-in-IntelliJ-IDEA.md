@@ -4,7 +4,7 @@
 and you have IntelliJ Idea ultimate edition installed
 
 ### Install Ruby plugin from marketplace
-1. Go to plugins dialog: From the Menu- `IntelliJ IDEA->Preferences->Plugins` (or shortcut `⌘,`)
+1. Go to plugins dialog: From the Menu- `IntelliJ IDEA->Preferences->Plugins` (or use shortcut `⌘,`)
 2. Type `ruby by jetbrains`
 3. Click on Install button(if already installed it will show `Installed` button grayed out)  
 4. Restart IntelliJ IDEA
@@ -14,7 +14,7 @@ and you have IntelliJ Idea ultimate edition installed
 * From menu `File-> Open-> select your project`
 
 ### Configure project SDK & Rails framework 
-* `File-> Project Structure-> Project` select ruby-2.4.5 from Project SDK dropdown(or create new one and your ruby if not present in dropdown). Click on **Apply** and then **Ok** buttons from right bottom corner of window 
+* `File-> Project Structure-> Project (or use short key ⌘;)` select ruby-2.4.5 from Project SDK dropdown(or create new one and your ruby if not present in dropdown). Click on **Apply** and then **Ok** buttons from right bottom corner of window 
 * Make sure that you have `frameworks detection` enabled by default: `File-> Project Structure-> Facets-> Detection` Check **Enable framework detection** checkbox 
 * Click on _**Event log**_ from bottom right most corner of IntelliJ. It will open a window where you can see ```
    ```
@@ -33,4 +33,4 @@ and you have IntelliJ Idea ultimate edition installed
 * Click on **Apply** and **OK**
 * Click on startbonnie green triangle icon. Bonnie rails server will start on `localhost:3000` 
 
-* For more information please refer: https://www.jetbrains.com/help/idea/opening-a-rails-project-in-intellij-idea.html
+* For more information like running rake tasks or screenshots please refer: https://www.jetbrains.com/help/idea/opening-a-rails-project-in-intellij-idea.html
