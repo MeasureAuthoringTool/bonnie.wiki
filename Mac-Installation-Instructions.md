@@ -15,12 +15,11 @@
   * `export no_proxy="localhost,127.0.0.1"`
   * `export NO_PROXY="localhost,127.0.0.1"`
 
-3. Install Yarn
-  * `brew install yarn` 
-
-4. Install homebrew: `/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"` For more information- http://brew.sh/ 
+3. Install homebrew: `/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"` For more information- http://brew.sh/ 
   * `brew install openssl`
-  * `brew link openssl --force`
+
+4. Install Yarn
+  * `brew install yarn` 
 
 5. Install mongodb using homebrew
   * `brew tap mongodb/brew`
