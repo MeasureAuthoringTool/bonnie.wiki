@@ -155,6 +155,19 @@
   * Sources tab > assets has all of the rendered items for this page (helpful to figure out how everything fits together)
   * Using the Development db is great, because stuff is not minified like it is for the production db
 
+### Important Security Setup With Git Secrets (https://github.com/awslabs/git-secrets)
+* Use brew to install git secrets
+  * `brew install git-secrets`
+* Clone this repository (see git/Github Basics below)
+  * Note: You may have to reinitialize these hooks each time you clone a new copy of the repo
+* Follow the instructions for setting up the pre-commit hooks (from https://github.com/awslabs/git-secrets)
+  * ```
+    cd /path/to/bonnie
+    git secrets --install
+    git secrets --register-aws
+    ```
+* Done! Now each commit should be automatically scanned for accidental AWS secret leaks.
+
 ### git/GitHub Basics
 * Get the original repository
   * `git clone %%github address%%`
