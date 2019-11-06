@@ -58,7 +58,11 @@
     ```
   * If installation is failing due to an error message similar to "bash: /root/.rvm/scripts/rvm: No such file or directory" try following the top solution in this [Stack Overflow page](https://stackoverflow.com/questions/22747258/install-rvm-bash-root-rvm-scripts-rvm-no-such-file-or-directory).  
 
-10. Restart terminal
+10. Now add rvm to bash profile
+* `sudo vi ~/.bash_profile`
+* Add the following to end of file `[[ -s "$HOME/.rvm/scripts/rvm" ]] && source "$HOME/.rvm/scripts/rvm" # Load RVM into a shell session as a function`
+* Restart terminal
+* Now try `rvm list` it should display 2.4.5 as your default ruby
 
 11. (Optional) install git bash-completion tools
   * `brew install git bash-completion`
