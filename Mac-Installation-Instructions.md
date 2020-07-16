@@ -81,16 +81,15 @@
   * `gem install eventmachine -v '1.0.7'`
   * `bundle install` (If this doesn’t work, do `gem install bundler`)
   * (Also sometimes `gem install eventmachine –v '1.0.7' -- --with-cppflags=-I/usr/local/opt/openssl/include`)
-  * If bundle fails on libv8, and the error looks something like:
-        > `Unable to find a compiler officially supported by v8.`
-    There are a number of things you may have to do depending on your particular setup, but the following worked on Catalina 10.15.5:
-        ```
-         $ brew install v8@3.15
-         $ bundle config build.libv8 --with-system-v8
-         $ bundle config build.therubyracer --with-v8-dir=$(brew --prefix v8@3.15)
-         $ bundle install
-        ```
-    See [Other Solutions](https://gist.github.com/fernandoaleman/868b64cd60ab2d51ab24e7bf384da1ca)
+  * If bundle fails on libv8, and the error looks something like: `Unable to find a compiler officially supported by v8.`
+    
+    There are a [number of things](https://gist.github.com/fernandoaleman/868b64cd60ab2d51ab24e7bf384da1ca) you may have to do depending on your particular setup, but the following worked on Catalina 10.15.5:
+
+        
+          $ brew install v8@3.15
+          $ bundle config build.libv8 --with-system-v8
+          $ bundle config build.therubyracer --with-v8-dir=$(brew --prefix v8@3.15)
+          $ bundle install
 
 13. Set up the bonnie_development database
   * `bundle exec rake db:setup`
