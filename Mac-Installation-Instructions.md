@@ -82,7 +82,7 @@
   * `bundle install` (If this doesn’t work, do `gem install bundler`)
   * (Also sometimes `gem install eventmachine –v '1.0.7' -- --with-cppflags=-I/usr/local/opt/openssl/include`)
   * If bundle fails on libv8, and the error looks something like:
-    > `Unable to find a compiler officially supported by v8.`
+        > `Unable to find a compiler officially supported by v8.`
     There are a number of things you may have to do depending on your particular setup, but the following worked on Catalina 10.15.5:
         ```
          $ brew install v8@3.15
