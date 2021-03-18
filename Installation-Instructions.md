@@ -76,7 +76,7 @@ Git is a source control system. It will be used later to download the Bonnie sou
 
     sudo apt-get install git-core
 
-4. Installing RVM and Ruby 2.2.3
+4. Installing RVM and Ruby 2.7.2
 -------------------------------------------
 
 RVM is a system that allows managing different versions of Ruby. It will allow the correct version of ruby to be easily installed on the system. Ruby is the development language used for the Bonnie application.
@@ -99,13 +99,13 @@ Next we want to set the autolibs flag in RVM:
    
     rvm autolibs enable
 
-Next we want to install Ruby 2.2.3 using RVM:
+Next we want to install Ruby 2.7.2 using RVM:
 
-    rvm install 2.2.3
+    rvm install 2.7.2
 
-Set the default ruby version to 2.2.3:
+Set the default ruby version to 2.7.2:
 
-    rvm --default 2.2.3
+    rvm --default 2.7.2
 
 Install bundler. Bundler is a Ruby Gem that allows downloading additional dependencies once we have the Bonnie source code:
 
@@ -118,8 +118,8 @@ Close the super user privileged bash shell session by running:
 Setup RVM for the current user:
 
     source /etc/profile.d/rvm.sh
-    rvm use 2.2.3
-    rvm --default 2.2.3
+    rvm use 2.7.2
+    rvm --default 2.7.2
 
 5. Installing MongoDB
 -------------------------------------------
@@ -248,7 +248,7 @@ Make the default apache site be the bonnie provided content:
 Locate Ruby and Passenger directory
 
     ls /usr/local/rvm/gems
-    * Ruby directory should be similar to "ruby-2.2.3" 
+    * Ruby directory should be similar to "ruby-2.7.2" 
     
     ls /usr/local/rvm/rubies/[your ruby directory]/gem
     * Passenger directory should be similar to "passenger-5.0.30"
