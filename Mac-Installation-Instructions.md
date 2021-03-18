@@ -50,11 +50,11 @@
   * Install RVM stable with ruby: `\curl -sSL https://get.rvm.io | bash -s stable --ruby`
   * This will ask gp2 keys to import. You can generate using gptools or import one given by rvm
   * To start using RVM run: `source ~/.rvm/scripts/rvm`
-  * Bonnie uses ruby 2.4.5. To install ruby 2.4.5:
+  * Bonnie uses ruby 2.7.2. To install ruby 2.7.2:
     ```
-      rvm install 2.4.5
-      rvm use 2.4.5
-      rvm --default 2.4.5
+      rvm install 2.7.2
+      rvm use 2.7.2
+      rvm --default 2.7.2
     ```
   * If installation is failing due to an error message similar to "bash: /root/.rvm/scripts/rvm: No such file or directory" try following the top solution in this [Stack Overflow page](https://stackoverflow.com/questions/22747258/install-rvm-bash-root-rvm-scripts-rvm-no-such-file-or-directory).  
 
@@ -62,7 +62,7 @@
 * `sudo vi ~/.bash_profile`
 * Add the following to end of file `[[ -s "$HOME/.rvm/scripts/rvm" ]] && source "$HOME/.rvm/scripts/rvm" # Load RVM into a shell session as a function`
 * Restart terminal
-* Now try `rvm list` it should display 2.4.5 as your default ruby
+* Now try `rvm list` it should display 2.7.2 as your default ruby
 
 11. (Optional) install git bash-completion tools
   * `brew install git bash-completion`
