@@ -123,7 +123,7 @@
     * Replace User.first with any user you would like to make admin, e.g. User.where(email:/\w/).first
     * NOTE that bonnie@example.com will be set up as an admin by default.
 
-18. To run Bonnie in IntelliJ, please follow [Bonnie setup guide for IntelliJ](https://github.com/projecttacoma/bonnie/wiki/Running-Bonnie-in-IntelliJ-IDEA)
+18. To run Bonnie in IntelliJ, please follow [Bonnie setup guide for IntelliJ](https://github.com/MeasureAuthoringTool/bonnie/wiki/Running-Bonnie-in-IntelliJ-IDEA)
 ### Set up the rest of your Coding Environment
 1. Pull down a few more dependencies
 
