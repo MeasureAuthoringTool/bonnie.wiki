@@ -29,7 +29,7 @@ and IntelliJ Idea ultimate edition installed.
 * Click on `+` and click on `Rails` from left pane.
 * From right pane change _Unnamed_ to a more meaningful name, e.g. _startbonnie_. Ensure _Environment_ is set to **development**.
 * Check _Run browser_ checkbox.
-* Choose Ruby SDK: Check **Other SDK** radio button and select _Ruby-2.4.5_.
+* Choose Ruby SDK: Check **Other SDK** radio button and select _Ruby-2.7.2_.
 * Click on **Apply** and **OK**.
 * Make sure the new configuration is selected in the dropdown and click on the green triangle icon. Bonnie rails server will start on `localhost:3000`.  
 
