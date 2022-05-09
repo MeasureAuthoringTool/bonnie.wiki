@@ -23,16 +23,14 @@
 
 5. Install mongodb using homebrew
   * `brew tap mongodb/brew`
-  * `brew install mongodb-community@3.4`
-  or
-  * `brew install mongo` (note there might be problems with mongo 3.5 and higher)
+  * `brew install mongodb-community@3.6`
   * If you want `mongod` and `mongo` command to be available from anywhere in the terminal, export mongodb path to **_.bash_profile_** as: 
    
     ```
     sudo vi ~/.bash_profile  //open .bash_profile
-    export PATH="/usr/local/opt/mongodb-community@3.4/bin:$PATH"   //paste this in .bash_profile
+    export PATH="/usr/local/opt/mongodb-community@3.6/bin:$PATH"   //paste this in .bash_profile
     source ~/.bash_profile    //reload .bash_profile
-6. If mongodb 3.4.4 or newer is installed. Configure mongodb to allow more depth in BSON documents. Add the following to `/usr/local/etc/mongod.conf`
+6. If mongodb 3.6 or newer is installed. Configure mongodb to allow more depth in BSON documents. Add the following to `/usr/local/etc/mongod.conf`
 
    ```
     setParameter:
@@ -40,7 +38,7 @@
     ```
 
 7. Follow instructions for starting mongo db on launch and immediately. Should look something like:
-  * To have launchd start mongodb now and on reboot: `brew services start mongodb/brew/mongodb-community@3.4`
+  * To have launchd start mongodb now and on reboot: `brew services start mongodb/brew/mongodb-community@3.6`
   * If you don't want to run mongodb on reboot but run in background: `mongod --config /usr/local/etc/mongod.conf & `
   * Note that you may also have the option to use: `brew services mongodb start`
 
